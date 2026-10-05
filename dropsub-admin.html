@@ -543,8 +543,19 @@
         return;
       }
 
-      const initials = (user.full_name || user.email || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
-      document.getElementById('userAvatar').textContent = initials;
+      const initials  = (user.full_name || user.email || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+      const avatarEl  = document.getElementById('userAvatar');
+      if (user.avatar_url) {
+        const img = document.createElement('img');
+        img.src = user.avatar_url;
+        img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;';
+        img.alt = '';
+        img.onerror = function() { img.remove(); avatarEl.textContent = initials; };
+        avatarEl.textContent = '';
+        avatarEl.appendChild(img);
+      } else {
+        avatarEl.textContent = initials;
+      }
       document.getElementById('ddName').textContent  = user.full_name || user.username || '—';
       document.getElementById('ddEmail').textContent = user.email || '—';
 

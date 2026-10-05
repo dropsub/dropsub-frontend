@@ -1415,6 +1415,18 @@
             navLinks.appendChild(tab);
           }
         }
+        // Inject Admin tab for admins
+        if (u.is_admin) {
+          var navLinks = document.querySelector('nav.nav-links');
+          if (navLinks && !document.getElementById('adminNavTab')) {
+            var adminTab = document.createElement('a');
+            adminTab.className = 'nav-link';
+            adminTab.id = 'adminNavTab';
+            adminTab.href = 'dropsub-admin.html';
+            adminTab.textContent = 'Admin';
+            navLinks.appendChild(adminTab);
+          }
+        }
       })
       .catch(function() { /* network error — stay on page, keep default initials */ });
   }

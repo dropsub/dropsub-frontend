@@ -252,6 +252,8 @@
     }
     .field-select option { background: var(--bg-card); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hp-field { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .cf-turnstile { margin-bottom: 18px; }
 
     .error-banner {
       display: none; align-items: center; gap: 10px;
@@ -366,6 +368,7 @@
     }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -576,6 +579,14 @@
           <input type="email" class="field-input" id="email" placeholder="you@example.com" required>
         </div>
 
+        <!-- Honeypot — off-screen, never shown to real users -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="cf-turnstile" data-sitekey="REPLACE_WITH_YOUR_TURNSTILE_SITE_KEY" data-theme="dark"></div>
+
         <button type="submit" class="btn-submit" id="applySubmitBtn">
           <span class="btn-text">Submit application →</span>
           <span class="btn-spinner"><div class="spinner-ring"></div></span>
@@ -675,17 +686,22 @@
     const errorMsg = document.getElementById('applyErrorMsg');
     errorBanner.classList.remove('show');
 
+    const tsInput = document.querySelector('input[name="cf-turnstile-response"]');
+    const tsToken = tsInput ? tsInput.value : '';
+
     const payload = {
-      full_name:      document.getElementById('fullName').value.trim(),
-      artist_name:    document.getElementById('artistName').value.trim(),
-      genre:          document.getElementById('genre').value,
-      instagram_url:  document.getElementById('instagramUrl').value.trim(),
-      tiktok_url:     document.getElementById('tiktokUrl').value.trim(),
-      spotify_url:    document.getElementById('spotifyUrl').value.trim(),
-      follower_count: document.getElementById('followerCount').value,
-      content_size:   document.getElementById('contentSize').value,
-      why_join:       document.getElementById('whyJoin').value.trim(),
-      email:          document.getElementById('email').value.trim(),
+      full_name:              document.getElementById('fullName').value.trim(),
+      artist_name:            document.getElementById('artistName').value.trim(),
+      genre:                  document.getElementById('genre').value,
+      instagram_url:          document.getElementById('instagramUrl').value.trim(),
+      tiktok_url:             document.getElementById('tiktokUrl').value.trim(),
+      spotify_url:            document.getElementById('spotifyUrl').value.trim(),
+      follower_count:         document.getElementById('followerCount').value,
+      content_size:           document.getElementById('contentSize').value,
+      why_join:               document.getElementById('whyJoin').value.trim(),
+      email:                  document.getElementById('email').value.trim(),
+      website:                document.getElementById('website').value,
+      cf_turnstile_response:  tsToken,
     };
 
     if (!payload.full_name || !payload.artist_name || !payload.instagram_url || !payload.why_join || !payload.email) {
@@ -701,7 +717,17 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json();
+      if (res.status === 409) {
+        errorMsg.textContent = data.error || 'A duplicate application was found for this email.';
+        errorBanner.classList.add('show');
+        return;
+      }
+      if (!res.ok) {
+        errorMsg.textContent = data.error || 'Something went wrong. Please try again.';
+        errorBanner.classList.add('show');
+        return;
+      }
       document.getElementById('applyForm').style.display = 'none';
       document.getElementById('applySuccess').style.display = 'block';
       if (typeof lucide !== 'undefined') lucide.createIcons();
