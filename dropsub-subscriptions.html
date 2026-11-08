@@ -743,13 +743,26 @@
         }
         return res.json();
       })
-      .then(function(user) {
-        if (!user) return;
+      .then(function(resp) {
+        if (!resp) return;
+        var user = resp.user || resp;
         var name = user.full_name || user.name || user.username || '';
         var initials = name.split(' ').filter(Boolean)
           .map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2);
         var avatar = document.getElementById('userAvatar');
-        if (avatar && initials) { avatar.textContent = initials; avatar.title = name; }
+        if (avatar) { avatar.textContent = initials || '?'; avatar.title = name; }
+        // Admin nav link (visible to admins only)
+        if (user.is_admin) {
+          var navLinks = document.querySelector('nav.nav-links');
+          if (navLinks && !document.getElementById('adminNavTab')) {
+            var adminTab = document.createElement('a');
+            adminTab.className = 'nav-link';
+            adminTab.id = 'adminNavTab';
+            adminTab.href = 'dropsub-admin.html';
+            adminTab.textContent = 'Admin';
+            navLinks.appendChild(adminTab);
+          }
+        }
       })
       .catch(function() {});
   }

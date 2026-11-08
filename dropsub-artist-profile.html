@@ -765,6 +765,31 @@
     // Update initials shown in the avatar preview before profile loads
     document.getElementById('avatarInitials').textContent = initials;
 
+    // Admin nav links (visible to admins only)
+    if (user.is_admin) {
+      var navTabs = document.querySelector('.nav-tabs');
+      if (navTabs && !document.getElementById('adminNavTab')) {
+        var adminTab = document.createElement('a');
+        adminTab.className = 'nav-tab';
+        adminTab.id = 'adminNavTab';
+        adminTab.href = 'dropsub-admin.html';
+        adminTab.textContent = 'Admin';
+        navTabs.appendChild(adminTab);
+      }
+      var leftNav = document.querySelector('.left-nav');
+      if (leftNav && !document.getElementById('adminLeftNavLink')) {
+        var adminNavLink = document.createElement('a');
+        adminNavLink.className = 'nav-item';
+        adminNavLink.id = 'adminLeftNavLink';
+        adminNavLink.href = 'dropsub-admin.html';
+        adminNavLink.innerHTML = '<span class="nav-icon"><i data-lucide="shield"></i></span>Admin';
+        var signOutItem = leftNav.querySelector('[onclick*="signOut"]');
+        if (signOutItem) leftNav.insertBefore(adminNavLink, signOutItem);
+        else leftNav.appendChild(adminNavLink);
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
     // Once we have the artist ID, load the full profile
     if (artistId && artistId !== _artistId) {
       _artistId = artistId;

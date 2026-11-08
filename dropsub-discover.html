@@ -908,6 +908,37 @@
         var artistNavEl = document.getElementById('artistNav');
         if (fanNavEl)    fanNavEl.style.display    = isArtist ? 'none' : 'flex';
         if (artistNavEl) artistNavEl.style.display = isArtist ? 'flex' : 'none';
+
+        // Admin nav links (visible to admins only)
+        if (u.is_admin) {
+          var artistNavTabs = document.querySelector('#artistNav .nav-tabs');
+          if (artistNavTabs && !document.getElementById('adminNavTab')) {
+            var adminTab = document.createElement('a');
+            adminTab.className = 'nav-tab';
+            adminTab.id = 'adminNavTab';
+            adminTab.href = 'dropsub-admin.html';
+            adminTab.textContent = 'Admin';
+            artistNavTabs.appendChild(adminTab);
+          }
+          var artistMobMenu = document.getElementById('artistMobMenu');
+          if (artistMobMenu && !document.getElementById('adminArtistMobLink')) {
+            var adminArtistLink = document.createElement('a');
+            adminArtistLink.className = 'disc-mob-link';
+            adminArtistLink.id = 'adminArtistMobLink';
+            adminArtistLink.href = 'dropsub-admin.html';
+            adminArtistLink.textContent = 'Admin';
+            artistMobMenu.appendChild(adminArtistLink);
+          }
+          var fanMobMenu = document.getElementById('fanMobMenu');
+          if (fanMobMenu && !document.getElementById('adminFanMobLink')) {
+            var adminFanLink = document.createElement('a');
+            adminFanLink.className = 'disc-mob-link';
+            adminFanLink.id = 'adminFanMobLink';
+            adminFanLink.href = 'dropsub-admin.html';
+            adminFanLink.textContent = 'Admin';
+            fanMobMenu.appendChild(adminFanLink);
+          }
+        }
       })
       .catch(function() {});
   }

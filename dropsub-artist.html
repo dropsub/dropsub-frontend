@@ -649,6 +649,29 @@
         var de = document.getElementById('dropdownEmail');
         if (dn) dn.textContent = name  || '—';
         if (de) de.textContent = email || '—';
+
+        // Admin nav link (visible to admins only)
+        if (u.is_admin) {
+          var dropdown = document.getElementById('userDropdown');
+          if (dropdown && !document.getElementById('adminDropdownLink')) {
+            var divider = document.createElement('div');
+            divider.className = 'user-dropdown-divider';
+            var adminItem = document.createElement('a');
+            adminItem.className = 'user-dropdown-item';
+            adminItem.id = 'adminDropdownLink';
+            adminItem.href = 'dropsub-admin.html';
+            adminItem.innerHTML = '<i data-lucide="shield"></i> Admin';
+            var signoutItem = dropdown.querySelector('.signout');
+            if (signoutItem) {
+              dropdown.insertBefore(divider, signoutItem);
+              dropdown.insertBefore(adminItem, signoutItem);
+            } else {
+              dropdown.appendChild(divider);
+              dropdown.appendChild(adminItem);
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        }
       })
       .catch(function() {});
   }

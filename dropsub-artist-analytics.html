@@ -1213,6 +1213,31 @@
         if (role)  document.getElementById('sidebarRole').textContent =
           role.charAt(0).toUpperCase() + role.slice(1);
 
+        // Admin nav links (visible to admins only)
+        if (user.is_admin) {
+          var navTabs = document.querySelector('.nav-tabs');
+          if (navTabs && !document.getElementById('adminNavTab')) {
+            var adminTab = document.createElement('a');
+            adminTab.className = 'nav-tab';
+            adminTab.id = 'adminNavTab';
+            adminTab.href = 'dropsub-admin.html';
+            adminTab.textContent = 'Admin';
+            navTabs.appendChild(adminTab);
+          }
+          var leftNav = document.querySelector('.left-nav');
+          if (leftNav && !document.getElementById('adminLeftNavLink')) {
+            var adminNavLink = document.createElement('a');
+            adminNavLink.className = 'nav-item';
+            adminNavLink.id = 'adminLeftNavLink';
+            adminNavLink.href = 'dropsub-admin.html';
+            adminNavLink.innerHTML = '<span class="nav-icon"><i data-lucide="shield"></i></span>Admin';
+            var signOutItem = leftNav.querySelector('[onclick*="signOut"]');
+            if (signOutItem) leftNav.insertBefore(adminNavLink, signOutItem);
+            else leftNav.appendChild(adminNavLink);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        }
+
         // Store artist ID and kick off analytics
         window._artistId = (user.artist && user.artist.id) || null;
         if (window._artistId) {

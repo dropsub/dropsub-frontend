@@ -2765,6 +2765,19 @@
         adminTab.textContent = 'Admin';
         navTabs.appendChild(adminTab);
       }
+      // Admin link in left-nav (mobile hamburger menu)
+      var leftNav = document.querySelector('.left-nav');
+      if (leftNav && !document.getElementById('adminLeftNavLink')) {
+        var adminNavLink = document.createElement('a');
+        adminNavLink.className = 'nav-item';
+        adminNavLink.id = 'adminLeftNavLink';
+        adminNavLink.href = 'dropsub-admin.html';
+        adminNavLink.innerHTML = '<span class="nav-icon"><i data-lucide="shield"></i></span>Admin';
+        var signOutItem = leftNav.querySelector('[href="dropsub-login.html"]');
+        if (signOutItem) leftNav.insertBefore(adminNavLink, signOutItem);
+        else leftNav.appendChild(adminNavLink);
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
     }
 
     // Store artist ID so folder creation is scoped to this account

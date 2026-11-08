@@ -746,6 +746,28 @@
           }
         }
 
+        // Admin nav links (visible to admins only)
+        if (user.is_admin) {
+          var navLinks = document.querySelector('nav.nav-links');
+          if (navLinks && !document.getElementById('adminNavTab')) {
+            var adminTab = document.createElement('a');
+            adminTab.className = 'nav-link';
+            adminTab.id = 'adminNavTab';
+            adminTab.href = 'dropsub-admin.html';
+            adminTab.textContent = 'Admin';
+            navLinks.appendChild(adminTab);
+          }
+          var mobMenu = document.getElementById('accSettingsMobMenu');
+          if (mobMenu && !document.getElementById('adminMobMenuLink')) {
+            var adminMobLink = document.createElement('a');
+            adminMobLink.className = 'mob-menu-link';
+            adminMobLink.id = 'adminMobMenuLink';
+            adminMobLink.href = 'dropsub-admin.html';
+            adminMobLink.textContent = 'Admin';
+            mobMenu.appendChild(adminMobLink);
+          }
+        }
+
         showCards();
       })
       .catch(function() {
