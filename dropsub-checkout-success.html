@@ -9,37 +9,44 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
   :root {
-    --bg-deepest:    #080f1c;
-    --bg-dark:       #0c1527;
-    --bg-panel:      #0f1d35;
-    --bg-card:       #132040;
-    --bg-hover:      #1a2d50;
-    --blue-bright:   #2979ff;
-    --blue-mid:      #1a56d6;
-    --blue-glow:     #3d8bff;
-    --blue-dim:      #1c3a6e;
-    --accent-gold:   #f5a623;
-    --accent-amber:  #e8921a;
+
+    --black:     #0E0E0E;
+    --lime:      #DCEB8C;
+    --gray:      #DFDDDA;
+    --cream:     #F0EEE9;
+    --dark-gray: #2B2B2B;
+    --muted:     #5A5651;
+    --bg-deepest:    #F0EEE9;
+    --bg-dark:       #F0EEE9;
+    --bg-panel:      #DFDDDA;
+    --bg-card:       #DFDDDA;
+    --bg-hover:      #DFDDDA;
+    --blue-bright:   #0E0E0E;
+    --blue-mid:      #0E0E0E;
+    --blue-glow:     #0E0E0E;
+    --blue-dim:      #DFDDDA;
+    --accent-gold:   #0E0E0E;
+    --accent-amber:  #5A5651;
     --success:       #3fa06a;
     --error:         #ef4444;
     --text-white:    #ffffff;
-    --text-light:    #c8d8f0;
-    --text-mid:      #7a9cc8;
-    --text-dim:      #3d5a8a;
-    --border:        #1a2d50;
-    --border-bright: #253d6e;
+    --text-light:    #5A5651;
+    --text-mid:      #5A5651;
+    --text-dim:      #DFDDDA;
+    --border:        #DFDDDA;
+    --border-bright: #DFDDDA;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
     font-family: 'Inter', sans-serif;
-    background: var(--bg-deepest);
-    color: var(--text-white);
+    background: #F0EEE9;
+    color: #0E0E0E;
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
   }
   .card {
-    background: var(--bg-panel); border: 1px solid var(--border-bright);
+    background: #DFDDDA; border: 1px solid #DFDDDA;
     border-radius: 20px; padding: 48px 40px; text-align: center;
     max-width: 440px; width: 100%;
     box-shadow: 0 32px 80px rgba(0,0,0,.6);
@@ -57,18 +64,18 @@
   @keyframes ringPop { from { transform:scale(.4); opacity:0; } to { transform:scale(1); opacity:1; } }
   .ring i { width: 36px; height: 36px; }
   .title { font-size: 1.4rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -.02em; }
-  .sub { font-size: .88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 28px; }
+  .sub { font-size: .88rem; color: #5A5651; line-height: 1.65; margin-bottom: 28px; }
   .details {
-    background: var(--bg-card); border: 1px solid var(--border);
+    background: #DFDDDA; border: 1px solid #DFDDDA;
     border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; text-align: left;
   }
   .d-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: .8rem; }
-  .d-label { color: var(--text-mid); }
-  .d-val { font-weight: 600; color: var(--text-white); }
+  .d-label { color: #5A5651; }
+  .d-val { font-weight: 600; color: #0E0E0E; }
   .btns { display: flex; gap: 10px; }
   .btn-primary {
     flex: 1; padding: 12px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--blue-bright), #5a4dff);
+    background: #0E0E0E;
     border: none; color: #fff; font-family: inherit;
     font-size: .88rem; font-weight: 700; cursor: pointer;
     transition: all .15s; text-decoration: none; display: flex;
@@ -77,16 +84,16 @@
   .btn-primary:hover { transform: translateY(-1px); }
   .btn-ghost {
     flex: 1; padding: 12px; border-radius: 10px;
-    background: var(--bg-card); border: 1px solid var(--border-bright);
-    color: var(--text-light); font-family: inherit;
+    background: #DFDDDA; border: 1px solid #DFDDDA;
+    color: #5A5651; font-family: inherit;
     font-size: .88rem; font-weight: 600; cursor: pointer;
     transition: all .15s; text-decoration: none; display: flex;
     align-items: center; justify-content: center;
   }
-  .btn-ghost:hover { color: var(--text-white); }
+  .btn-ghost:hover { color: #0E0E0E; }
   .spinner {
     width: 32px; height: 32px; border-radius: 50%;
-    border: 3px solid var(--border-bright); border-top-color: var(--blue-bright);
+    border: 3px solid #DFDDDA; border-top-color: #0E0E0E;
     margin: 0 auto 20px; animation: spin .8s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }

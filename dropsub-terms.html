@@ -10,60 +10,67 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-deepest:    #080f1c;
-      --bg-dark:       #0c1527;
-      --bg-panel:      #0f1d35;
-      --bg-card:       #132040;
-      --bg-hover:      #1a2d50;
-      --blue-bright:   #2979ff;
-      --blue-mid:      #1a56d6;
-      --blue-glow:     #3d8bff;
-      --blue-dim:      #1c3a6e;
-      --accent-gold:   #f5a623;
-      --accent-amber:  #e8921a;
+
+    --black:     #0E0E0E;
+    --lime:      #DCEB8C;
+    --gray:      #DFDDDA;
+    --cream:     #F0EEE9;
+    --dark-gray: #2B2B2B;
+    --muted:     #5A5651;
+      --bg-deepest:    #F0EEE9;
+      --bg-dark:       #F0EEE9;
+      --bg-panel:      #DFDDDA;
+      --bg-card:       #DFDDDA;
+      --bg-hover:      #DFDDDA;
+      --blue-bright:   #0E0E0E;
+      --blue-mid:      #0E0E0E;
+      --blue-glow:     #0E0E0E;
+      --blue-dim:      #DFDDDA;
+      --accent-gold:   #0E0E0E;
+      --accent-amber:  #5A5651;
       --text-white:    #ffffff;
-      --text-light:    #c8d8f0;
-      --text-mid:      #7a9cc8;
-      --text-dim:      #3d5a8a;
-      --border:        #1a2d50;
-      --border-bright: #253d6e;
+      --text-light:    #5A5651;
+      --text-mid:      #5A5651;
+      --text-dim:      #DFDDDA;
+      --border:        #DFDDDA;
+      --border-bright: #DFDDDA;
       --radius:        8px;
     }
 
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg-deepest); color: var(--text-white); overflow-x: hidden; }
+    body { font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; overflow-x: hidden; }
 
     /* ── BACKGROUND ──────────────────────────────── */
     .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .07; }
-    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, #2979ff, #7c4dff); top: -200px; left: -200px; }
-    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #2979ff, transparent); bottom: 20%; right: -100px; opacity: .05; }
-    .bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(41,121,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(41,121,255,.025) 1px, transparent 1px); background-size: 44px 44px; }
+    .orb-1 { width: 600px; height: 600px; background: #2B2B2B; top: -200px; left: -200px; }
+    .orb-2 { width: 400px; height: 400px; background: #2B2B2B; bottom: 20%; right: -100px; opacity: .05; }
+    .bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px); background-size: 44px 44px; }
 
     /* ── WRAPPER ─────────────────────────────────── */
     .wrap { position: relative; z-index: 1; }
 
     /* ── NAV ─────────────────────────────────────── */
-    .nav { position: sticky; top: 0; z-index: 100; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: rgba(8,15,28,.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); transition: box-shadow .2s; }
+    .nav { position: sticky; top: 0; z-index: 100; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: rgba(14,14,14,.9); backdrop-filter: blur(16px); border-bottom: 1px solid #DFDDDA; transition: box-shadow .2s; }
     .nav-left { display: flex; align-items: center; gap: 40px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; text-decoration: none; color: var(--text-white); }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; text-decoration: none; color: #0E0E0E; }
     .logo-icon { width: 34px; height: 34px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
     .logo-icon svg { width: 22px; height: 22px; }
-    .nav-breadcrumb { font-size: .82rem; color: var(--text-dim); display: flex; align-items: center; gap: 8px; }
-    .nav-breadcrumb a { color: var(--text-mid); text-decoration: none; transition: color .15s; }
-    .nav-breadcrumb a:hover { color: var(--text-white); }
-    .nav-breadcrumb span { color: var(--text-dim); }
+    .nav-breadcrumb { font-size: .82rem; color: #5A5651; display: flex; align-items: center; gap: 8px; }
+    .nav-breadcrumb a { color: #5A5651; text-decoration: none; transition: color .15s; }
+    .nav-breadcrumb a:hover { color: #0E0E0E; }
+    .nav-breadcrumb span { color: #5A5651; }
     .nav-right { display: flex; align-items: center; gap: 10px; }
-    .btn-ghost { padding: 7px 18px; border-radius: 20px; background: none; border: 1px solid var(--border-bright); color: var(--text-light); font-family: inherit; font-size: .84rem; font-weight: 500; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block; }
-    .btn-ghost:hover { border-color: var(--blue-bright); color: var(--text-white); }
-    .btn-primary { padding: 8px 20px; border-radius: 20px; background: linear-gradient(135deg, var(--blue-bright), #5a4dff); border: none; color: #fff; font-family: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block; box-shadow: 0 4px 16px rgba(41,121,255,.3); }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(41,121,255,.45); }
+    .btn-ghost { padding: 7px 18px; border-radius: 20px; background: none; border: 1px solid #DFDDDA; color: #DFDDDA; font-family: inherit; font-size: .84rem; font-weight: 500; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block; }
+    .btn-ghost:hover { border-color: #fff; color: #fff; }
+    .btn-primary { padding: 8px 20px; border-radius: 20px; background: #0E0E0E; border: none; color: #fff; font-family: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block;  }
+    .btn-primary:hover { transform: translateY(-1px);  }
 
     /* ── PAGE HERO ───────────────────────────────── */
     .doc-hero { padding: 64px 48px 48px; max-width: 1100px; margin: 0 auto; }
-    .doc-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(41,121,255,.12); border: 1px solid rgba(41,121,255,.25); border-radius: 20px; padding: 5px 14px; font-size: .7rem; font-weight: 700; color: var(--blue-glow); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px; }
+    .doc-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius: 20px; padding: 5px 14px; font-size: .7rem; font-weight: 700; color: #DCEB8C; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px; }
     .doc-title { font-size: 2.8rem; font-weight: 900; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 14px; }
-    .doc-meta { font-size: .82rem; color: var(--text-dim); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .doc-meta { font-size: .82rem; color: #5A5651; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .doc-meta-item { display: flex; align-items: center; gap: 5px; }
 
     /* ── CONTENT LAYOUT ──────────────────────────── */
@@ -71,49 +78,49 @@
 
     /* ── TOC ─────────────────────────────────────── */
     .toc { position: sticky; top: 80px; }
-    .toc-title { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+    .toc-title { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; margin-bottom: 12px; }
     .toc-links { display: flex; flex-direction: column; gap: 2px; }
-    .toc-link { padding: 6px 10px; border-radius: 6px; font-size: .78rem; color: var(--text-dim); text-decoration: none; transition: all .12s; border-left: 2px solid transparent; line-height: 1.4; }
-    .toc-link:hover { color: var(--text-light); background: var(--bg-card); border-left-color: var(--blue-dim); }
-    .toc-link.active { color: var(--blue-glow); background: rgba(41,121,255,.08); border-left-color: var(--blue-bright); }
-    .toc-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .toc-link { padding: 6px 10px; border-radius: 6px; font-size: .78rem; color: #5A5651; text-decoration: none; transition: all .12s; border-left: 2px solid transparent; line-height: 1.4; }
+    .toc-link:hover { color: #5A5651; background: #DFDDDA; border-left-color: #DFDDDA; }
+    .toc-link.active { color: #DCEB8C; background: rgba(43,43,43,0.08); border-left-color: #0E0E0E; }
+    .toc-divider { height: 1px; background: #DFDDDA; margin: 8px 0; }
     .toc-other { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
-    .toc-other a { font-size: .74rem; color: var(--text-dim); text-decoration: none; padding: 4px 10px; border-radius: 6px; transition: all .12s; }
-    .toc-other a:hover { color: var(--text-mid); background: var(--bg-card); }
+    .toc-other a { font-size: .74rem; color: #5A5651; text-decoration: none; padding: 4px 10px; border-radius: 6px; transition: all .12s; }
+    .toc-other a:hover { color: #5A5651; background: #DFDDDA; }
 
     /* ── DOCUMENT CONTENT ────────────────────────── */
     .doc-content { min-width: 0; }
-    .doc-intro { background: var(--bg-card); border: 1px solid var(--border-bright); border-left: 3px solid var(--blue-bright); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-bottom: 36px; font-size: .85rem; color: var(--text-light); line-height: 1.65; }
-    .doc-intro strong { color: var(--text-white); }
+    .doc-intro { background: #DFDDDA; border: 1px solid #DFDDDA; border-left: 3px solid #0E0E0E; border-radius: 0 10px 10px 0; padding: 16px 20px; margin-bottom: 36px; font-size: .85rem; color: #5A5651; line-height: 1.65; }
+    .doc-intro strong { color: #0E0E0E; }
 
     .doc-section { margin-bottom: 40px; scroll-margin-top: 88px; }
-    .doc-section + .doc-section { padding-top: 40px; border-top: 1px solid var(--border); }
-    .section-num { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 6px; }
-    .section-title { font-size: 1.2rem; font-weight: 800; color: var(--text-white); margin-bottom: 14px; letter-spacing: -.01em; }
-    .doc-p { font-size: .9rem; color: var(--text-light); line-height: 1.8; margin-bottom: 14px; }
+    .doc-section + .doc-section { padding-top: 40px; border-top: 1px solid #DFDDDA; }
+    .section-num { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0E0E0E; margin-bottom: 6px; }
+    .section-title { font-size: 1.2rem; font-weight: 800; color: #0E0E0E; margin-bottom: 14px; letter-spacing: -.01em; }
+    .doc-p { font-size: .9rem; color: #5A5651; line-height: 1.8; margin-bottom: 14px; }
     .doc-p:last-child { margin-bottom: 0; }
-    .doc-p a { color: var(--blue-glow); text-decoration: none; transition: color .12s; }
-    .doc-p a:hover { color: var(--text-white); text-decoration: underline; }
+    .doc-p a { color: #0E0E0E; text-decoration: none; transition: color .12s; }
+    .doc-p a:hover { color: #0E0E0E; text-decoration: underline; }
     .doc-list { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
-    .doc-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--text-light); line-height: 1.65; }
-    .doc-list li::before { content: '→'; color: var(--blue-bright); font-size: .78rem; margin-top: 3px; flex-shrink: 0; }
-    .doc-callout { background: rgba(245,166,35,.07); border: 1px solid rgba(245,166,35,.2); border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: .83rem; color: var(--text-light); line-height: 1.65; }
+    .doc-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: #5A5651; line-height: 1.65; }
+    .doc-list li::before { content: '→'; color: #0E0E0E; font-size: .78rem; margin-top: 3px; flex-shrink: 0; }
+    .doc-callout { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: .83rem; color: #5A5651; line-height: 1.65; }
     .doc-callout strong { color: var(--accent-gold); }
-    .doc-h3 { font-size: .95rem; font-weight: 700; color: var(--text-white); margin: 18px 0 8px; }
+    .doc-h3 { font-size: .95rem; font-weight: 700; color: #0E0E0E; margin: 18px 0 8px; }
 
     /* ── FOOTER ──────────────────────────────────── */
-    footer { background: var(--bg-panel); border-top: 1px solid var(--border); padding: 60px 48px 40px; }
+    footer { background: #DFDDDA; border-top: 1px solid #DFDDDA; padding: 60px 48px 40px; }
     .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
-    .footer-logo { display: flex; align-items: center; gap:0; font-weight: 800; font-size: .95rem; margin-bottom: 14px; text-decoration: none; color: var(--text-white); }
+    .footer-logo { display: flex; align-items: center; gap:0; font-weight: 800; font-size: .95rem; margin-bottom: 14px; text-decoration: none; color: #0E0E0E; }
     .footer-logo-icon { width: 30px; height: 30px; background: #fff; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
     .footer-logo-icon svg { width: 18px; height: 18px; }
-    .footer-desc { font-size: .83rem; color: var(--text-dim); line-height: 1.65; max-width: 280px; margin-bottom: 20px; }
-    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; }
+    .footer-desc { font-size: .83rem; color: #5A5651; line-height: 1.65; max-width: 280px; margin-bottom: 20px; }
+    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
-    .footer-link { font-size: .83rem; color: var(--text-mid); text-decoration: none; transition: color .15s; }
-    .footer-link:hover { color: var(--text-white); }
-    .footer-link.active { color: var(--text-white); }
-    .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: var(--text-dim); }
+    .footer-link { font-size: .83rem; color: #5A5651; text-decoration: none; transition: color .15s; }
+    .footer-link:hover { color: #0E0E0E; }
+    .footer-link.active { color: #0E0E0E; }
+    .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid #DFDDDA; display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: #5A5651; }
 
     /* ── RESPONSIVE ──────────────────────────────── */
     @media (max-width: 860px) {
@@ -144,8 +151,7 @@
   <nav class="nav" id="nav">
     <div class="nav-left">
       <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;">
-  
+  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
       <div class="nav-breadcrumb">
         <a href="dropsub-landing.html">Home</a>
@@ -165,7 +171,7 @@
     <h1 class="doc-title">Terms of Service</h1>
     <div class="doc-meta">
       <div class="doc-meta-item"><i data-lucide="calendar"></i> Last updated: June 1, 2025</div>
-      <div class="doc-meta-item"><i data-lucide="mail"></i> Questions: <a href="mailto:legal@dropsub.com" style="color:var(--blue-glow);text-decoration:none;">legal@dropsub.com</a></div>
+      <div class="doc-meta-item"><i data-lucide="mail"></i> Questions: <a href="mailto:legal@dropsub.com" style="color:#0E0E0E;text-decoration:none;">legal@dropsub.com</a></div>
     </div>
   </div>
 
@@ -306,7 +312,7 @@
         <p class="doc-p">Artists retain all ownership of their content. By uploading content to DropSub, you grant DropSub a limited, non-exclusive, royalty-free, worldwide license to host, store, display, transcode, and transmit your content solely for the purpose of providing and improving the Service.</p>
         <p class="doc-p">This license does not permit DropSub to sell, redistribute, or commercially exploit your content for any purpose other than operating the Service. DropSub will not use your content in marketing materials, advertising campaigns, or for any purpose beyond delivering it to authorized users without your explicit written consent.</p>
         <p class="doc-p">When a Fan purchases access to content, that Fan receives a limited, personal, non-transferable, non-sublicensable license to view and access the purchased content through the DropSub platform. No other rights are granted. Fans do not acquire any ownership interest in content through their subscriptions or purchases.</p>
-        <div class="doc-callout"><strong>DMCA:</strong> DropSub respects intellectual property rights and complies with the Digital Millennium Copyright Act (DMCA). If you believe content on DropSub infringes your copyright, please send a takedown notice to <a href="mailto:legal@dropsub.com" style="color:var(--blue-glow);">legal@dropsub.com</a>.</div>
+        <div class="doc-callout"><strong>DMCA:</strong> DropSub respects intellectual property rights and complies with the Digital Millennium Copyright Act (DMCA). If you believe content on DropSub infringes your copyright, please send a takedown notice to <a href="mailto:legal@dropsub.com" style="color:#0E0E0E;">legal@dropsub.com</a>.</div>
       </div>
 
       <!-- §8 -->
@@ -378,8 +384,8 @@
     <div class="footer-inner">
       <div>
         <a class="footer-logo" href="dropsub-landing.html">
-        <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;">
-      </a>
+  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+</a>
         <p class="footer-desc">The alternative to Dropbox where fans pay to access an artist's creative assets and archives. Built for artists, managers, and the fans who love them.</p>
       </div>
       <div>
