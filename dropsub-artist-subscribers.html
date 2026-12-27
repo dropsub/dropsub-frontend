@@ -451,9 +451,9 @@
     })
       .then(function(res) {
         if (res.status === 404) {
-          // Endpoint not yet implemented — show empty state
-          showEmpty('No subscribers yet', 'When fans subscribe to your drops, they\'ll appear here. Create a drop and set a subscription price to get started.');
-          document.getElementById('totalSubsCount').textContent = '0';
+          // Endpoint not yet implemented — subscriber count comes from /dashboard
+          showEmpty('Subscriber list unavailable', 'The subscriber detail endpoint is not yet implemented. The count above reflects your active subscriptions from the dashboard.');
+          _loading = false;
           return null;
         }
         if (res.status === 401) {
@@ -462,7 +462,7 @@
         }
         if (!res.ok) {
           showEmpty('Could not load subscribers', 'There was a problem fetching your subscriber list. Please try again later.');
-          document.getElementById('totalSubsCount').textContent = '—';
+          _loading = false;
           return null;
         }
         return res.json();
@@ -471,8 +471,12 @@
         _loading = false;
         if (!data) return;
         _allSubs = (data.subscribers || data) || [];
-        var total = data.total != null ? data.total : _allSubs.length;
-        document.getElementById('totalSubsCount').textContent = total.toLocaleString();
+        // Only override the total card if the endpoint is live and returns a total
+        if (data.total != null) {
+          document.getElementById('totalSubsCount').textContent = data.total.toLocaleString();
+        } else if (_allSubs.length > 0) {
+          document.getElementById('totalSubsCount').textContent = _allSubs.length.toLocaleString();
+        }
 
         // Populate folder filter from unique folder names
         var folders = {};
@@ -492,7 +496,6 @@
       .catch(function() {
         _loading = false;
         showEmpty('Could not load subscribers', 'There was a network error. Please check your connection and try again.');
-        document.getElementById('totalSubsCount').textContent = '—';
       });
   }
 
@@ -676,7 +679,8 @@
         _artistId = (user.artist && user.artist.id) || null;
 
         if (_artistId) {
-          // Load dashboard stats for sidebar revenue/subs counts
+          // Dashboard is the authoritative source for subscriber count — drives
+          // the total card, sidebar, and nav badge so they always agree.
           fetch('https://api.dropsub.com/api/artists/' + _artistId + '/dashboard', {
             headers: { 'Authorization': 'Bearer ' + token() }
           })
@@ -684,8 +688,9 @@
             .then(function(d) {
               if (!d) return;
               var subs = d.stats && d.stats.subscribers != null ? d.stats.subscribers : 0;
-              document.getElementById('sidebarSubs').textContent = subs.toLocaleString();
-              document.getElementById('navSubsBadge').textContent = subs.toLocaleString();
+              document.getElementById('totalSubsCount').textContent = subs.toLocaleString();
+              document.getElementById('sidebarSubs').textContent    = subs.toLocaleString();
+              document.getElementById('navSubsBadge').textContent   = subs.toLocaleString();
               if (d.stats && d.stats.revenue_cents != null) {
                 var rev = '$' + (d.stats.revenue_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 document.getElementById('sidebarRevenue').textContent = rev;
@@ -699,6 +704,7 @@
         } else {
           showEmpty('No subscribers yet', 'No artist profile found for your account.');
           document.getElementById('totalSubsCount').textContent = '0';
+          document.getElementById('subsSkeleton').style.display = 'none';
         }
       })
       .catch(function() {});
