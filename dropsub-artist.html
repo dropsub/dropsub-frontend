@@ -15,7 +15,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -49,11 +49,11 @@
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .btn-nav { padding: 6px 14px; border-radius: 8px; font-family: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .15s; text-decoration: none; }
     .btn-nav-ghost { background: transparent; border: 1px solid #FFFFFF; color: #FFFFFF; }
-    .btn-nav-ghost:hover { border-color: #DCEB8C; color: #DCEB8C; }
-    .btn-nav-primary { background: #DCEB8C; border: none; color: #0E0E0E; }
+    .btn-nav-ghost:hover { border-color: #50C878; color: #50C878; }
+    .btn-nav-primary { background: #50C878; border: none; color: #0E0E0E; }
     .btn-nav-primary:hover { opacity: .9; }
     .back-link { display: flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: rgba(255,255,255,0.75); text-decoration: none; padding: 5px 10px; border-radius: 7px; transition: all .15s; }
-    .back-link:hover { color: #DCEB8C; }
+    .back-link:hover { color: #50C878; }
     .user-menu-wrap { position: relative; }
     .user-avatar { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2B2B2B; background: #2B2B2B; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 700; color: #FFFFFF; cursor: pointer; overflow: hidden; }
     .user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; min-width: 180px; box-shadow: 0 12px 40px rgba(0,0,0,.5); z-index: 100; overflow: hidden; }
@@ -104,13 +104,13 @@
     /* ── FORM CONTROLS ── */
     .filter-select { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 8px; color: #0E0E0E; font-family: inherit; font-size: .8rem; font-weight: 600; padding: 8px 30px 8px 12px; cursor: pointer; appearance: none; -webkit-appearance: none; outline: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-color: #F0EEE9; transition: border-color .15s; }
     .filter-select:hover { border-color: #0E0E0E; }
-    .filter-select:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .filter-select:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     .filter-select option { background: #F0EEE9; color: #0E0E0E; }
     .date-range { display: flex; align-items: center; gap: 6px; }
     .date-input { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 8px; color: #0E0E0E; font-family: inherit; font-size: .78rem; padding: 7px 10px; cursor: pointer; outline: none; transition: border-color .15s; }
     .date-input::-webkit-calendar-picker-indicator { cursor: pointer; }
     .date-input:hover { border-color: #0E0E0E; }
-    .date-input:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .date-input:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     .date-sep { color: #5A5651; font-size: .78rem; }
     .filter-clear { background: none; border: 1.5px solid #5A5651; border-radius: 8px; color: #5A5651; font-family: inherit; font-size: .78rem; font-weight: 600; padding: 7px 12px; cursor: pointer; transition: all .15s; }
     .filter-clear:hover { border-color: #0E0E0E; color: #0E0E0E; }
@@ -129,8 +129,8 @@
     .fc-access-badge { font-size: .6rem; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
     .badge-free         { background: rgba(74,222,128,.15); border: 1px solid rgba(74,222,128,.3); color: #4ade80; }
     .badge-subscription { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); color: #0E0E0E; }
-    .badge-premium      { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
-    .badge-collab       { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
+    .badge-premium      { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
+    .badge-collab       { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
     .badge-locked { position: absolute; top: 10px; right: 10px; font-size: .95rem; }
     .fc-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .fc-name { font-size: .88rem; font-weight: 700; line-height: 1.6; }
@@ -145,7 +145,7 @@
     .fc-btn-sub { background: transparent; border: 1px solid #0E0E0E; color: #0E0E0E; }
     .fc-btn-sub:hover { background: rgba(43,43,43,0.08); }
     .fc-btn-buy { background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); }
-    .fc-btn-buy:hover { background: rgba(220,235,140,0.35); }
+    .fc-btn-buy:hover { background: rgba(80,200,120,0.35); }
 
     /* ── EMPTY STATE ─────────────────────────────── */
     .empty-drops { text-align: center; padding: 52px 24px; color: #5A5651; }
@@ -156,7 +156,7 @@
     .follow-btn { margin-top: 12px; display: inline-block; padding: 7px 22px; border-radius: 20px; font-family: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .15s; border: 1px solid #DFDDDA; background: transparent; color: #5A5651; }
     .follow-btn:hover { border-color: #0E0E0E; color: #0E0E0E; background: rgba(43,43,43,0.08); }
     .follow-btn.following { border-color: var(--success); color: var(--success); }
-    .follow-btn.following:hover { background: rgba(63,160,106,.08); }
+    .follow-btn.following:hover { background: rgba(31,122,74,.08); }
 
     /* ── DIVIDER ─────────────────────────────────── */
     .section-divider { height: 1px; background: #DFDDDA; max-width: 900px; margin: 0 auto 28px; }

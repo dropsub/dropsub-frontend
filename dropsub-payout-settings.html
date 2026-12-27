@@ -15,7 +15,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -34,7 +34,7 @@
       --blue-dim:      #DFDDDA;
       --accent-gold:   #0E0E0E;
       --accent-amber:  #5A5651;
-      --success:       #3fa06a;
+      --success:       #1F7A4A;
       --error:         #ff4f6a;
       --text-white:    #ffffff;
       --text-light:    #5A5651;
@@ -57,7 +57,7 @@
     .logo-icon svg { width: 20px; height: 20px; }
     .nav-tabs { display: flex; gap: 2px; }
     .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .8rem; font-weight: 500; color: #FFFFFF; cursor: pointer; transition: all .15s; text-decoration: none; }
-    .nav-tab:hover { color: #DCEB8C; }
+    .nav-tab:hover { color: #50C878; }
     .nav-tab.active { background: #FFFFFF; color: #0E0E0E; }
     .topnav-right { display: flex; align-items: center; gap: 10px; }
     .notif-btn { display: flex; align-items: center; justify-content: center; font-size: .85rem; cursor: pointer; position: relative; color: #FFFFFF; }
@@ -185,8 +185,8 @@
     /* Connected/status states */
     .connect-status { padding: 20px 24px; display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
     .connect-status-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
-    .connect-status-icon.enabled    { background: rgba(63,160,106,.15); }
-    .connect-status-icon.pending    { background: rgba(220,235,140,0.35); }
+    .connect-status-icon.enabled    { background: rgba(31,122,74,.15); }
+    .connect-status-icon.pending    { background: rgba(80,200,120,0.35); }
     .connect-status-icon.restricted { background: rgba(255,79,106,.12); }
     .connect-status-body { flex: 1; min-width: 200px; }
     .connect-status-title { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
@@ -196,8 +196,8 @@
     .connect-status-desc { font-size: .8rem; color: #5A5651; line-height: 1.5; max-width: 480px; }
     .connect-status-chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .status-chip { display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: .68rem; font-weight: 600; }
-    .status-chip.ok      { background: rgba(63,160,106,.15); color: var(--success); }
-    .status-chip.warn    { background: rgba(220,235,140,0.35); color: var(--accent-gold); }
+    .status-chip.ok      { background: rgba(31,122,74,.15); color: var(--success); }
+    .status-chip.warn    { background: rgba(80,200,120,0.35); color: var(--accent-gold); }
     .status-chip.fail    { background: rgba(255,79,106,.12); color: var(--error); }
     .connect-status-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn-stripe-sm { display: flex; align-items: center; gap: 7px; background: var(--stripe-purple); border: none; border-radius: 8px; padding: 8px 16px; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
@@ -227,9 +227,9 @@
     .bank-name { font-size: .78rem; color: #5A5651; }
     .bank-last4 { font-size: .68rem; color: #5A5651; }
     .payout-status { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .payout-status.paid       { background: rgba(63,160,106,.15); color: var(--success); }
-    .payout-status.pending    { background: rgba(43,43,43,0.08); color: #DCEB8C; }
-    .payout-status.in_transit { background: rgba(220,235,140,0.35); color: var(--accent-gold); }
+    .payout-status.paid       { background: rgba(31,122,74,.15); color: var(--success); }
+    .payout-status.pending    { background: rgba(43,43,43,0.08); color: #0E0E0E; }
+    .payout-status.in_transit { background: rgba(80,200,120,0.35); color: var(--accent-gold); }
     .payout-status.failed     { background: rgba(255,79,106,.12); color: var(--error); }
     .payout-status.canceled   { background: rgba(43,43,43,.2); color: #5A5651; }
 

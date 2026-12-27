@@ -15,7 +15,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -54,7 +54,7 @@
     .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .14; }
     .orb-1 {
       width: 700px; height: 700px;
-      background: #DCEB8C;
+      background: #50C878;
       top: -200px; right: -200px;
       animation: drift1 18s ease-in-out infinite;
     }
@@ -94,7 +94,7 @@
       font-size: .84rem; font-weight: 500; color: #FFFFFF;
       text-decoration: none; cursor: pointer; transition: all .15s;
     }
-    .nav-link:hover { color: #DCEB8C; }
+    .nav-link:hover { color: #50C878; }
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .btn-ghost {
       padding: 7px 18px; border-radius: 20px;
@@ -103,10 +103,10 @@
       font-size: .84rem; font-weight: 500; cursor: pointer; transition: all .15s;
       text-decoration: none; display: inline-block;
     }
-    .btn-ghost:hover { border-color: #DCEB8C; color: #DCEB8C; }
+    .btn-ghost:hover { border-color: #50C878; color: #50C878; }
     .btn-primary {
       padding: 8px 20px; border-radius: 20px;
-      background: #DCEB8C;
+      background: #50C878;
       border: none; color: #0E0E0E; font-family: inherit;
       font-size: .84rem; font-weight: 700; cursor: pointer;
       transition: all .15s; text-decoration: none; display: inline-block;
@@ -120,7 +120,7 @@
     .info-hero { padding: 120px 48px 80px; max-width: 800px; }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA;
+      background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA;
       border-radius: 20px; padding: 5px 14px;
       font-size: .73rem; font-weight: 700; color: var(--accent-gold);
       letter-spacing: .08em; text-transform: uppercase;
@@ -141,7 +141,7 @@
     /* ── SECTION HEADERS ────────────────────────────── */
     .section-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA;
+      background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA;
       border-radius: 20px; padding: 4px 14px;
       font-size: .7rem; font-weight: 700; color: var(--accent-gold);
       letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
@@ -170,7 +170,7 @@
     .bullet-icon {
       flex-shrink: 0; margin-top: 1px;
       width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(220,235,140,0.35); color: var(--accent-gold);
+      background: rgba(80,200,120,0.35); color: var(--accent-gold);
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -187,14 +187,14 @@
     }
     .tier-card.featured {
       border-color: var(--accent-gold);
-      box-shadow: 0 0 40px rgba(220,235,140,0.35), inset 0 0 40px rgba(220,235,140,0.35);
+      box-shadow: 0 0 40px rgba(80,200,120,0.35), inset 0 0 40px rgba(80,200,120,0.35);
     }
     .tier-featured-badge {
       position: absolute; top: 16px; right: 16px;
       background: #0E0E0E;
       border-radius: 20px; padding: 3px 10px;
       font-size: .65rem; font-weight: 700; letter-spacing: .06em;
-      letter-spacing: 0.08em; text-transform: uppercase; color: #DCEB8C;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #50C878;
     }
     .tier-card:hover { transform: translateY(-4px); border-color: #DFDDDA; }
     .tier-card.featured:hover { border-color: var(--accent-amber); }
@@ -203,8 +203,8 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.4rem; margin-bottom: 20px;
     }
-    .tier-icon.free    { background: rgba(63,160,106,.15); }
-    .tier-icon.sub     { background: rgba(220,235,140,0.35); }
+    .tier-icon.free    { background: rgba(31,122,74,.15); }
+    .tier-icon.sub     { background: rgba(80,200,120,0.35); }
     .tier-icon.premium { background: rgba(43,43,43,0.08); }
     .tier-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
     .tier-price { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; color: #0E0E0E; }
@@ -218,7 +218,7 @@
       flex-shrink: 0; font-size: .7rem;
     }
     .tf-check.blue  { background: rgba(43,43,43,0.08); color: #0E0E0E; }
-    .tf-check.green { background: rgba(63,160,106,.2); color: #3fa06a; }
+    .tf-check.green { background: rgba(31,122,74,.2); color: #1F7A4A; }
     .tf-check.gold  { background: #DFDDDA; color: var(--accent-gold); }
 
     /* ── CTA BAND ─────────────────────────────────── */
@@ -308,7 +308,7 @@
       color: #FFFFFF; text-decoration: none; min-height: 44px;
       transition: color .15s;
     }
-    .mob-link:hover { color: #DCEB8C; }
+    .mob-link:hover { color: #50C878; }
 
     @media (max-width: 768px) {
       .nav { padding: 0 16px; }

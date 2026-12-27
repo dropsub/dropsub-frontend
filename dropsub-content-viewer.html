@@ -15,7 +15,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -71,7 +71,7 @@
       font-weight: 500; color: #FFFFFF; cursor: pointer;
       transition: all .15s; text-decoration: none;
     }
-    .nav-link:hover { color: #DCEB8C; }
+    .nav-link:hover { color: #50C878; }
     .topnav-right { display: flex; align-items: center; gap: 12px; }
     /* ── SEARCH (black header) ── */
     .search-bar {
@@ -151,7 +151,7 @@
       font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     }
     .tier-badge.sub      { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); color: #0E0E0E; }
-    .tier-badge.premium  { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
+    .tier-badge.premium  { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
     .tier-badge.free     { background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.2); color: #4ade80; }
 
     /* ── TOOLBAR ─────────────────────────────────────── */
@@ -166,12 +166,12 @@
       display: flex; align-items: center; gap: 5px;
     }
     .filter-tab:hover { background: #2B2B2B; color: #fff; }
-    .filter-tab.active { background: rgba(43,43,43,0.08); color: #DCEB8C; }
+    .filter-tab.active { background: rgba(43,43,43,0.08); color: #0E0E0E; }
     .filter-tab .tab-count {
       background: #DFDDDA; border-radius: 10px;
       padding: 1px 6px; font-size: .65rem; color: #5A5651;
     }
-    .filter-tab.active .tab-count { background: rgba(43,43,43,0.08); color: #DCEB8C; }
+    .filter-tab.active .tab-count { background: rgba(43,43,43,0.08); color: #0E0E0E; }
     .toolbar-spacer { flex: 1; }
     .sort-select {
       background: #F0EEE9; border: 1.5px solid #5A5651;
@@ -183,7 +183,7 @@
       padding-right: 24px; background-color: #F0EEE9;
     }
     .sort-select:hover { border-color: #0E0E0E; }
-    .sort-select:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .sort-select:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     .sort-select option { background: #F0EEE9; color: #0E0E0E; }
     .view-toggle { display: flex; gap: 2px; }
     .view-btn {
@@ -225,7 +225,7 @@
     }
     .state-icon.error   { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2); }
     .state-icon.empty   { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); }
-    .state-icon.lock    { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; }
+    .state-icon.lock    { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; }
     .state-title { font-size: 1.1rem; font-weight: 700; }
     .state-title.error  { color: #f87171; }
     .state-desc  { font-size: .85rem; color: #5A5651; max-width: 340px; line-height: 1.65; }
@@ -246,7 +246,7 @@
     .btn-upgrade-cta {
       padding: 12px 0; border-radius: 10px; text-align: center;
       background: #0E0E0E;
-      border: none; color: #DCEB8C; font-family: inherit;
+      border: none; color: #50C878; font-family: inherit;
       font-size: .88rem; font-weight: 700; cursor: pointer;
       transition: all .15s; text-decoration: none; display: block;
       box-shadow: 0 4px 18px #DFDDDA; letter-spacing: .02em;
@@ -648,7 +648,7 @@
     .user-dropdown-divider { height: 1px; background: #DFDDDA; margin: 4px 0; }
     .nav-tabs { display: flex; gap: 4px; }
     .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .82rem; font-weight: 500; color: #FFFFFF; cursor: pointer; transition: all .15s; text-decoration: none; }
-    .nav-tab:hover { color: #DCEB8C; }
+    .nav-tab:hover { color: #50C878; }
     .nav-tab.active { background: #FFFFFF; color: #0E0E0E; }
 
   .mob-hamburger {
@@ -668,7 +668,7 @@
     text-decoration: none; border-bottom: 1px solid #2B2B2B;
     min-height: 44px; transition: color .12s;
   }
-  .mob-menu-link:hover { color: #DCEB8C; }
+  .mob-menu-link:hover { color: #50C878; }
 
   @media (max-width: 768px) {
     html, body { height: auto; overflow: auto; }

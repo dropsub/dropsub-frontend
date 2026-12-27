@@ -16,7 +16,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -28,7 +28,7 @@
       --bg-row:        #F0EEE9;
       --accent:        #0E0E0E;
       --accent-dim:    #DFDDDA;
-      --success:       #3fa06a;
+      --success:       #1F7A4A;
       --warning:       #5A5651;
       --error:         #ff4f6a;
       --text-white:    #ffffff;
@@ -142,8 +142,8 @@
       display: inline-flex; align-items: center; gap: 5px;
       padding: 2px 9px; border-radius: 12px; font-size: .72rem; font-weight: 600;
     }
-    .status-badge.pending  { background: rgba(220,235,140,0.35); color: #0E0E0E; }
-    .status-badge.approved { background: rgba(63,160,106,.15); color: #4cc98b; }
+    .status-badge.pending  { background: rgba(80,200,120,0.35); color: #0E0E0E; }
+    .status-badge.approved { background: rgba(31,122,74,.15); color: #4cc98b; }
     .status-badge.rejected { background: rgba(255,79,106,.15); color: #ff4f6a; }
 
     /* Card layout (mobile) */
@@ -241,7 +241,7 @@
     }
     .note-field::placeholder { color: #5A5651; opacity: 1; }
     .note-field:hover { border-color: #0E0E0E; }
-    .note-field:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .note-field:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     .btn-row { display: flex; gap: 8px; }
     .btn-approve, .btn-reject {
       flex: 1; padding: 9px 14px; border-radius: 8px;
@@ -296,7 +296,7 @@
       margin-bottom: 12px;
     }
     .reviewed-banner.show { display: flex; }
-    .reviewed-banner.approved { background: rgba(63,160,106,.12); color: #4cc98b; }
+    .reviewed-banner.approved { background: rgba(31,122,74,.12); color: #4cc98b; }
     .reviewed-banner.rejected { background: rgba(255,79,106,.12); color: #ff4f6a; }
 
     /* ── RESPONSIVE ───────────────────────────── */

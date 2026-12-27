@@ -14,7 +14,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -23,7 +23,7 @@
       --bg-hover:#DFDDDA; --blue-bright:#0E0E0E; --blue-mid:#0E0E0E; --blue-glow:#0E0E0E;
       --blue-dim:#DFDDDA; --accent-gold:#0E0E0E; --accent-amber:#5A5651;
       --text-white:#ffffff; --text-light:#5A5651; --text-mid:#5A5651; --text-dim:#DFDDDA;
-      --border:#DFDDDA; --border-bright:#DFDDDA; --success:#3fa06a; --error:#ff4f6a; --radius:8px;
+      --border:#DFDDDA; --border-bright:#DFDDDA; --success:#1F7A4A; --error:#ff4f6a; --radius:8px;
     }
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
@@ -43,11 +43,11 @@
     .logo-icon svg { width:22px; height:22px; }
     .nav-links { display:flex; gap:2px; }
     .nav-link { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:500; color: #FFFFFF; text-decoration:none; transition:all .15s; }
-    .nav-link:hover { color: #DCEB8C; }
+    .nav-link:hover { color: #50C878; }
     .nav-right { display:flex; align-items:center; gap:10px; }
     .btn-ghost { padding:7px 18px; border-radius:20px; background:transparent; border:1px solid #FFFFFF; color: #FFFFFF; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
-    .btn-ghost:hover { border-color: #DCEB8C; color: #DCEB8C; }
-    .btn-primary { padding:8px 20px; border-radius:20px; background:#DCEB8C; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
+    .btn-ghost:hover { border-color: #50C878; color: #50C878; }
+    .btn-primary { padding:8px 20px; border-radius:20px; background:#50C878; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
     .btn-primary:hover { transform:translateY(-1px); }
 
     /* PAGE */
@@ -78,7 +78,7 @@
     .field input::placeholder, .field textarea::placeholder { color:#5A5651; opacity:1; }
     .field input:hover, .field select:hover, .field textarea:hover { border-color:#0E0E0E; }
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color:#0E0E0E; outline:3px solid #DCEB8C; outline-offset:1px;
+      border-color:#0E0E0E; outline:3px solid #50C878; outline-offset:1px;
     }
     .field input:disabled, .field select:disabled, .field textarea:disabled {
       background:#DFDDDA; border-color:#DFDDDA; color:#5A5651;
@@ -95,7 +95,7 @@
     .btn-submit:hover { transform:translateY(-1px);  }
     .btn-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
     .form-banner { display:none; border-radius:8px; padding:11px 14px; font-size:.83rem; margin-bottom:16px; }
-    .form-banner.success { display:block; background:rgba(63,160,106,.12); border:1px solid rgba(63,160,106,.25); color:var(--success); }
+    .form-banner.success { display:block; background:rgba(31,122,74,.12); border:1px solid rgba(31,122,74,.25); color:var(--success); }
     .form-banner.error { display:block; background:rgba(255,79,106,.1); border:1px solid rgba(255,79,106,.2); color:var(--error); }
 
     /* SIDEBAR */
@@ -106,8 +106,8 @@
     .cc-item:last-child { border-bottom:none; padding-bottom:0; }
     .cc-icon { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; }
     .cc-icon.blue { background: rgba(43,43,43,0.08); }
-    .cc-icon.gold { background:rgba(220,235,140,0.35); }
-    .cc-icon.green { background:rgba(63,160,106,.12); }
+    .cc-icon.gold { background:rgba(80,200,120,0.35); }
+    .cc-icon.green { background:rgba(31,122,74,.12); }
     .cc-label { font-size:.68rem; color:#5A5651; margin-bottom:2px; }
     .cc-value { font-size:.82rem; font-weight:600; color:#5A5651; }
     .cc-value a { color: #0E0E0E; text-decoration:none; }

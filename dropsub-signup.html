@@ -15,7 +15,7 @@
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
-    --lime:      #DCEB8C;
+    --emerald:      #50C878;
     --gray:      #DFDDDA;
     --cream:     #F0EEE9;
     --dark-gray: #2B2B2B;
@@ -39,7 +39,7 @@
       --border-bright: #DFDDDA;
       --radius:        8px;
       --error:         #ff4f6a;
-      --success:       #3fa06a;
+      --success:       #1F7A4A;
     }
 
     html, body {
@@ -65,7 +65,7 @@
     }
     .orb-2 {
       width: 500px; height: 500px;
-      background: #DCEB8C;
+      background: #50C878;
       bottom: -100px; right: -120px; opacity: .08;
       animation: drift 22s ease-in-out infinite reverse;
     }
@@ -102,7 +102,7 @@
     .logo-icon svg { width: 20px; height: 20px; }
     .nav-right { font-size: .83rem; color: rgba(255,255,255,0.75); }
     .nav-right a { color: #FFFFFF; text-decoration: none; font-weight: 500; }
-    .nav-right a:hover { color: #DCEB8C; text-decoration: none; }
+    .nav-right a:hover { color: #50C878; text-decoration: none; }
 
     /* ── PAGE LAYOUT ───────────────────────────── */
     .page {
@@ -204,7 +204,7 @@
     }
     .type-option.selected-gold {
       border-color: var(--accent-gold);
-      background: rgba(220,235,140,0.35);
+      background: rgba(80,200,120,0.35);
     }
     .type-check {
       position: absolute; top: 10px; right: 10px;
@@ -260,7 +260,7 @@
     .field-input::placeholder { color: #5A5651; opacity: 1; }
     .field-input:hover { border-color: #0E0E0E; }
     .field-input:focus {
-      border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px;
+      border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px;
     }
     .field-input:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
     .field-input.error { border-color: var(--error); }
@@ -285,7 +285,7 @@
     }
     .field-select:hover { border-color: #0E0E0E; }
     .field-select:focus {
-      border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px;
+      border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px;
     }
     .field-select option { background: #F0EEE9; }
 
@@ -398,7 +398,7 @@
     .success-state.show { display: block; }
     .success-icon {
       width: 72px; height: 72px; border-radius: 50%;
-      background: rgba(63,160,106,.15); border: 2px solid var(--success);
+      background: rgba(31,122,74,.15); border: 2px solid var(--success);
       display: flex; align-items: center; justify-content: center;
       font-size: 2rem; margin: 0 auto 20px;
       animation: successPop .4s cubic-bezier(.22,1,.36,1);
