@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cookie Policy — DropSub</title>
+  <title>Cookie Policy | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -28,11 +31,6 @@
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
     button, input, select, textarea { font-family: inherit; }
-    .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
-    .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
-    .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
-    .orb-2 { width:400px; height:400px; background: #2B2B2B; bottom:10%; right:-100px; opacity:.07; }
-    .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px); background-size:44px 44px; }
     .wrap { position:relative; z-index:1; }
 
     /* NAV */
@@ -140,8 +138,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-<div class="bg-fixed"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
-<div class="bg-grid"></div>
 <div class="wrap">
 
 <nav class="nav" id="nav">
@@ -210,8 +206,8 @@
         <p>Cookies are small text files that a website saves to your browser. They are sent back to the server on subsequent requests so the server can recognize your browser session. Cookies can be "session cookies" (deleted when you close the browser) or "persistent cookies" (stored for a defined period).</p>
         <p>Modern web applications also use two related browser storage mechanisms: <strong>localStorage</strong> and <strong>sessionStorage</strong>. These work differently from cookies:</p>
         <div class="info-box">
-          <strong>localStorage</strong> — data persists indefinitely across browser sessions and tab closures, until explicitly cleared by the site or the user.<br/><br/>
-          <strong>sessionStorage</strong> — data persists only for the lifetime of the current browser tab. Closing the tab destroys it. It is never sent to the server automatically.
+          <strong>localStorage</strong>, data persists indefinitely across browser sessions and tab closures, until explicitly cleared by the site or the user.<br/><br/>
+          <strong>sessionStorage</strong>, data persists only for the lifetime of the current browser tab. Closing the tab destroys it. It is never sent to the server automatically.
         </div>
         <p>DropSub uses <em>localStorage</em> and <em>sessionStorage</em> for authentication, not traditional cookies. This section explains exactly what we store and why.</p>
       </div>
@@ -245,13 +241,13 @@
             <tr>
               <td>access_token <span class="tag ls">localStorage</span></td>
               <td>localStorage</td>
-              <td>Persistent login — Bearer token sent with every authenticated API request. Set when "Keep me signed in" is selected at login.</td>
+              <td>Persistent login, Bearer token sent with every authenticated API request. Set when "Keep me signed in" is selected at login.</td>
               <td>Until token expiry (~7 days) or explicit logout</td>
             </tr>
             <tr>
               <td>access_token <span class="tag ss">sessionStorage</span></td>
               <td>sessionStorage</td>
-              <td>Session-only login — same Bearer token, but destroyed when the tab is closed. Set when "Keep me signed in" is NOT selected.</td>
+              <td>Session-only login, same Bearer token, but destroyed when the tab is closed. Set when "Keep me signed in" is NOT selected.</td>
               <td>Until tab close or explicit logout</td>
             </tr>
             <tr>
@@ -301,7 +297,7 @@
           <span class="section-num">06</span>
           <h2 class="section-title">Authentication Tokens in Detail</h2>
         </div>
-        <p>When you log in to DropSub, our API issues a signed JWT (JSON Web Token). The token payload contains your user ID, role (artist or fan), and an expiration timestamp. The token is signed with a server-side secret — it cannot be forged or tampered with.</p>
+        <p>When you log in to DropSub, our API issues a signed JWT (JSON Web Token). The token payload contains your user ID, role (artist or fan), and an expiration timestamp. The token is signed with a server-side secret, it cannot be forged or tampered with.</p>
         <p>This token is stored client-side under the key <code>access_token</code> in either <code>localStorage</code> or <code>sessionStorage</code>, depending on your login preference. Every subsequent request to our API includes this token in the <code>Authorization: Bearer &lt;token&gt;</code> HTTP header.</p>
         <p>When you log out, DropSub deletes <code>access_token</code> from both storage locations and redirects you to the login page. We also invalidate the token server-side where possible.</p>
         <div class="info-box">
@@ -320,7 +316,7 @@
         <p><strong>Explicit logout:</strong> Clicking "Log out" removes your access token from storage immediately.</p>
         <p><strong>Clear browser storage:</strong> You can clear localStorage and sessionStorage for dropsub.com at any time through your browser's Developer Tools (Application → Storage) or browser settings (Clear browsing data). Doing so will log you out.</p>
         <p><strong>Block third-party cookies:</strong> Most modern browsers allow you to block third-party cookies. This may affect Stripe payment flows but will not affect DropSub's own authentication.</p>
-        <p>Because DropSub does not use advertising or analytics cookies, there is no cookie consent banner — the only essential storage is the auth token, which is necessary for the service to function once logged in.</p>
+        <p>Because DropSub does not use advertising or analytics cookies, there is no cookie consent banner, the only essential storage is the auth token, which is necessary for the service to function once logged in.</p>
       </div>
 
       <div class="doc-section" id="changes">

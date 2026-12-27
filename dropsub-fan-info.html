@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>For Fans — DropSub</title>
+  <title>For Fans | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -50,29 +53,8 @@
     button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ──────────────────────────────── */
-    .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .14; }
-    .orb-1 {
-      width: 700px; height: 700px;
-      background: #50C878;
-      top: -200px; right: -200px;
-      animation: drift1 18s ease-in-out infinite;
-    }
-    .orb-2 {
-      width: 500px; height: 500px;
-      background: #2B2B2B;
-      bottom: 10%; left: -150px; opacity: .09;
-      animation: drift2 22s ease-in-out infinite;
-    }
     @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-40px,-30px); } }
     @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,40px); } }
-    .bg-grid {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px);
-      background-size: 44px 44px;
-    }
 
     /* ── WRAPPER ─────────────────────────────────── */
     .wrap { position: relative; z-index: 1; }
@@ -323,11 +305,6 @@
 <body>
 
 <!-- Background -->
-<div class="bg-fixed">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-</div>
-<div class="bg-grid"></div>
 
 <div class="wrap">
 
@@ -362,18 +339,18 @@
       For Fans
     </div>
     <h1>Get closer to the artists you love</h1>
-    <p>Go beyond the public feed. Access the real story — rehearsal footage, tour diaries, studio sessions, and rare archives that exist nowhere else.</p>
+    <p>Go beyond the public feed. Access the real story, rehearsal footage, tour diaries, studio sessions, and rare archives that exist nowhere else.</p>
   </div>
 
   <!-- ── FAN BENEFITS ──────────────────────────────── -->
   <section class="fade-up">
     <div class="section-eyebrow">What you get</div>
     <h2 class="section-headline">A direct line to<br>your favorite artists</h2>
-    <p class="section-sub">DropSub gives you access most fans never get — straight from the artists who made it.</p>
+    <p class="section-sub">DropSub gives you access most fans never get, straight from the artists who made it.</p>
     <div class="benefits-card fade-up">
       <div class="split-bullets">
-        <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder-open"></i></div><div>Browse your favorite artist's full archive — organized, searchable, always growing.</div></div>
-        <div class="split-bullet"><div class="bullet-icon"><i data-lucide="unlock"></i></div><div>Choose your level — free discovery, monthly subscription, or one-time exclusive drops.</div></div>
+        <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder-open"></i></div><div>Browse your favorite artist's full archive, organized, searchable, always growing.</div></div>
+        <div class="split-bullet"><div class="bullet-icon"><i data-lucide="unlock"></i></div><div>Choose your level, free discovery, monthly subscription, or one-time exclusive drops.</div></div>
         <div class="split-bullet"><div class="bullet-icon"><i data-lucide="smartphone"></i></div><div>Access on any device. Download what you love. Keep it forever with Premium purchases.</div></div>
         <div class="split-bullet"><div class="bullet-icon"><i data-lucide="bell"></i></div><div>Get notified the moment your artist drops new content to a folder you're subscribed to.</div></div>
         <div class="split-bullet"><div class="bullet-icon"><i data-lucide="globe"></i></div><div>Support your artist directly. Every subscription goes straight to the people who made it.</div></div>
@@ -386,7 +363,7 @@
     <section class="fade-up">
       <div class="section-eyebrow">How access works</div>
       <h2 class="section-headline">Three ways to<br>experience an archive</h2>
-      <p class="section-sub">Every artist sets their own mix of free, subscription, and premium content — explore freely, then go deeper when you're ready.</p>
+      <p class="section-sub">Every artist sets their own mix of free, subscription, and premium content, explore freely, then go deeper when you're ready.</p>
       <div class="tiers-grid">
         <div class="tier-card fade-up">
           <div class="tier-icon free"><i data-lucide="eye"></i></div>
@@ -394,10 +371,10 @@
           <div class="tier-price">$0 <span>/ always</span></div>
           <div class="tier-desc">Browse the public catalog for free. Discover new artists and preview what's behind the paywall.</div>
           <div class="tier-features">
-            <div class="tier-feature"><div class="tf-check green">✓</div>Browse full public catalog</div>
-            <div class="tier-feature"><div class="tf-check green">✓</div>Discover new artists</div>
-            <div class="tier-feature"><div class="tf-check green">✓</div>No payment required</div>
-            <div class="tier-feature"><div class="tf-check green">✓</div>Follow artists for free</div>
+            <div class="tier-feature"><div class="tf-check green"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Browse full public catalog</div>
+            <div class="tier-feature"><div class="tf-check green"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Discover new artists</div>
+            <div class="tier-feature"><div class="tf-check green"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>No payment required</div>
+            <div class="tier-feature"><div class="tf-check green"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Follow artists for free</div>
           </div>
         </div>
         <div class="tier-card featured fade-up">
@@ -407,22 +384,22 @@
           <div class="tier-price">$<span>varies</span> <span>/ month</span></div>
           <div class="tier-desc">Subscribe to a folder for ongoing access to everything that artist uploads, for as long as you're subscribed.</div>
           <div class="tier-features">
-            <div class="tier-feature"><div class="tf-check blue">✓</div>Unlimited access while subscribed</div>
-            <div class="tier-feature"><div class="tf-check blue">✓</div>New content unlocks automatically</div>
-            <div class="tier-feature"><div class="tf-check blue">✓</div>Cancel anytime</div>
-            <div class="tier-feature"><div class="tf-check blue">✓</div>Support goes direct to the artist</div>
+            <div class="tier-feature"><div class="tf-check blue"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Unlimited access while subscribed</div>
+            <div class="tier-feature"><div class="tf-check blue"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>New content unlocks automatically</div>
+            <div class="tier-feature"><div class="tf-check blue"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Cancel anytime</div>
+            <div class="tier-feature"><div class="tf-check blue"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Support goes direct to the artist</div>
           </div>
         </div>
         <div class="tier-card fade-up">
           <div class="tier-icon premium"><i data-lucide="star"></i></div>
           <div class="tier-name">Premium Drop</div>
           <div class="tier-price">$<span>varies</span> <span>/ one-time</span></div>
-          <div class="tier-desc">Buy a single exclusive drop — anniversary collections, tour archives, rare behind-the-scenes — and keep it forever.</div>
+          <div class="tier-desc">Buy a single exclusive drop anniversary collections, tour archives, rare behind-the-scenes and keep it forever.</div>
           <div class="tier-features">
-            <div class="tier-feature"><div class="tf-check gold">✓</div>One-time payment</div>
-            <div class="tier-feature"><div class="tf-check gold">✓</div>Lifetime access</div>
-            <div class="tier-feature"><div class="tf-check gold">✓</div>Most exclusive content</div>
-            <div class="tier-feature"><div class="tf-check gold">✓</div>No subscription required</div>
+            <div class="tier-feature"><div class="tf-check gold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>One-time payment</div>
+            <div class="tier-feature"><div class="tf-check gold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Lifetime access</div>
+            <div class="tier-feature"><div class="tf-check gold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>Most exclusive content</div>
+            <div class="tier-feature"><div class="tf-check gold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>No subscription required</div>
           </div>
         </div>
       </div>

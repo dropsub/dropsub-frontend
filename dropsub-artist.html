@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub</title>
@@ -214,8 +217,8 @@
       <div class="artist-avatar" id="artistAvatar"></div>
     </div>
     <div class="artist-meta">
-      <div id="verifiedBadge" style="display:none" class="verified-badge">✓ VERIFIED</div>
-      <div class="artist-name" id="artistName">—</div>
+      <div id="verifiedBadge" style="display:none" class="verified-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> VERIFIED</div>
+      <div class="artist-name" id="artistName">N/A</div>
       <div class="artist-genre" id="artistGenre"></div>
       <button id="followBtn" class="follow-btn" style="display:none" onclick="toggleFollowArtist()">Follow</button>
     </div>
@@ -281,13 +284,13 @@
           '<div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">' + initials + '</div>' +
           '<div class="user-dropdown" id="userDropdown">' +
             '<div style="padding:12px 14px 8px;border-bottom:1px solid #DFDDDA">' +
-              '<div id="dropdownName" style="font-size:.82rem;font-weight:700;color:#0E0E0E">' + (name || '—') + '</div>' +
-              '<div id="dropdownEmail" style="font-size:.72rem;color:#5A5651;margin-top:2px">—</div>' +
+              '<div id="dropdownName" style="font-size:.82rem;font-weight:700;color:#0E0E0E">' + (name || 'N/A') + '</div>' +
+              '<div id="dropdownEmail" style="font-size:.72rem;color:#5A5651;margin-top:2px">N/A</div>' +
             '</div>' +
-            '<a class="dropdown-item" href="' + dash + '">📊 Dashboard</a>' +
-            '<a class="dropdown-item" href="dropsub-account-settings.html">⚙️ Settings</a>' +
+            '<a class="dropdown-item" href="' + dash + '"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Dashboard</a>' +
+            '<a class="dropdown-item" href="dropsub-account-settings.html"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings</a>' +
             '<div class="dropdown-divider"></div>' +
-            '<div class="dropdown-item" onclick="signOut()">🚪 Sign out</div>' +
+            '<div class="dropdown-item" onclick="signOut()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign out</div>' +
           '</div>' +
         '</div>';
     } else {
@@ -345,7 +348,7 @@
 
   // ── Render ─────────────────────────────────────────────────
   function renderArtist(a) {
-    document.title = 'DropSub — ' + a.name;
+    document.title = 'DropSub | ' + a.name;
     _artistId = a.id;
     document.getElementById('artistPage').style.display = 'block';
 
@@ -389,9 +392,9 @@
       { key: 'instagram',   icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>', label: 'Instagram',   url: function(v) { return 'https://instagram.com/' + v; } },
       { key: 'twitter',     icon: '𝕏',  label: 'Twitter/X',   url: function(v) { return 'https://x.com/' + v; } },
       { key: 'tiktok',      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>', label: 'TikTok',      url: function(v) { return 'https://tiktok.com/@' + v; } },
-      { key: 'youtube',     icon: '▶️', label: 'YouTube',     url: function(v) { return 'https://youtube.com/' + v; } },
-      { key: 'spotify',     icon: '🎧', label: 'Spotify',     url: function(v) { return 'https://open.spotify.com/artist/' + v; } },
-      { key: 'apple_music', icon: '🍎', label: 'Apple Music', url: function(v) { return 'https://music.apple.com/artist/' + v; } }
+      { key: 'youtube',     icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="5 3 19 12 5 21 5 3"/></svg>', label: 'YouTube',     url: function(v) { return 'https://youtube.com/' + v; } },
+      { key: 'spotify',     icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>', label: 'Spotify',     url: function(v) { return 'https://open.spotify.com/artist/' + v; } },
+      { key: 'apple_music', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>', label: 'Apple Music', url: function(v) { return 'https://music.apple.com/artist/' + v; } }
     ];
     var socialHtml = '';
     socials.forEach(function(s) {
@@ -434,7 +437,7 @@
     var ownArtistId = _profile && _profile.artist && _profile.artist.id;
     if (ownArtistId && _artistId === ownArtistId) { btn.style.display = 'none'; return; }
     btn.style.display = 'inline-block';
-    btn.textContent   = _isFollowing ? '✓ Following' : 'Follow';
+    btn.textContent   = _isFollowing ? 'Following' : 'Follow';
     btn.className     = 'follow-btn' + (_isFollowing ? ' following' : '');
   }
 
@@ -447,7 +450,7 @@
     var wasFollowing = _isFollowing;
     _isFollowing = !_isFollowing;
     renderFollowBtn();
-    showToast(_isFollowing ? '✓ Following this artist!' : 'Unfollowed');
+    showToast(_isFollowing ? 'Following this artist!' : 'Unfollowed');
     fetch('https://api.dropsub.com/api/artists/' + _artistId + '/follow', {
       method:  wasFollowing ? 'DELETE' : 'POST',
       headers: { 'Authorization': 'Bearer ' + _token }
@@ -507,7 +510,7 @@
   function renderFolders(folders) {
     var grid = document.getElementById('foldersGrid');
     if (!folders.length) {
-      grid.innerHTML = '<div class="empty-drops"><div class="empty-drops-icon">🎁</div><div class="empty-drops-title">No drops yet — check back soon.</div></div>';
+      grid.innerHTML = '<div class="empty-drops"><div class="empty-drops-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><div class="empty-drops-title">No drops yet. Check back soon.</div></div>';
       return;
     }
     console.log('[renderFolders] folder is_collab values:', folders.map(function(f) { return { id: f.id, name: f.name, is_collab: f.is_collab }; }));
@@ -559,7 +562,7 @@
           (desc ? '<div class="fc-desc">' + desc + '</div>' : '') +
           '<div class="fc-meta">' +
             (f.file_count ? '<div class="fc-meta-item"><i data-lucide="file"></i> <strong>' + f.file_count + '</strong> files</div>' : '') +
-            (f.event_date ? '<div class="fc-meta-item">📅 ' + new Date(f.event_date).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + '</div>' : '') +
+            (f.event_date ? '<div class="fc-meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + new Date(f.event_date).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + '</div>' : '') +
           '</div>' +
         '</div>' +
         '<div class="fc-footer">' + btnHtml + '</div>' +
@@ -662,8 +665,8 @@
         }
         var dn = document.getElementById('dropdownName');
         var de = document.getElementById('dropdownEmail');
-        if (dn) dn.textContent = name  || '—';
-        if (de) de.textContent = email || '—';
+        if (dn) dn.textContent = name  || 'N/A';
+        if (de) de.textContent = email || 'N/A';
 
         // Admin nav link (visible to admins only)
         if (u.is_admin) {

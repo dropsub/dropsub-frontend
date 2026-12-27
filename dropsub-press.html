@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Press — DropSub</title>
+  <title>Press | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -28,11 +31,6 @@
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
     button, input, select, textarea { font-family: inherit; }
-    .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
-    .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
-    .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
-    .orb-2 { width:400px; height:400px; background: #2B2B2B; bottom:10%; right:-100px; opacity:.07; }
-    .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px); background-size:44px 44px; }
     .wrap { position:relative; z-index:1; }
 
     /* NAV */
@@ -129,8 +127,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-<div class="bg-fixed"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
-<div class="bg-grid"></div>
 <div class="wrap">
 
 <nav class="nav" id="nav">
@@ -171,7 +167,7 @@
   <div class="content-section">
     <div class="section-label">About DropSub</div>
     <h2 class="section-title">Company overview</h2>
-    <p class="section-body">DropSub is an early-stage content monetization platform that enables musicians and their teams to upload, organize, and monetize their creative archives — photos, videos, studio sessions, and tour footage — through tiered fan subscriptions and one-time premium purchases.</p>
+    <p class="section-body">DropSub is an early-stage content monetization platform that enables musicians and their teams to upload, organize, and monetize their creative archives photos, videos, studio sessions, and tour footage through tiered fan subscriptions and one-time premium purchases.</p>
     <p class="section-body" style="margin-top:12px;">Founded in 2025 by Richard Frias, a former manager for international touring artist MIYAVI, DropSub addresses the gap between the content artists create and the content fans can actually access. The company is based in the United States and is currently in early access.</p>
   </div>
 
@@ -180,15 +176,15 @@
     <div class="section-label">Press boilerplate</div>
     <div class="boilerplate">
       <div class="boilerplate-label">Suggested copy for press mentions</div>
-      <p class="boilerplate-text">DropSub is a content monetization platform that enables artists and their teams to turn their creative archives into recurring revenue. Artists upload their full catalog — photos, videos, audio, and behind-the-scenes footage — and offer fans tiered access through free, subscription, and premium purchase models. Founded in 2025 by former artist manager Richard Frias, DropSub is currently in early access. Learn more at dropsub.com.</p>
+      <p class="boilerplate-text">DropSub is a content monetization platform that enables artists and their teams to turn their creative archives into recurring revenue. Artists upload their full catalog photos, videos, audio, and behind-the-scenes footage and offer fans tiered access through free, subscription, and premium purchase models. Founded in 2025 by former artist manager Richard Frias, DropSub is currently in early access. Learn more at dropsub.com.</p>
     </div>
   </div>
 
   <!-- Founder -->
   <div class="content-section">
     <div class="section-label">Founder bio</div>
-    <h2 class="section-title">Richard Frias — Founder & CEO</h2>
-    <p class="section-body">Richard Frias is the founder and CEO of DropSub. He previously managed international touring artist MIYAVI, overseeing content strategy, fan engagement, and digital operations across North America, Europe, and Asia. During that tenure, he identified the gap between the volume of content artists produce and the monetization infrastructure available to them. DropSub is his solution to that problem — built from the inside of artist management, for the teams that live in it.</p>
+    <h2 class="section-title">Richard Frias, Founder & CEO</h2>
+    <p class="section-body">Richard Frias is the founder and CEO of DropSub. He previously managed international touring artist MIYAVI, overseeing content strategy, fan engagement, and digital operations across North America, Europe, and Asia. During that tenure, he identified the gap between the volume of content artists produce and the monetization infrastructure available to them. DropSub is his solution to that problem, built from the inside of artist management, for the teams that live in it.</p>
     <p class="section-body" style="margin-top:12px;">For interview requests and founder availability: <a href="mailto:press@dropsub.com" style="color:#0E0E0E;">press@dropsub.com</a></p>
   </div>
 
@@ -199,22 +195,28 @@
     <p class="section-body" style="margin-bottom:0;">Brand assets will be available for download when DropSub launches publicly. In the meantime, contact <a href="mailto:press@dropsub.com" style="color:#0E0E0E;">press@dropsub.com</a> for access.</p>
     <div class="logo-pack-grid">
       <div class="logo-item dark-bg">
-        <span class="logo-preview" style="color:#fff;">DropSub</span>
-        <span class="logo-item-label">Wordmark — dark background</span>
+        <span class="logo-preview" style="display:flex;align-items:center;gap:10px;">
+          <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub logo" style="height:28px;width:auto;">
+          <span style="color:#fff;font-weight:800;">DropSub</span>
+        </span>
+        <span class="logo-item-label">Wordmark, dark background</span>
         <span class="coming-tag">Coming soon</span>
       </div>
-      <div class="logo-item" style="background:#DFDDDA;">
-        <span class="logo-preview" style="color:#fff; display:flex; align-items:center; gap:8px;">
-          <span style="width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#F0EEE9;">DS</span>
-          DropSub
+      <div class="logo-item dark-bg">
+        <span class="logo-preview" style="display:flex;align-items:center;gap:10px;">
+          <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub logo" style="height:28px;width:auto;">
+          <span style="color:#fff;font-weight:800;">DropSub</span>
         </span>
-        <span class="logo-item-label">Logo + wordmark — dark</span>
+        <span class="logo-item-label">Logo and wordmark, dark</span>
         <span class="coming-tag">Coming soon</span>
       </div>
       <div class="logo-item light-bg">
-        <span class="logo-preview on-light">DropSub</span>
-        <span class="logo-item-label" style="color:#DFDDDA;">Wordmark — light background</span>
-        <span class="coming-tag">Coming soon</span>
+        <span class="logo-preview" style="display:flex;align-items:center;gap:10px;">
+          <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub logo" style="height:28px;width:auto;filter:invert(1);">
+          <span style="color:#0E0E0E;font-weight:800;">DropSub</span>
+        </span>
+        <span class="logo-item-label">Wordmark, light background</span>
+        <span class="coming-tag" style="background:#0E0E0E;color:#fff;">Coming soon</span>
       </div>
     </div>
   </div>

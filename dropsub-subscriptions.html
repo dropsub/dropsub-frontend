@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — My Subscriptions</title>
+  <title>DropSub | My Subscriptions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -471,7 +474,7 @@
   <div class="status-item"><span class="status-dot"></span> Connected</div>
   <div class="status-item"><i data-lucide="link"></i> Blockchain sync: Active</div>
   <div class="status-item"><i data-lucide="cloud"></i> Cloud backup: On</div>
-  <div class="status-item" style="margin-left:auto;">DropSub v1.0 — MVP</div>
+  <div class="status-item" style="margin-left:auto;">DropSub v1.0 (MVP)</div>
 </div>
 
 <!-- ══ CANCEL CONFIRM MODAL ══════════════════════════════════ -->
@@ -562,20 +565,20 @@
       })
       .catch(function() {
         closeCancelModal();
-        showToast('Network error — please try again.');
+        showToast('Network error. Please try again.');
       });
   }
 
   // ── Format helpers ───────────────────────────────────────────
   function formatPrice(price, interval) {
-    if (price === null || price === undefined) return '—';
+    if (price === null || price === undefined) return 'N/A';
     var p = typeof price === 'number' ? price.toFixed(2) : price;
     var i = interval ? '/' + interval : '';
     return '$' + p + i;
   }
 
   function formatDate(dateStr) {
-    if (!dateStr) return '—';
+    if (!dateStr) return 'N/A';
     var d = new Date(dateStr);
     if (isNaN(d)) return dateStr;
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -607,7 +610,7 @@
       if (isPastDue)  iconClass += ' past-due';
 
       var folderName  = sub.folder_name  || sub.folder  || sub.name  || 'Untitled Folder';
-      var artistName  = sub.artist_name  || sub.artist  || '—';
+      var artistName  = sub.artist_name  || sub.artist  || 'N/A';
       var price       = sub.price        != null ? sub.price : sub.amount;
       var interval    = sub.interval     || sub.billing_interval || sub.period || 'month';
       var renewDate   = sub.current_period_end || sub.renews_at  || sub.next_billing_date || null;
@@ -645,7 +648,7 @@
       card.className = cardClass;
       card.innerHTML =
         '<div class="sub-card-header">' +
-          '<div class="' + iconClass + '">📁</div>' +
+          '<div class="' + iconClass + '"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>' +
           '<div class="sub-card-info">' +
             '<div class="sub-folder-name" title="' + folderName + '">' + folderName + '</div>' +
             '<div class="sub-artist-name">' + artistName + '</div>' +

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — The Artist Content Platform</title>
+  <title>DropSub | The Artist Content Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -50,31 +53,6 @@
     button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ──────────────────────────────── */
-    .bg-fixed {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    }
-    .orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(110px); opacity: .14;
-    }
-    .orb-1 {
-      width: 700px; height: 700px;
-      background: #2B2B2B;
-      top: -200px; left: -200px;
-      animation: drift1 18s ease-in-out infinite;
-    }
-    .orb-2 {
-      width: 500px; height: 500px;
-      background: #2B2B2B;
-      bottom: 10%; right: -150px; opacity: .09;
-      animation: drift2 22s ease-in-out infinite;
-    }
-    .orb-3 {
-      width: 400px; height: 400px;
-      background: #2B2B2B;
-      top: 60%; left: 30%; opacity: .07;
-      animation: drift1 15s ease-in-out infinite reverse;
-    }
     @keyframes drift1 {
       0%,100% { transform: translate(0,0); }
       50%      { transform: translate(40px,-30px); }
@@ -82,13 +60,6 @@
     @keyframes drift2 {
       0%,100% { transform: translate(0,0); }
       50%      { transform: translate(-30px,40px); }
-    }
-    .bg-grid {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px);
-      background-size: 44px 44px;
     }
 
     /* ── WRAPPER ─────────────────────────────────── */
@@ -469,12 +440,6 @@
 <body>
 
 <!-- Background -->
-<div class="bg-fixed">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
-<div class="bg-grid"></div>
 
 <div class="wrap">
 
@@ -514,7 +479,7 @@
         Exclusive content from the artists you love.
       </h1>
       <p class="hero-fs-body">
-        DropSub is where artists share their world — and fans get unprecedented access to what happens behind the scenes.
+        DropSub is where artists share their world, and fans get unprecedented access to what happens behind the scenes.
       </p>
       <div class="hero-fs-cta">
         <a class="btn-hero" href="dropsub-artist-apply.html">
@@ -538,9 +503,9 @@
         <h3 class="split-title">Turn your archive into a revenue stream</h3>
         <p class="split-desc">You already have the content. Thousands of photos, videos, and behind-the-scenes moments sitting unused in Dropbox. DropSub unlocks that value.</p>
         <div class="split-bullets">
-          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder"></i></div><div>Upload and organize content by event, date, or type — your team can contribute directly.</div></div>
+          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder"></i></div><div>Upload and organize content by event, date, or type, your team can contribute directly.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="credit-card"></i></div><div>Set your own prices. You control every tier, every folder, every release.</div></div>
-          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="bar-chart-2"></i></div><div>Real-time analytics — see who's subscribing, what's performing, and where revenue is growing.</div></div>
+          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="bar-chart-2"></i></div><div>Real-time analytics, see who's subscribing, what's performing, and where revenue is growing.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="lock"></i></div><div>Enterprise-grade security. Your content is protected with permission-based access at every level.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="link-2"></i></div><div>All content secured on the blockchain. Your archive lives forever.</div></div>
         </div>
@@ -549,10 +514,10 @@
       <div class="split-card fans fade-up" id="fans">
         <div class="split-tag gold"><i data-lucide="music"></i> For Fans</div>
         <h3 class="split-title">Get closer to the artists you love</h3>
-        <p class="split-desc">Go beyond the public feed. Access the real story — rehearsal footage, tour diaries, studio sessions, and rare archives that exist nowhere else.</p>
+        <p class="split-desc">Go beyond the public feed. Access the real story, rehearsal footage, tour diaries, studio sessions, and rare archives that exist nowhere else.</p>
         <div class="split-bullets">
-          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder-open"></i></div><div>Browse your favorite artist's full archive — organized, searchable, always growing.</div></div>
-          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="unlock"></i></div><div>Choose your level — free discovery, monthly subscription, or one-time exclusive drops.</div></div>
+          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="folder-open"></i></div><div>Browse your favorite artist's full archive, organized, searchable, always growing.</div></div>
+          <div class="split-bullet"><div class="bullet-icon"><i data-lucide="unlock"></i></div><div>Choose your level, free discovery, monthly subscription, or one-time exclusive drops.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="smartphone"></i></div><div>Access on any device. Download what you love. Keep it forever with Premium purchases.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="bell"></i></div><div>Get notified the moment your artist drops new content to a folder you're subscribed to.</div></div>
           <div class="split-bullet"><div class="bullet-icon"><i data-lucide="globe"></i></div><div>Support your artist directly. Every subscription goes straight to the people who made it.</div></div>

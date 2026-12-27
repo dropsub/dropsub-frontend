@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Admin</title>
+  <title>DropSub | Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -338,11 +341,11 @@
   </div>
   <div class="topnav-right">
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu(event)">—</div>
+      <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu(event)">N/A</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="dd-header">
-          <div class="dd-name"  id="ddName">—</div>
-          <div class="dd-email" id="ddEmail">—</div>
+          <div class="dd-name"  id="ddName">N/A</div>
+          <div class="dd-email" id="ddEmail">N/A</div>
         </div>
         <div class="dd-item" onclick="window.location.href='dropsub-account-settings.html'">
           <i data-lucide="settings" style="width:14px;height:14px;"></i> Settings
@@ -359,16 +362,16 @@
 <!-- ── FILTER TABS ──────────────────────────── -->
 <div class="filter-bar" id="filterBar">
   <div class="filter-tab active" data-status="" onclick="setFilter(this)">
-    All <span class="count-badge" id="cnt-all">—</span>
+    All <span class="count-badge" id="cnt-all">N/A</span>
   </div>
   <div class="filter-tab" data-status="pending" onclick="setFilter(this)">
-    Pending <span class="count-badge" id="cnt-pending">—</span>
+    Pending <span class="count-badge" id="cnt-pending">N/A</span>
   </div>
   <div class="filter-tab" data-status="approved" onclick="setFilter(this)">
-    Approved <span class="count-badge" id="cnt-approved">—</span>
+    Approved <span class="count-badge" id="cnt-approved">N/A</span>
   </div>
   <div class="filter-tab" data-status="rejected" onclick="setFilter(this)">
-    Rejected <span class="count-badge" id="cnt-rejected">—</span>
+    Rejected <span class="count-badge" id="cnt-rejected">N/A</span>
   </div>
 </div>
 
@@ -427,7 +430,7 @@
         <div class="detail-back" onclick="closeDetail()">
           <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Back
         </div>
-        <div class="detail-title" id="detailHeading">—</div>
+        <div class="detail-title" id="detailHeading">N/A</div>
         <span id="detailStatus"></span>
       </div>
 
@@ -435,52 +438,52 @@
         <div class="fields-grid">
           <div class="field-group">
             <div class="field-label">Full name</div>
-            <div class="field-value" id="dFullName">—</div>
+            <div class="field-value" id="dFullName">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Artist name</div>
-            <div class="field-value" id="dArtistName">—</div>
+            <div class="field-value" id="dArtistName">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Email</div>
-            <div class="field-value" id="dEmail">—</div>
+            <div class="field-value" id="dEmail">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Genre</div>
-            <div class="field-value" id="dGenre">—</div>
+            <div class="field-value" id="dGenre">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Followers</div>
-            <div class="field-value" id="dFollowers">—</div>
+            <div class="field-value" id="dFollowers">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Content size</div>
-            <div class="field-value" id="dContentSize">—</div>
+            <div class="field-value" id="dContentSize">N/A</div>
           </div>
         </div>
 
         <div class="fields-grid">
           <div class="field-group">
             <div class="field-label">Instagram</div>
-            <div class="field-value" id="dInstagram">—</div>
+            <div class="field-value" id="dInstagram">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">TikTok</div>
-            <div class="field-value" id="dTiktok">—</div>
+            <div class="field-value" id="dTiktok">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Spotify</div>
-            <div class="field-value" id="dSpotify">—</div>
+            <div class="field-value" id="dSpotify">N/A</div>
           </div>
           <div class="field-group">
             <div class="field-label">Submitted</div>
-            <div class="field-value" id="dCreatedAt">—</div>
+            <div class="field-value" id="dCreatedAt">N/A</div>
           </div>
         </div>
 
         <div class="field-group">
           <div class="field-label">Why join</div>
-          <div class="field-value large" id="dWhyJoin">—</div>
+          <div class="field-value large" id="dWhyJoin">N/A</div>
         </div>
 
         <div class="detail-divider"></div>
@@ -491,18 +494,18 @@
         <!-- Admin notes (shown if rejected with note) -->
         <div class="field-group" id="adminNotesGroup" style="display:none;">
           <div class="field-label">Admin note</div>
-          <div class="field-value" id="dAdminNotes">—</div>
+          <div class="field-value" id="dAdminNotes">N/A</div>
         </div>
 
         <!-- Invite code display (shown after approve) -->
         <div class="invite-box" id="inviteBox">
           <div class="invite-label">Invite code</div>
           <div class="invite-code-row">
-            <div class="invite-code" id="inviteCodeDisplay">—</div>
+            <div class="invite-code" id="inviteCodeDisplay">N/A</div>
             <button class="btn-copy" onclick="copyCode()">Copy</button>
           </div>
           <div class="invite-link-row">
-            <a class="invite-link" id="inviteLink" href="#" target="_blank">—</a>
+            <a class="invite-link" id="inviteLink" href="#" target="_blank">N/A</a>
             <button class="btn-copy" onclick="copyLink()">Copy link</button>
           </div>
         </div>
@@ -510,7 +513,7 @@
 
       <!-- Action area -->
       <div class="action-area" id="actionArea">
-        <textarea class="note-field" id="noteField" placeholder="Internal note (optional — shown only on rejection)"></textarea>
+        <textarea class="note-field" id="noteField" placeholder="Internal note (optional. Shown only on rejection)"></textarea>
         <div class="btn-row">
           <button class="btn-approve" id="btnApprove" onclick="approveApp()">
             <i data-lucide="check" style="width:13px;height:13px;vertical-align:-2px;"></i> Approve
@@ -569,8 +572,8 @@
       } else {
         avatarEl.textContent = initials;
       }
-      document.getElementById('ddName').textContent  = user.full_name || user.username || '—';
-      document.getElementById('ddEmail').textContent = user.email || '—';
+      document.getElementById('ddName').textContent  = user.full_name || user.username || 'N/A';
+      document.getElementById('ddEmail').textContent = user.email || 'N/A';
 
     } catch (e) {
       window.location.replace('dropsub-login.html');
@@ -665,7 +668,7 @@
           <div class="app-email">${esc(a.email)}</div>
         </td>
         <td>${esc(a.artist_name)}</td>
-        <td>${esc(a.genre || '—')}</td>
+        <td>${esc(a.genre || 'N/A')}</td>
         <td>${fmtDate(a.created_at)}</td>
         <td><span class="status-badge ${a.status}">${a.status}</span></td>
       </tr>
@@ -774,14 +777,14 @@
     document.getElementById('detailHeading').textContent = a.artist_name;
     document.getElementById('detailStatus').innerHTML    = `<span class="status-badge ${a.status}">${a.status}</span>`;
 
-    document.getElementById('dFullName').textContent    = a.full_name   || '—';
-    document.getElementById('dArtistName').textContent  = a.artist_name || '—';
-    document.getElementById('dEmail').textContent       = a.email       || '—';
-    document.getElementById('dGenre').textContent       = a.genre       || '—';
-    document.getElementById('dFollowers').textContent   = a.follower_count  || '—';
-    document.getElementById('dContentSize').textContent = a.content_size    || '—';
+    document.getElementById('dFullName').textContent    = a.full_name   || 'N/A';
+    document.getElementById('dArtistName').textContent  = a.artist_name || 'N/A';
+    document.getElementById('dEmail').textContent       = a.email       || 'N/A';
+    document.getElementById('dGenre').textContent       = a.genre       || 'N/A';
+    document.getElementById('dFollowers').textContent   = a.follower_count  || 'N/A';
+    document.getElementById('dContentSize').textContent = a.content_size    || 'N/A';
     document.getElementById('dCreatedAt').textContent   = fmtDate(a.created_at);
-    document.getElementById('dWhyJoin').textContent     = a.why_join || '—';
+    document.getElementById('dWhyJoin').textContent     = a.why_join || 'N/A';
 
     setLink('dInstagram', a.instagram_url);
     setLink('dTiktok',    a.tiktok_url);
@@ -824,7 +827,7 @@
     if (url) {
       el.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`;
     } else {
-      el.textContent = '—';
+      el.textContent = 'N/A';
       el.className = 'field-value none';
     }
   }
@@ -908,7 +911,7 @@
   function showActionStatus(type, msg) {
     const el = document.getElementById('actionStatus');
     el.className = `action-status show ${type}`;
-    el.innerHTML = (type === 'ok' ? '✓ ' : '✕ ') + esc(msg);
+    el.innerHTML = esc(msg);
   }
 
   // ── Copy helpers ────────────────────────────────
@@ -948,7 +951,7 @@
   }
 
   function fmtDate(iso) {
-    if (!iso) return '—';
+    if (!iso) return 'N/A';
     return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 

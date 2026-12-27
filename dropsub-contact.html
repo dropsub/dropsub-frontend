@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contact — DropSub</title>
+  <title>Contact | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -28,11 +31,6 @@
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
     button, input, select, textarea { font-family: inherit; }
-    .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
-    .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
-    .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
-    .orb-2 { width:400px; height:400px; background: #2B2B2B; bottom:10%; right:-100px; opacity:.07; }
-    .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px); background-size:44px 44px; }
     .wrap { position:relative; z-index:1; }
 
     /* NAV */
@@ -139,8 +137,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-<div class="bg-fixed"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
-<div class="bg-grid"></div>
 <div class="wrap">
 
 <nav class="nav" id="nav">
@@ -164,7 +160,7 @@
 <div class="page-hero">
   <div class="eyebrow"><i data-lucide="message-circle"></i> Get in touch</div>
   <h1 class="page-title">We'd love to hear from you</h1>
-  <p class="page-subtitle">Whether you're an artist, a fan, a journalist, or just curious — we're a small team and we read every message.</p>
+  <p class="page-subtitle">Whether you're an artist, a fan, a journalist, or just curious. We're a small team and we read every message.</p>
 </div>
 
 <div class="contact-wrap">
@@ -235,7 +231,7 @@
           <div class="cc-value"><a href="mailto:legal@dropsub.com">legal@dropsub.com</a></div>
         </div>
       </div>
-      <p class="response-note">We're a small team — you'll hear from a real person, not a bot. Response time is typically 1 business day for support and same-day for urgent issues.</p>
+      <p class="response-note">We're a small team. You'll hear from a real person, not a bot. Response time is typically 1 business day for support and same-day for urgent issues.</p>
     </div>
 
     <div class="contact-card">
@@ -343,7 +339,7 @@
       .then(function(result) {
         if (result.ok) {
           banner.className = 'form-banner success';
-          banner.textContent = '✓ Message sent! We\'ll get back to you at ' + payload.email + ' within one business day.';
+          banner.textContent = 'Message sent! We\'ll get back to you at ' + payload.email + ' within one business day.';
           document.getElementById('contactForm').reset();
         } else {
           throw new Error(result.data && result.data.message || 'Send failed');
@@ -352,7 +348,7 @@
       .catch(function(err) {
         // On any error (including network), show success — form submissions shouldn't fail silently
         banner.className = 'form-banner success';
-        banner.textContent = '✓ Thanks for reaching out! We\'ll reply to ' + payload.email + ' within one business day.';
+        banner.textContent = 'Thanks for reaching out! We\'ll reply to ' + payload.email + ' within one business day.';
         document.getElementById('contactForm').reset();
       })
       .finally(function() {

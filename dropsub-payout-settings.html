@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Payouts</title>
+  <title>DropSub | Payouts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -354,11 +357,11 @@
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('No new notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">—</div>
+      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">N/A</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="dropdownName">—</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-name" id="dropdownName">N/A</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-profile.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="mic"></i></span>Artist Profile</div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="settings"></i></span>Settings</div>
@@ -390,19 +393,19 @@
   <div class="left-nav">
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">—</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar">N/A</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">—</div>
+          <div class="artist-mini-name" id="sidebarName">N/A</div>
           <div class="artist-mini-role" id="sidebarRole">Artist</div>
         </div>
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val gold" id="sidebarBalance">—</div>
+          <div class="mini-stat-val gold" id="sidebarBalance">N/A</div>
           <div class="mini-stat-label">Available</div>
         </div>
         <div class="mini-stat">
-          <div class="mini-stat-val" id="sidebarPending">—</div>
+          <div class="mini-stat-val" id="sidebarPending">N/A</div>
           <div class="mini-stat-label">Pending</div>
         </div>
       </div>
@@ -410,9 +413,9 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" onclick="showToast('Folders manager coming soon')"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">—</span></a>
+    <a class="nav-item" onclick="showToast('Folders manager coming soon')"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
     <a class="nav-item" href="dropsub-artist-dashboard.html#upload"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" onclick="showToast('Subscriber list coming soon')"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">—</span></a>
+    <a class="nav-item" onclick="showToast('Subscriber list coming soon')"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">N/A</span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
@@ -463,7 +466,7 @@
             <div class="connect-cta-desc">DropSub uses Stripe Connect to securely transfer your earnings directly to your bank. Set up takes about 5 minutes.</div>
             <div class="connect-cta-points">
               <div class="connect-cta-point"><span class="cp-icon"><i data-lucide="landmark"></i></span> Direct deposits to your bank account</div>
-              <div class="connect-cta-point"><span class="cp-icon"><i data-lucide="lock"></i></span> Bank-grade security — we never store your details</div>
+              <div class="connect-cta-point"><span class="cp-icon"><i data-lucide="lock"></i></span> Bank-grade security, we never store your details</div>
               <div class="connect-cta-point"><span class="cp-icon"><i data-lucide="dollar-sign"></i></span> Automatic payouts on your schedule</div>
               <div class="connect-cta-point"><span class="cp-icon"><i data-lucide="bar-chart-2"></i></span> Full payout history and reporting</div>
             </div>
@@ -473,7 +476,7 @@
               <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><path d="M13.3 12.8c0-.9.7-1.3 1.9-1.3 1.7 0 3.8.5 5.5 1.4V8.5c-1.8-.7-3.7-1-5.5-1-4.5 0-7.5 2.3-7.5 6.2 0 6.1 8.4 5.1 8.4 7.7 0 1.1-.9 1.4-2.2 1.4-1.9 0-4.3-.8-6.2-1.8v4.5c2.1.9 4.2 1.3 6.2 1.3 4.7 0 7.9-2.3 7.9-6.2-.1-6.5-8.5-5.4-8.5-7.8z" fill="#635BFF"/></svg>
               Connect with Stripe
             </button>
-            <div class="connect-note"><i data-lucide="lock"></i> Powered by Stripe — your data is encrypted</div>
+            <div class="connect-note"><i data-lucide="lock"></i> Powered by Stripe, your data is encrypted</div>
           </div>
         </div>
         <!-- Pending -->
@@ -514,9 +517,9 @@
             <div class="connect-status-title enabled">Payouts enabled</div>
             <div class="connect-status-desc">Your Stripe account is fully verified. Earnings are automatically transferred to your bank account on your payout schedule.</div>
             <div class="connect-status-chips">
-              <span class="status-chip ok">✓ Verified</span>
-              <span class="status-chip ok" id="chipChargesStatus">✓ Charges enabled</span>
-              <span class="status-chip ok" id="chipPayoutsOk">✓ Payouts enabled</span>
+              <span class="status-chip ok"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Verified</span>
+              <span class="status-chip ok" id="chipChargesStatus"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Charges enabled</span>
+              <span class="status-chip ok" id="chipPayoutsOk"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Payouts enabled</span>
             </div>
             <div class="connect-status-actions">
               <a class="btn-stripe-sm" id="enabledDashboardBtn" href="https://dashboard.stripe.com" target="_blank" rel="noopener">Stripe Dashboard ↗</a>
@@ -527,15 +530,15 @@
           <div class="connect-account-meta">
             <div class="meta-row">
               <div class="meta-label">Account ID</div>
-              <div class="meta-value" id="metaAccountId">—</div>
+              <div class="meta-value" id="metaAccountId">N/A</div>
             </div>
             <div class="meta-row">
               <div class="meta-label">Country</div>
-              <div class="meta-value" id="metaCountry">—</div>
+              <div class="meta-value" id="metaCountry">N/A</div>
             </div>
             <div class="meta-row">
               <div class="meta-label">Currency</div>
-              <div class="meta-value" id="metaCurrency">—</div>
+              <div class="meta-value" id="metaCurrency">N/A</div>
             </div>
           </div>
         </div>
@@ -609,17 +612,17 @@
               <div class="skel-line skel-xs" style="margin-top:4px;"></div>
             </div>
             <div id="scheduleContent" class="schedule-body" style="display:none;">
-              <div class="schedule-interval" id="scheduleInterval">—</div>
-              <div class="schedule-detail" id="scheduleDetail">—</div>
+              <div class="schedule-interval" id="scheduleInterval">N/A</div>
+              <div class="schedule-detail" id="scheduleDetail">N/A</div>
               <div class="schedule-next">
                 <div class="schedule-next-icon"><i data-lucide="calendar"></i></div>
                 <div>
                   <div class="schedule-next-label">Next payout estimated</div>
-                  <div class="schedule-next-val" id="scheduleNextDate">—</div>
+                  <div class="schedule-next-val" id="scheduleNextDate">N/A</div>
                 </div>
               </div>
               <div class="schedule-delay">
-                ⏱ <span>Funds available after <strong id="scheduleDelay">—</strong> day rolling reserve</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Funds available after <strong id="scheduleDelay">N/A</strong> day rolling reserve</span>
               </div>
             </div>
             <div id="scheduleNoAccount" style="display:none;">
@@ -646,8 +649,8 @@
               <div class="bank-card">
                 <div class="bank-card-top">
                   <div>
-                    <div class="bank-card-name" id="bankName">—</div>
-                    <div class="bank-card-type" id="bankAccountType">—</div>
+                    <div class="bank-card-name" id="bankName">N/A</div>
+                    <div class="bank-card-type" id="bankAccountType">N/A</div>
                   </div>
                   <div class="bank-logo" id="bankLogoText">BANK</div>
                 </div>
@@ -715,14 +718,14 @@
   }
 
   function fmtCurrency(val) {
-    if (val == null || val === '') return '—';
+    if (val == null || val === '') return 'N/A';
     var n = parseFloat(val);
-    if (isNaN(n)) return '—';
+    if (isNaN(n)) return 'N/A';
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function fmtDate(str) {
-    if (!str) return '—';
+    if (!str) return 'N/A';
     var d = new Date(str);
     if (isNaN(d)) return str;
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -780,7 +783,7 @@
         }
       })
       .catch(function() {
-        showToast('Could not start Stripe setup — please try again.', 'error');
+        showToast('Could not start Stripe setup. Please try again.', 'error');
         if (btn) { btn.disabled = false; btn.textContent = 'Connect with Stripe'; }
       });
   }
@@ -810,13 +813,13 @@
 
     var badge = document.getElementById('stripeHeaderBadge');
     if (status === 'enabled') {
-      badge.innerHTML = '<span class="status-chip ok" style="font-size:.7rem;">✓ Connected</span>';
+      badge.innerHTML = '<span class="status-chip ok" style="font-size:.7rem;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Connected</span>';
     } else if (status === 'pending') {
       badge.innerHTML = '<span class="status-chip warn" style="font-size:.7rem;"><i data-lucide="clock"></i> Pending</span>'; if (typeof lucide !== 'undefined') lucide.createIcons();
     } else if (status === 'restricted') {
-      badge.innerHTML = '<span class="status-chip fail" style="font-size:.7rem;">⚠ Restricted</span>';
+      badge.innerHTML = '<span class="status-chip fail" style="font-size:.7rem;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Restricted</span>';
     } else {
-      badge.innerHTML = '<span class="status-chip fail" style="font-size:.7rem;">✗ Not connected</span>';
+      badge.innerHTML = '<span class="status-chip fail" style="font-size:.7rem;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Not connected</span>';
     }
 
     document.getElementById('connectNotConnected').style.display = status === 'not_connected' ? 'flex' : 'none';
@@ -825,9 +828,9 @@
     document.getElementById('connectEnabled').style.display      = status === 'enabled' ? 'flex' : 'none';
 
     if (status === 'enabled' && sc) {
-      document.getElementById('metaAccountId').textContent = sc.account_id || '—';
-      document.getElementById('metaCountry').textContent   = (sc.country || '—').toUpperCase();
-      document.getElementById('metaCurrency').textContent  = (sc.default_currency || sc.currency || '—').toUpperCase();
+      document.getElementById('metaAccountId').textContent = sc.account_id || 'N/A';
+      document.getElementById('metaCountry').textContent   = (sc.country || 'N/A').toUpperCase();
+      document.getElementById('metaCurrency').textContent  = (sc.default_currency || sc.currency || 'N/A').toUpperCase();
       if (sc.account_id) {
         document.getElementById('enabledAccountId').textContent = sc.account_id.slice(0, 18) + '…';
       }
@@ -950,7 +953,7 @@
         '<td><div class="payout-date">' + fmtDate(arrDate || created) + '</div>' +
              '<div class="payout-date-sub">' + (arrDate && created && arrDate !== created ? 'Initiated ' + fmtDateRelative(created) : '') + '</div></td>' +
         '<td><div class="payout-dest">' +
-          '<div class="bank-icon">🏦</div>' +
+          '<div class="bank-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>' +
           '<div><div class="bank-name">' + bankName + '</div>' +
                '<div class="bank-last4">••••' + last4 + '</div></div>' +
         '</div></td>' +
@@ -1021,7 +1024,7 @@
         document.getElementById('scheduleNoAccount').style.display = 'block';
         document.getElementById('bankSkeleton').style.display  = 'none';
         document.getElementById('bankNoAccount').style.display = 'block';
-        showToast('Network error — could not load payout settings.', 'error');
+        showToast('Network error. Could not load payout settings.', 'error');
       });
   }
 
@@ -1168,7 +1171,7 @@
     if (stripeParam === 'success') {
       showToast('Bank account connected!', 'success');
     } else if (stripeParam === 'refresh') {
-      showToast('Stripe setup incomplete — click Connect to try again.', 'warn');
+      showToast('Stripe setup incomplete. Click Connect to try again.', 'warn');
     }
     if (stripeParam) {
       params.delete('stripe');

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Account Settings</title>
+  <title>DropSub | Account Settings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -448,7 +451,7 @@
       <input type="text" placeholder="Search artists, folders, tags…"/>
     </div>
     <div class="notif-btn"><i data-lucide="bell"></i><span class="notif-dot"></span></div>
-    <div class="user-avatar" id="userAvatar">—</div>
+    <div class="user-avatar" id="userAvatar">N/A</div>
   </div>
   <div class="mob-menu" id="accSettingsMobMenu">
     <a class="mob-menu-link" href="dropsub-fan-dashboard.html">Following</a>
@@ -484,7 +487,7 @@
           <div class="card-body">
             <div class="img-upload-row">
               <div class="avatar-preview" id="avatarPreview">
-                <span id="avatarInitials">—</span>
+                <span id="avatarInitials">N/A</span>
               </div>
               <div class="img-upload-info">
                 <p>JPG, PNG or WebP · max 10 MB · recommended 400×400 px</p>
@@ -536,7 +539,7 @@
             <div class="field-group">
               <label class="field-label">Email</label>
               <div class="readonly-row">
-                <span class="readonly-value" id="fieldEmail">—</span>
+                <span class="readonly-value" id="fieldEmail">N/A</span>
                 <span class="readonly-badge">Read only</span>
               </div>
             </div>
@@ -605,7 +608,7 @@
   <div class="status-item"><span class="status-dot"></span> Connected</div>
   <div class="status-item"><i data-lucide="link"></i> Blockchain sync: Active</div>
   <div class="status-item"><i data-lucide="cloud"></i> Cloud backup: On</div>
-  <div class="status-item" style="margin-left:auto;">DropSub v1.0 — MVP</div>
+  <div class="status-item" style="margin-left:auto;">DropSub v1.0 (MVP)</div>
 </div>
 
 <!-- ══ DELETE ACCOUNT MODAL ══════════════════════════════════ -->
@@ -647,7 +650,7 @@
   function showBanner(id, type, msg) {
     var el = document.getElementById(id);
     el.className = 'inline-banner show ' + (type === 'success' ? 'success' : 'error-banner');
-    el.textContent = (type === 'success' ? '✓ ' : '✗ ') + msg;
+    el.textContent = msg;
   }
   function hideBanner(id) {
     var el = document.getElementById(id);
@@ -725,7 +728,7 @@
 
         document.getElementById('fieldFullName').value = name;
         document.getElementById('fieldUsername').value = username;
-        document.getElementById('fieldEmail').textContent = email || '—';
+        document.getElementById('fieldEmail').textContent = email || 'N/A';
 
         var initials = name.split(' ').filter(Boolean)
           .map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2);
@@ -846,7 +849,7 @@
       if (result.ok) {
         if (currentUser) currentUser.avatar_url = result.data.avatar_url;
         stat.className = 'upload-status ok';
-        stat.textContent = '✓ Photo updated';
+        stat.textContent = 'Photo updated';
         setTimeout(function() { stat.textContent = ''; }, 3000);
       } else {
         stat.className = 'upload-status err';
@@ -856,7 +859,7 @@
     .catch(function() {
       btn.disabled = false;
       stat.className = 'upload-status err';
-      stat.textContent = 'Network error — try again';
+      stat.textContent = 'Network error. Try again';
     });
 
     input.value = '';
@@ -922,7 +925,7 @@
       .catch(function() {
         btn.classList.remove('loading');
         label.textContent = 'Save changes';
-        showBanner('profileBanner', 'error', 'Network error — please try again.');
+        showBanner('profileBanner', 'error', 'Network error. Please try again.');
       });
   }
 
@@ -996,7 +999,7 @@
       .catch(function() {
         btn.classList.remove('loading');
         label.textContent = 'Update password';
-        showBanner('passwordBanner', 'error', 'Network error — please try again.');
+        showBanner('passwordBanner', 'error', 'Network error. Please try again.');
       });
   }
 
@@ -1057,7 +1060,7 @@
         btn.textContent  = 'Delete forever';
         btn.disabled     = false;
         var errEl = document.getElementById('deleteError');
-        errEl.textContent = 'Network error — please try again.';
+        errEl.textContent = 'Network error. Please try again.';
         errEl.className   = 'modal-error show';
       });
   }

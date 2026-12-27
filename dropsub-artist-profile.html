@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Artist Profile</title>
+  <title>DropSub | Artist Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -251,11 +254,11 @@
   <div class="topnav-right">
     <div class="notif-btn"><i data-lucide="bell"></i></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">—</div>
+      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">N/A</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="dropdownName">—</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-name" id="dropdownName">N/A</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <a class="dropdown-item" href="dropsub-account-settings.html"><i data-lucide="settings"></i> Account Settings</a>
         <div class="dropdown-divider"></div>
@@ -272,9 +275,9 @@
   <div class="left-nav">
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">—</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar">N/A</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">—</div>
+          <div class="artist-mini-name" id="sidebarName">N/A</div>
           <div class="artist-mini-role" id="sidebarRole">Artist</div>
         </div>
       </div>
@@ -303,7 +306,7 @@
   <div class="main">
     <div class="page-header">
       <div class="page-title"><i data-lucide="mic"></i> Artist Profile</div>
-      <div class="page-subtitle">Public-facing branding — visible to your fans and on your artist page</div>
+      <div class="page-subtitle">Public-facing branding, visible to your fans and on your artist page</div>
     </div>
 
     <div class="content-scroll">
@@ -323,7 +326,7 @@
           <div class="card-body">
             <div class="img-upload-row">
               <div class="avatar-preview" id="avatarPreview">
-                <span id="avatarInitials">—</span>
+                <span id="avatarInitials">N/A</span>
               </div>
               <div class="img-upload-info">
                 <p>JPG, PNG or WebP · max 10 MB · recommended 400×400 px</p>
@@ -375,7 +378,7 @@
             <div class="field-group">
               <label class="field-label">Genre</label>
               <select class="field-input" id="fieldGenre">
-                <option value="">— Select a genre —</option>
+                <option value="">Select a genre</option>
                 <option value="Alternative">Alternative</option>
                 <option value="Ambient">Ambient</option>
                 <option value="Blues">Blues</option>
@@ -403,7 +406,7 @@
             </div>
             <div class="field-group">
               <label class="field-label">Bio</label>
-              <textarea class="field-input" id="fieldBio" placeholder="Tell your fans who you are — your story, your sound, your vibe…" maxlength="1000"></textarea>
+              <textarea class="field-input" id="fieldBio" placeholder="Tell your fans who you are. Your story, your sound, your vibe…" maxlength="1000"></textarea>
               <span class="field-hint">Up to 1000 characters.</span>
             </div>
             <div class="inline-banner" id="infoBanner"></div>
@@ -470,7 +473,7 @@
             <div class="inline-banner" id="socialBanner"></div>
           </div>
           <div class="card-footer">
-            <span style="font-size:.74rem;color:#5A5651">Enter just the handle or ID — not the full URL.</span>
+            <span style="font-size:.74rem;color:#5A5651">Enter just the handle or ID, not the full URL.</span>
             <button class="btn-save" id="socialSaveBtn" onclick="saveSocial()">
               <span id="socialSaveLabel">Save changes</span>
             </button>
@@ -522,7 +525,7 @@
   function showBanner(id, type, msg) {
     var el = document.getElementById(id);
     el.className = 'inline-banner show ' + (type === 'success' ? 'success' : 'error-banner');
-    el.textContent = (type === 'success' ? '✓ ' : '✕ ') + msg;
+    el.textContent = msg;
   }
   function hideBanner(id) {
     document.getElementById(id).classList.remove('show');
@@ -625,7 +628,7 @@
       btn.disabled = false;
       if (res.ok) {
         stat.className = 'upload-status ok';
-        stat.textContent = '✓ Uploaded';
+        stat.textContent = 'Uploaded';
         setTimeout(function() { stat.textContent = ''; }, 3000);
       } else {
         stat.className = 'upload-status err';
@@ -635,7 +638,7 @@
     .catch(function() {
       btn.disabled = false;
       stat.className = 'upload-status err';
-      stat.textContent = 'Network error — try again';
+      stat.textContent = 'Network error. Try again';
     });
 
     input.value = '';
@@ -677,7 +680,7 @@
     .catch(function() {
       btn.disabled = false;
       label.textContent = 'Save changes';
-      showBanner('infoBanner', 'error', 'Network error — please try again.');
+      showBanner('infoBanner', 'error', 'Network error. Please try again.');
     });
   }
 
@@ -716,7 +719,7 @@
     .catch(function() {
       btn.disabled = false;
       label.textContent = 'Save changes';
-      showBanner('socialBanner', 'error', 'Network error — please try again.');
+      showBanner('socialBanner', 'error', 'Network error. Please try again.');
     });
   }
 

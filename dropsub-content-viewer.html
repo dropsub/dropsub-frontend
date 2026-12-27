@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Content Viewer</title>
+  <title>DropSub | Content Viewer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -721,8 +724,8 @@
       <div class="user-avatar nav-avatar" onclick="toggleFanUserMenu(event)">?</div>
       <div class="user-dropdown" id="fanUserDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="fanDropdownName">—</div>
-          <div class="user-dropdown-email" id="fanDropdownEmail">—</div>
+          <div class="user-dropdown-name" id="fanDropdownName">N/A</div>
+          <div class="user-dropdown-email" id="fanDropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'"><i data-lucide="settings"></i> Settings</div>
         <div class="user-dropdown-divider"></div>
@@ -756,8 +759,8 @@
       <div class="user-avatar nav-avatar" onclick="toggleUserMenu(event)">?</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="dropdownName">—</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-name" id="dropdownName">N/A</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-dashboard.html'"><i data-lucide="bar-chart-2"></i> Dashboard</div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'"><i data-lucide="settings"></i> Settings</div>
@@ -783,22 +786,22 @@
       <div class="breadcrumb">
         <a href="dropsub-fan-dashboard.html">My Artists</a>
         <span class="breadcrumb-sep">›</span>
-        <span id="breadcrumbArtist">—</span>
+        <span id="breadcrumbArtist">N/A</span>
         <span class="breadcrumb-sep">›</span>
-        <span id="breadcrumbFolder">—</span>
+        <span id="breadcrumbFolder">N/A</span>
       </div>
       <div class="folder-meta">
         <div class="folder-cover-thumb" id="folderCoverThumb">
           <img id="folderCoverImg" src="" alt="">
         </div>
         <div class="folder-meta-left">
-          <div class="folder-artist" id="folderArtist">—</div>
-          <div class="folder-name" id="folderName">—</div>
+          <div class="folder-artist" id="folderArtist">N/A</div>
+          <div class="folder-name" id="folderName">N/A</div>
           <div class="folder-desc" id="folderDesc"></div>
           <div class="folder-stats">
-            <div class="folder-stat"><strong id="statFiles">—</strong> files</div>
-            <div class="folder-stat"><strong id="statSize">—</strong></div>
-            <div class="folder-stat" id="statDateWrap">Updated <strong id="statDate">—</strong></div>
+            <div class="folder-stat"><strong id="statFiles">N/A</strong> files</div>
+            <div class="folder-stat"><strong id="statSize">N/A</strong></div>
+            <div class="folder-stat" id="statDateWrap">Updated <strong id="statDate">N/A</strong></div>
             <span class="tier-badge" id="tierBadge"></span>
           </div>
         </div>
@@ -852,9 +855,9 @@
         <div class="state-title">Access required</div>
         <div class="state-desc">Subscribe or purchase this folder to view its contents.</div>
         <div class="upgrade-box" id="upgradeBox">
-          <div class="upgrade-folder-name" id="upgradeFolderName">—</div>
-          <div class="upgrade-artist" id="upgradeArtist">—</div>
-          <div class="upgrade-price" id="upgradePrice">—</div>
+          <div class="upgrade-folder-name" id="upgradeFolderName">N/A</div>
+          <div class="upgrade-artist" id="upgradeArtist">N/A</div>
+          <div class="upgrade-price" id="upgradePrice">N/A</div>
           <button type="button" class="btn-upgrade-cta" id="upgradeCta">Subscribe to unlock</button>
           <a class="btn-back-link" href="dropsub-fan-dashboard.html">← Back to My Artists</a>
         </div>
@@ -889,7 +892,7 @@
 
       <!-- Collab contribute bar -->
       <div class="collab-bar" id="collabBar">
-        <div class="collab-bar-label"><i data-lucide="users"></i> <strong>Collab folder</strong> — fans can contribute content</div>
+        <div class="collab-bar-label"><i data-lucide="users"></i> <strong>Collab folder</strong>, fans can contribute content</div>
         <button class="btn-contribute" onclick="openContributeModal()"><i data-lucide="upload"></i> + Contribute</button>
       </div>
 
@@ -905,17 +908,17 @@
   <div class="status-item"><span class="status-dot"></span> Connected</div>
   <div class="status-item"><i data-lucide="link"></i> Blockchain sync: Active</div>
   <div class="status-item"><i data-lucide="cloud"></i> Cloud backup: On</div>
-  <div class="status-item" style="margin-left:auto;">DropSub v1.0 — MVP</div>
+  <div class="status-item" style="margin-left:auto;">DropSub v1.0 (MVP)</div>
 </div>
 
 <!-- ══ LIGHTBOX ══════════════════════════════════════════════ -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-topbar">
-    <div class="lightbox-filename" id="lbFilename">—</div>
+    <div class="lightbox-filename" id="lbFilename">N/A</div>
     <div class="lb-topbar-right">
       <span class="lightbox-counter" id="lbCounter"></span>
       <div class="lb-icon-btn" id="lbDownloadBtn" title="Download" onclick="lbDownload()" style="display:none"><i data-lucide="download"></i></div>
-      <div class="lb-icon-btn" title="Close (Esc)" onclick="closeLightbox()">✕</div>
+      <div class="lb-icon-btn" title="Close (Esc)" onclick="closeLightbox()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
     </div>
   </div>
   <div class="lightbox-stage" id="lbStage">
@@ -931,7 +934,7 @@
   <div class="collab-upload-modal">
     <div class="cu-header">
       <div class="cu-title"><i data-lucide="upload"></i> Contribute to This Folder</div>
-      <div class="cu-close" onclick="closeContributeModal()">✕</div>
+      <div class="cu-close" onclick="closeContributeModal()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
     </div>
     <div class="cu-body">
       <div class="cu-file-btns">
@@ -1172,7 +1175,7 @@
             '<span class="file-type-icon">🎬</span>' +
             '<span class="file-card-label">Video</span>' +
           '</div>' +
-          '<div class="play-overlay"><div class="play-circle">▶</div></div>' +
+          '<div class="play-overlay"><div class="play-circle"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>' +
           '<div class="file-card-overlay"><div class="file-card-name">' + name + '</div><div class="file-card-meta">' + size + '</div></div>';
 
       } else if (type === 'audio') {
@@ -1185,7 +1188,7 @@
           '<div class="file-card-overlay"><div class="file-card-name">' + name + '</div><div class="file-card-meta">' + size + '</div></div>';
 
       } else {
-        var extIcon = name.endsWith('.pdf') ? '📄' : name.match(/\.(doc|docx)$/i) ? '📝' : name.match(/\.(zip|rar)$/i) ? '🗜' : '📁';
+        var extIcon = name.endsWith('.pdf') ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>' : name.match(/\.(doc|docx)$/i) ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' : name.match(/\.(zip|rar)$/i) ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
         mediaHtml =
           '<div class="file-card-bg other-bg">' +
             '<span class="file-type-icon">' + extIcon + '</span>' +
@@ -1211,7 +1214,7 @@
       }
 
       // Flagged badge
-      var flaggedBadgeHtml = file.is_flagged ? '<div class="flagged-badge">⚑ Flagged</div>' : '';
+      var flaggedBadgeHtml = file.is_flagged ? '<div class="flagged-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> Flagged</div>' : '';
 
       // Action buttons (flag + remove)
       var actionsHtml = '';
@@ -1536,7 +1539,7 @@
       wrap.className = 'lb-audio-wrap';
       var iconEl = document.createElement('div');
       iconEl.className = 'lb-audio-icon';
-      iconEl.textContent = '🎵';
+      iconEl.textContent = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
       var titleEl = document.createElement('div');
       titleEl.className = 'lb-audio-title';
       titleEl.textContent = name;
@@ -1555,14 +1558,14 @@
 
     } else {
       var ext = name.split('.').pop().toUpperCase();
-      var extIcon = name.endsWith('.pdf') ? '📄' : name.match(/\.(doc|docx)$/i) ? '📝' : name.match(/\.(zip|rar)$/i) ? '🗜' : '📁';
+      var extIcon = name.endsWith('.pdf') ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>' : name.match(/\.(doc|docx)$/i) ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' : name.match(/\.(zip|rar)$/i) ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
       var wrap = document.createElement('div');
       wrap.className = 'lb-other-wrap';
       wrap.innerHTML =
         '<div class="lb-other-icon">' + extIcon + '</div>' +
         '<div class="lb-other-name">' + name + '</div>' +
         '<div class="lb-other-size">' + (size !== '—' ? size : ext) + '</div>' +
-        (url ? '<a class="lb-download-btn" href="' + url + '" download="' + name + '">⬇ Download file</a>' : '');
+        (url ? '<a class="lb-download-btn" href="' + url + '" download="' + name + '"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download file</a>' : '');
       content.appendChild(wrap);
     }
 
@@ -1598,9 +1601,9 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(function() { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
-        btn.textContent = '⬇';
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
       })
-      .catch(function() { window.open(url, '_blank'); btn.textContent = '⬇'; });
+      .catch(function() { window.open(url, '_blank'); btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'; });
   }
 
   // ── Keyboard nav ─────────────────────────────────────────────
@@ -1758,7 +1761,7 @@
     items.innerHTML = _collabFiles.map(function(f, i) {
       return '<div class="cu-file-item">' +
         '<span>' + f.name.slice(0, 40) + (f.name.length > 40 ? '…' : '') + '</span>' +
-        '<button class="cu-file-remove" onclick="removeCollabLocalFile(' + i + ')">✕</button>' +
+        '<button class="cu-file-remove" onclick="removeCollabLocalFile(' + i + ')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
       '</div>';
     }).join('');
     document.getElementById('cuFileList').classList.toggle('show', _collabFiles.length > 0);

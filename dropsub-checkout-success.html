@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DropSub — Payment Confirmed</title>
-<link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+<title>DropSub | Payment Confirmed</title>
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -122,8 +125,8 @@
     <div class="title">Payment successful!</div>
     <div class="sub" id="successSub">You now have access to this folder.</div>
     <div class="details">
-      <div class="d-row"><span class="d-label">Artist</span><span class="d-val" id="successArtist">—</span></div>
-      <div class="d-row"><span class="d-label">Folder</span><span class="d-val" id="successFolder">—</span></div>
+      <div class="d-row"><span class="d-label">Artist</span><span class="d-val" id="successArtist">N/A</span></div>
+      <div class="d-row"><span class="d-label">Folder</span><span class="d-val" id="successFolder">N/A</span></div>
     </div>
     <div class="btns">
       <a class="btn-primary" id="viewContentBtn" href="dropsub-fan-dashboard.html">View Content →</a>
@@ -197,8 +200,8 @@
         }
 
         var data = result.data;
-        document.getElementById('successArtist').textContent = data.artist_name || '—';
-        document.getElementById('successFolder').textContent = data.folder_name || '—';
+        document.getElementById('successArtist').textContent = data.artist_name || 'N/A';
+        document.getElementById('successFolder').textContent = data.folder_name || 'N/A';
         if (data.folder_name) {
           document.getElementById('successSub').textContent = 'You now have access to ' + data.folder_name + '.';
         }

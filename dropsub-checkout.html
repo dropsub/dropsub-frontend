@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Checkout</title>
+  <title>DropSub | Checkout</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -52,19 +55,7 @@
     button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ─────────────────────────────── */
-    .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    .orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(110px); opacity: .1;
-    }
-    .orb-1 { width: 600px; height: 600px; background: #2B2B2B; top: -180px; left: -150px; animation: drift 18s ease-in-out infinite; }
-    .orb-2 { width: 400px; height: 400px; background: #50C878; bottom: -100px; right: -100px; opacity: .07; animation: drift 22s ease-in-out infinite reverse; }
     @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(25px,-20px); } }
-    .bg-grid {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px);
-      background-size: 44px 44px;
-    }
 
     /* ── NAV ────────────────────────────────────── */
     .nav {
@@ -442,11 +433,6 @@
   })();
 </script>
 
-<div class="bg-fixed">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-</div>
-<div class="bg-grid"></div>
 
 <!-- ── NAV ──────────────────────────────────────── -->
 <nav class="nav">
@@ -532,11 +518,11 @@
           <div class="logged-in-pill" id="loggedInState">
             <div class="li-avatar" id="liAvatar">JF</div>
             <div class="li-info">
-              <div class="li-name" id="liName">—</div>
-              <div class="li-email" id="liEmail">—</div>
+              <div class="li-name" id="liName">N/A</div>
+              <div class="li-email" id="liEmail">N/A</div>
             </div>
             <div>
-              <div class="li-badge">✓ Signed in</div>
+              <div class="li-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Signed in</div>
               <div class="li-change" onclick="showToast('Account switching coming soon')">Change</div>
             </div>
           </div>
@@ -627,7 +613,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             Payments powered by
             <span class="stripe-logo">stripe</span>
-            — your card details are never stored on DropSub servers
+            Your card details are never stored on DropSub servers
           </div>
 
           <!-- Security row -->
@@ -674,7 +660,7 @@
         <div class="order-artist-info">
           <div class="order-artist-name">MIYAVI</div>
           <div class="order-artist-sub">Rock · J-Glam · 5,000+ files</div>
-          <div class="order-verified">✓ Verified Artist</div>
+          <div class="order-verified"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Verified Artist</div>
         </div>
       </div>
 
@@ -688,10 +674,10 @@
           </div>
         </div>
         <div class="order-folder-features">
-          <div class="off"><span class="off-check">✓</span> Instant access to all 422 files</div>
-          <div class="off"><span class="off-check">✓</span> All future uploads to this folder</div>
-          <div class="off"><span class="off-check">✓</span> Download photos and videos</div>
-          <div class="off" id="offCancelAnytime"><span class="off-check">✓</span> Cancel anytime, no lock-in</div>
+          <div class="off"><span class="off-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> Instant access to all 422 files</div>
+          <div class="off"><span class="off-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> All future uploads to this folder</div>
+          <div class="off"><span class="off-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> Download photos and videos</div>
+          <div class="off" id="offCancelAnytime"><span class="off-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> Cancel anytime, no lock-in</div>
         </div>
       </div>
 
@@ -700,7 +686,7 @@
         <input class="promo-input" id="promoInput" type="text" placeholder="Promo code"/>
         <button class="promo-btn" onclick="applyPromo()">Apply</button>
       </div>
-      <div class="promo-success" id="promoSuccess">✓ Promo code MIYAVI20 applied — 20% off first month!</div>
+      <div class="promo-success" id="promoSuccess"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Promo code MIYAVI20 applied, 20% off first month!</div>
 
       <!-- Pricing breakdown -->
       <div class="order-pricing">
@@ -728,7 +714,7 @@
       <!-- Guarantee -->
       <div class="order-guarantee">
         <div class="og-title"><i data-lucide="shield"></i> 7-Day Money-Back Guarantee</div>
-        <div class="og-text">Not satisfied? Contact us within 7 days of purchase for a full refund — no questions asked.</div>
+        <div class="og-text">Not satisfied? Contact us within 7 days of purchase for a full refund, no questions asked.</div>
       </div>
 
       <!-- Cancel note -->
@@ -752,7 +738,7 @@
       <div class="sd-row"><span class="sd-label">Artist</span><span class="sd-val">MIYAVI</span></div>
       <div class="sd-row"><span class="sd-label">Folder</span><span class="sd-val">Kiyomizu Temple 2021</span></div>
       <div class="sd-row"><span class="sd-label">Plan</span><span class="sd-val" id="successPlan">Monthly · $7.99/mo</span></div>
-      <div class="sd-row"><span class="sd-label">Next billing</span><span class="sd-val" id="nextBilling">—</span></div>
+      <div class="sd-row"><span class="sd-label">Next billing</span><span class="sd-val" id="nextBilling">N/A</span></div>
     </div>
     <div class="success-btns">
       <a class="btn-success-primary" href="dropsub-fan-dashboard.html">
@@ -774,7 +760,7 @@
 
   const plans = {
     monthly: { label: 'Monthly subscription', price: '$7.99', total: '$8.71', tax: '$0.72', recurring: 'Then $7.99/month. Cancel anytime from your account settings.', btnLabel: 'Subscribe for $7.99/mo', cancelAnytime: true, successMsg: 'Your monthly subscription is active. You now have full access to the Kiyomizu Temple 2021 folder and all future uploads.', successPlan: 'Monthly · $7.99/mo' },
-    annual: { label: 'Annual subscription', price: '$71.88', total: '$78.35', tax: '$6.47', recurring: 'Billed as $71.88/year ($5.99/mo). Cancel anytime — no refund on remaining months.', btnLabel: 'Subscribe for $71.88/year', cancelAnytime: true, successMsg: 'Your annual subscription is active. You have full access for the next 12 months at a discounted rate.', successPlan: 'Annual · $5.99/mo ($71.88/yr)' },
+    annual: { label: 'Annual subscription', price: '$71.88', total: '$78.35', tax: '$6.47', recurring: 'Billed as $71.88/year ($5.99/mo). Cancel anytime. No refund on remaining months.', btnLabel: 'Subscribe for $71.88/year', cancelAnytime: true, successMsg: 'Your annual subscription is active. You have full access for the next 12 months at a discounted rate.', successPlan: 'Annual · $5.99/mo ($71.88/yr)' },
     premium: { label: 'Premium one-time purchase', price: '$19.99', total: '$21.79', tax: '$1.80', recurring: 'One-time charge. Lifetime access to this archive. No recurring billing.', btnLabel: 'Purchase for $19.99', cancelAnytime: false, successMsg: 'Your purchase is confirmed. You have lifetime access to the Kiyomizu Temple 2021 archive.', successPlan: 'One-Time Purchase · $19.99' },
   };
 
@@ -808,7 +794,7 @@
       document.getElementById('discountLine').style.display = 'flex';
       document.getElementById('promoSuccess').classList.add('show');
       if (currentPlan === 'monthly') document.getElementById('totalDue').textContent = '$7.11';
-      showToast('✓ Promo code applied!');
+      showToast('Promo code applied!');
     } else if (val === '') {
       showToast('Enter a promo code first');
     } else {

@@ -173,7 +173,7 @@
         _updateBadges(_unreadCount());
       })
       .catch(function () {
-        listEl.innerHTML = '<div class="notif-empty-state">Failed to load — try again</div>';
+        listEl.innerHTML = '<div class="notif-empty-state">Failed to load. Try again</div>';
       });
   }
 

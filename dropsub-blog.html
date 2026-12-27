@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Blog — DropSub</title>
+  <title>Blog | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -28,11 +31,6 @@
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
     button, input, select, textarea { font-family: inherit; }
-    .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
-    .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
-    .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
-    .orb-2 { width:400px; height:400px; background: #2B2B2B; bottom:20%; right:-100px; opacity:.07; }
-    .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(43,43,43,0.08) 1px, transparent 1px),linear-gradient(90deg, rgba(43,43,43,0.08) 1px, transparent 1px); background-size:44px 44px; }
     .wrap { position:relative; z-index:1; }
 
     /* NAV */
@@ -120,8 +118,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-<div class="bg-fixed"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
-<div class="bg-grid"></div>
 <div class="wrap">
 
 <nav class="nav" id="nav">
@@ -152,12 +148,12 @@
   <div class="soon-card">
     <div class="soon-icon"><i data-lucide="edit"></i></div>
     <div class="soon-title">Articles coming soon</div>
-    <div class="soon-desc">The DropSub Journal launches with our public beta. Drop your email and we'll notify you the moment our first articles go live — no spam, just signal.</div>
+    <div class="soon-desc">The DropSub Journal launches with our public beta. Drop your email and we'll notify you the moment our first articles go live, no spam, just signal.</div>
     <form class="signup-form" id="signupForm" onsubmit="handleSignup(event)">
       <input class="signup-input" type="email" id="emailInput" placeholder="you@example.com" required/>
       <button class="btn-signup" type="submit">Notify me</button>
     </form>
-    <div class="signup-success" id="signupSuccess">✓ You're on the list — we'll email you when we publish.</div>
+    <div class="signup-success" id="signupSuccess"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> You're on the list. We'll email you when we publish.</div>
     <div class="signup-note">No spam. Unsubscribe any time.</div>
   </div>
 </div>
@@ -177,13 +173,13 @@
     <div class="topic-card">
       <div class="topic-tag">Strategy</div>
       <div class="topic-title">Free vs. Subscription vs. Premium: how to tier your archive</div>
-      <div class="topic-desc">The mental model for deciding which content belongs at which access level — and why giving some away free is the key to everything.</div>
+      <div class="topic-desc">The mental model for deciding which content belongs at which access level, and why giving some away free is the key to everything.</div>
       <div class="topic-meta"><div class="topic-author-dot">RF</div>Richard Frias · Founder</div>
     </div>
     <div class="topic-card">
       <div class="topic-tag">Industry</div>
       <div class="topic-title">The content gap: why artists create more than they ever publish</div>
-      <div class="topic-desc">An analysis of the economic forces that leave 99% of artist content unmonetized — and why that's finally changing.</div>
+      <div class="topic-desc">An analysis of the economic forces that leave 99% of artist content unmonetized, and why that's finally changing.</div>
       <div class="topic-meta"><div class="topic-author-dot">RF</div>Richard Frias · Founder</div>
     </div>
   </div>

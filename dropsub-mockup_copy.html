@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/dropsub-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Artist Content Platform</title>
+  <title>DropSub | Artist Content Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -338,6 +338,13 @@
     .row-action-btn:hover { background: #2B2B2B; border-color: #0E0E0E; color: #FFFFFF; }
     .row-action-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 1px; }
     .row-action-btn svg { pointer-events: none; }
+    .share-link-btn {
+      width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; padding: 0; color: #2B2B2B; cursor: pointer;
+      border-radius: 10px; transition: background .15s, color .15s; flex-shrink: 0;
+    }
+    .share-link-btn:hover { background: rgba(14,14,14,0.08); color: #0E0E0E; }
+    .share-link-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 2px; }
 
     /* ── RIGHT SIDEBAR ───────────────────────────────── */
     .sidebar-right {
@@ -619,7 +626,7 @@
         </div>
         <div class="media-col active-frame" style="background: #DFDDDA; display:flex; align-items:center; justify-content:center; position:relative;">
           <div style="font-size:4rem; opacity:.5;"><i data-lucide="music"></i></div>
-          <div class="play-btn" onclick="showToast('Playing featured content…')">▶</div>
+          <div class="play-btn" onclick="showToast('Playing featured content…')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
         </div>
         <div class="media-col tinted" style="background: #2B2B2B; display:flex; align-items:center; justify-content:center;">
           <div style="font-size:3rem; opacity:.6;"><i data-lucide="drama"></i></div>
@@ -769,7 +776,7 @@
   <div class="status-item"><span class="status-dot"></span> Connected</div>
   <div class="status-item"><i data-lucide="link"></i> Blockchain sync: Active</div>
   <div class="status-item"><i data-lucide="cloud"></i> Cloud backup: On</div>
-  <div class="status-item" style="margin-left:auto;">DropSub v1.0 — MVP</div>
+  <div class="status-item" style="margin-left:auto;">DropSub v1.0 (MVP)</div>
 </div>
 
 <!-- ══ SUBSCRIPTION MODAL ════════════════════════════════════ -->
@@ -802,7 +809,7 @@
       </div>
     </div>
     <div class="modal-actions">
-      <button class="modal-btn primary" onclick="closeModal();showToast('Subscribed! Access granted 🎉')">Subscribe Now</button>
+      <button class="modal-btn primary" onclick="closeModal();showToast('Subscribed! Access granted')">Subscribe Now</button>
       <button class="modal-btn secondary" onclick="closeModal()">Maybe Later</button>
     </div>
   </div>
@@ -817,10 +824,10 @@
     <div class="upload-drop" onclick="showToast('File picker coming soon…')">
       <span class="drop-icon"><i data-lucide="upload"></i></span>
       <p>Drop files here or <strong>browse to upload</strong></p>
-      <p style="font-size:.72rem;margin-top:5px;">Photos and videos — max 500 MB per file</p>
+      <p style="font-size:.72rem;margin-top:5px;">Photos and videos, max 500 MB per file</p>
     </div>
     <div class="modal-actions">
-      <button class="modal-btn primary" onclick="closeFanUploadModal();showToast('✓ Submitted! The artist will review your contribution.')">Submit for Review</button>
+      <button class="modal-btn primary" onclick="closeFanUploadModal();showToast('Submitted! The artist will review your contribution.')">Submit for Review</button>
       <button class="modal-btn secondary" onclick="closeFanUploadModal()">Cancel</button>
     </div>
   </div>
@@ -851,7 +858,7 @@
       tags: ['#DOECHII','#SWAMP','#TDE','#HIPHOP'],
       folders: [
         { name: 'Swamp Princess Sessions', type: 'subscription', date: '2024-01-10', size: '2.4 GB', files: 98, color:'blue' },
-        { name: 'Grammy Week BTS', type: 'premium', date: '2024-02-04', size: '1.8 GB', files: 44, price:'$9.99', color:'blue', purchased: false, teaser: 'Exclusive behind-the-scenes from Grammy week — rehearsals, red carpet prep, backstage moments. 44 photos and videos.' },
+        { name: 'Grammy Week BTS', type: 'premium', date: '2024-02-04', size: '1.8 GB', files: 44, price:'$9.99', color:'blue', purchased: false, teaser: 'Exclusive behind-the-scenes from Grammy week. Rehearsals, red carpet prep, backstage moments. 44 photos and videos.' },
         { name: 'Fan Promo Clips', type: 'free', date: '2023-12-01', size: '220 MB', files: 18, color:'gold' },
         { name: 'Studio Vlogs', type: 'subscription', date: '2024-03-15', size: '4.3 GB', files: 152, color:'blue' },
       ],
@@ -874,7 +881,7 @@
       tags: ['#KENDRICK','#PGDE','#THEDOT','#COMPTON'],
       folders: [
         { name: 'GNX Album Footage', type: 'subscription', date: '2024-11-22', size: '8.4 GB', files: 143, color:'blue' },
-        { name: 'Halftime Show Archive', type: 'premium', date: '2025-02-09', size: '6.7 GB', files: 88, price:'$14.99', color:'blue', purchased: false, teaser: 'Complete Super Bowl halftime show archive — rehearsals, production setup, performance footage, and post-show candids. 88 files.' },
+        { name: 'Halftime Show Archive', type: 'premium', date: '2025-02-09', size: '6.7 GB', files: 88, price:'$14.99', color:'blue', purchased: false, teaser: 'Complete Super Bowl halftime show archive. Rehearsals, production setup, performance footage, and post-show candids. 88 files.' },
         { name: 'Free Promo Clips', type: 'free', date: '2024-10-01', size: '780 MB', files: 24, color:'gold' },
         { name: 'Studio Candids', type: 'subscription', date: '2025-01-14', size: '6.4 GB', files: 234, color:'blue' },
       ],
@@ -898,7 +905,7 @@
         { name: 'NA Tour 2021', type: 'subscription', date: '2021-10-01', size: '22 GB', files: 640, color:'blue', collab: true },
         { name: 'Coachella 2022', type: 'subscription', date: '2022-04-17', size: '18 GB', files: 510, color:'blue', collab: false },
         { name: 'Birthday Event 2022', type: 'free', date: '2022-09-14', size: '3.2 GB', files: 145, color:'gold', collab: true },
-        { name: '20th Anniversary Futurism', type: 'premium', date: '2022-10-21', size: '42 GB', files: 1200, price:'$19.99', color:'blue', purchased: true, collab: false, teaser: '1,200 photos and videos spanning MIYAVI\'s entire 20-year career — rare backstage archives, personal photos, and unreleased tour footage.' },
+        { name: '20th Anniversary Futurism', type: 'premium', date: '2022-10-21', size: '42 GB', files: 1200, price:'$19.99', color:'blue', purchased: true, collab: false, teaser: '1,200 photos and videos spanning MIYAVI\'s entire 20-year career. Rare backstage archives, personal photos, and unreleased tour footage.' },
         { name: 'Serbia 2022 Backstage', type: 'subscription', date: '2022-03-08', size: '9.4 GB', files: 310, color:'blue', collab: false },
       ],
       folderCount: '6 folders · 5,000+ files',
@@ -952,11 +959,11 @@
       var cell = document.createElement('div');
       cell.className = 'file-name-cell';
       var icon = document.createElement('span');
-      var folderEmoji = f.color === 'gold' ? '📂' : '📁';
+      var folderEmoji = f.color === 'gold' ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="2 15 2 9 20 9"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
       if (isFree)           { icon.className = 'folder-icon gold'; icon.textContent = folderEmoji; }
       else if (isSub)       { icon.className = 'folder-icon blue'; icon.textContent = folderEmoji; }
-      else if (isPremOwned) { icon.className = 'folder-icon gold'; icon.style.color = 'var(--accent-gold)'; icon.textContent = '⭐'; }
-      else                  { icon.className = 'folder-icon'; icon.style.opacity = '0.42'; icon.style.filter = 'grayscale(0.7)'; icon.textContent = '⭐'; }
+      else if (isPremOwned) { icon.className = 'folder-icon gold'; icon.style.color = 'var(--accent-gold)'; icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'; }
+      else                  { icon.className = 'folder-icon'; icon.style.opacity = '0.42'; icon.style.filter = 'grayscale(0.7)'; icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'; }
       var info = document.createElement('div');
       var nameDiv = document.createElement('div');
       nameDiv.className = 'file-name';
@@ -965,7 +972,7 @@
         nameDiv.appendChild(document.createTextNode(f.name + ' '));
         var chip = document.createElement('span');
         chip.className = 'lock-chip';
-        chip.textContent = '🔒 ' + f.price;
+        chip.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ' + f.price;
         nameDiv.appendChild(chip);
       } else if (isPremOwned) {
         nameDiv.style.color = 'var(--accent-gold)';
@@ -990,9 +997,9 @@
       if (f.collab) {
         var collabBadge = document.createElement('span');
         collabBadge.className = 'fan-collab-badge';
-        collabBadge.textContent = '🤝 COLLAB';
-        collabBadge.title = 'Fan collaboration folder — you can upload here!';
-        collabBadge.onclick = function(e) { e.stopPropagation(); showToast('🤝 Upload your photos & videos to contribute to this folder!'); };
+        collabBadge.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> COLLAB';
+        collabBadge.title = 'Fan collaboration folder. You can upload here!';
+        collabBadge.onclick = function(e) { e.stopPropagation(); showToast('Upload your photos & videos to contribute to this folder!'); };
         cell.appendChild(collabBadge);
       }
       tdName.appendChild(cell);
@@ -1003,22 +1010,22 @@
       if (isFree) {
         var el = document.createElement('span');
         el.className = 'access-badge free';
-        el.textContent = '✓ FREE';
+        el.textContent = 'FREE';
         tdBadge.appendChild(el);
       } else if (isSub) {
         var el = document.createElement('span');
         el.className = 'access-badge subscription';
-        el.textContent = '📋 SUBSCRIPTION';
+        el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> SUBSCRIPTION';
         tdBadge.appendChild(el);
       } else if (isPremOwned) {
         var el = document.createElement('span');
         el.className = 'purchased-badge';
-        el.textContent = '⭐ PURCHASED';
+        el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> PURCHASED';
         tdBadge.appendChild(el);
       } else {
         var el = document.createElement('button');
         el.className = 'purchase-cta';
-        el.textContent = '⭐ Buy ' + f.price;
+        el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Buy ' + f.price;
         (function(name, price, desc) {
           el.onclick = function(e) { e.stopPropagation(); handlePremiumData(name, price, desc); };
         })(f.name, f.price, f.teaser || '');
@@ -1037,38 +1044,32 @@
 
       // Actions
       var tdAct = document.createElement('td');
-      if (isFree || isSub || isPremOwned) {
+      var actWrap = document.createElement('div');
+      actWrap.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;gap:0;';
+      if (isPremOwned || f.collab) {
         var w = document.createElement('div'); w.className = 'row-actions';
-        if (isFree || isSub) {
-          var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'row-action-btn'; shareBtn.title = 'Share'; shareBtn.setAttribute('aria-label', 'Copy share link');
-          shareBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-          shareBtn.onclick = function(e) {
-            e.stopPropagation();
-            var url = window.location.href;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(url).then(function() { showToast('Link copied!'); }).catch(function() { showToast('Could not copy link'); });
-            } else {
-              var ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(ta); ta.select();
-              try { document.execCommand('copy'); showToast('Link copied!'); } catch(err) { showToast('Could not copy link'); }
-              document.body.removeChild(ta);
-            }
-          };
-          w.appendChild(shareBtn);
-        } else if (isPremOwned) {
+        if (isPremOwned) {
           var dlBtn = document.createElement('div'); dlBtn.className = 'row-action-btn'; dlBtn.title = 'Download';
-          dlBtn.textContent = '⬇️';
+          dlBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
           dlBtn.onclick = function(e) { e.stopPropagation(); showToast('Download starting…'); };
           w.appendChild(dlBtn);
         }
         if (f.collab) {
           var upBtn = document.createElement('div'); upBtn.className = 'row-action-btn'; upBtn.title = 'Upload to this collab folder';
-          upBtn.textContent = '⬆️';
+          upBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
           upBtn.style.cssText = 'background:rgba(80,200,120,0.35);border-color:#DFDDDA;';
           (function(n) { upBtn.onclick = function(e) { e.stopPropagation(); openFanUploadModal(n); }; })(f.name);
           w.appendChild(upBtn);
         }
-        tdAct.appendChild(w);
+        actWrap.appendChild(w);
       }
+      if (isFree || isSub || isPremOwned) {
+        var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'share-link-btn'; shareBtn.setAttribute('aria-label', 'Share link');
+        shareBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>';
+        shareBtn.onclick = function(e) { e.stopPropagation(); shareFolderLink(encodeURIComponent(f.name)); };
+        actWrap.appendChild(shareBtn);
+      }
+      tdAct.appendChild(actWrap);
       tr.appendChild(tdAct);
 
       // Row click
@@ -1094,7 +1095,7 @@
   }
 
   function handlePremiumData(name, price, teaser) {
-    document.getElementById('subModalIcon').textContent = '⭐';
+    document.getElementById('subModalIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
     document.getElementById('subModalTitle').textContent = name;
     document.getElementById('subModalDesc').textContent = teaser || 'Purchase this exclusive Premium Drop for one-time access.';
     document.getElementById('premiumTierName').textContent = 'One-Time Purchase';
@@ -1114,7 +1115,7 @@
     if (type === 'subscription') {
       document.getElementById('subModalTitle').textContent = 'Unlock: ' + name;
       document.getElementById('subModalDesc').textContent = 'Subscribe to get full access to this content folder and all future drops from ' + currentArtist + '.';
-      document.getElementById('subModalIcon').textContent = '📁';
+      document.getElementById('subModalIcon').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
       document.getElementById('premiumTierPrice').textContent = price || '$7.99';
       document.getElementById('subModal').classList.add('open');
     }
@@ -1139,6 +1140,20 @@
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function shareFolderLink(folderId) {
+    var url = 'https://www.dropsub.com/dropsub-content-viewer.html?folder_id=' + folderId;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function() { showToast('Link copied!'); }).catch(function() { _fallbackCopy(url); });
+    } else { _fallbackCopy(url); }
+  }
+  function _fallbackCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Link copied!'); }
+    catch(e) { showToast('Could not copy. Copy the URL manually'); }
+    document.body.removeChild(ta);
   }
 
   // ── Auth / user profile ─────────────────────────────────────

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Team Access</title>
+  <title>DropSub | Team Access</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -299,11 +302,11 @@
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('No new notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">—</div>
+      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">N/A</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="dropdownName">—</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-name" id="dropdownName">N/A</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-profile.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="mic"></i></span>Artist Profile</div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="settings"></i></span>Settings</div>
@@ -319,7 +322,7 @@
   <div class="upload-cta-left">
     <div class="upload-cta-icon"><i data-lucide="users"></i></div>
     <div class="upload-cta-text">
-      <strong>Team Access.</strong> Invite managers and collaborators to help run your DropSub account — up to 5 members total.
+      <strong>Team Access.</strong> Invite managers and collaborators to help run your DropSub account, up to 5 members total.
     </div>
   </div>
   <div class="upload-cta-right">
@@ -335,19 +338,19 @@
   <div class="left-nav">
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">—</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar">N/A</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">—</div>
+          <div class="artist-mini-name" id="sidebarName">N/A</div>
           <div class="artist-mini-role" id="sidebarRole">Artist</div>
         </div>
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val blue" id="sidebarMemberCount">—</div>
+          <div class="mini-stat-val blue" id="sidebarMemberCount">N/A</div>
           <div class="mini-stat-label">Members</div>
         </div>
         <div class="mini-stat">
-          <div class="mini-stat-val" id="sidebarSlotsLeft">—</div>
+          <div class="mini-stat-val" id="sidebarSlotsLeft">N/A</div>
           <div class="mini-stat-label">Slots Left</div>
         </div>
       </div>
@@ -536,7 +539,7 @@
   }
 
   function fmtDate(str) {
-    if (!str) return '—';
+    if (!str) return 'N/A';
     var d = new Date(str);
     if (isNaN(d)) return str;
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -591,8 +594,8 @@
       return '<tr>' +
         '<td><div class="member-cell">' +
           '<div class="member-avatar">' + avatarHtml + '</div>' +
-          '<div><div class="member-name">' + (m.name || '—') + (isSelf ? ' <span style="font-size:.65rem;color:#5A5651;">(you)</span>' : '') + '</div>' +
-               '<div class="member-email">' + (m.email || '—') + '</div></div>' +
+          '<div><div class="member-name">' + (m.name || 'N/A') + (isSelf ? ' <span style="font-size:.65rem;color:#5A5651;">(you)</span>' : '') + '</div>' +
+               '<div class="member-email">' + (m.email || 'N/A') + '</div></div>' +
         '</div></td>' +
         '<td><span class="role-badge ' + roleCls + '">' + roleLabel + '</span></td>' +
         '<td>' + permCell + '</td>' +
@@ -764,7 +767,7 @@
         btn.disabled  = false;
         btn.innerHTML = '<i data-lucide="user-plus"></i> Send Invite';
         if (typeof lucide !== 'undefined') lucide.createIcons();
-        errEl.textContent = 'Network error — please try again.';
+        errEl.textContent = 'Network error. Please try again.';
         errEl.classList.add('show');
       });
   }

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Analytics</title>
+  <title>DropSub | Analytics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -356,7 +359,7 @@
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
           <div class="user-dropdown-name" id="dropdownName">Richard Frias</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-profile.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="mic"></i></span>Artist Profile</div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="settings"></i></span>Settings</div>
@@ -396,11 +399,11 @@
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val gold" id="sidebarRevenue">—</div>
+          <div class="mini-stat-val gold" id="sidebarRevenue">N/A</div>
           <div class="mini-stat-label">This month</div>
         </div>
         <div class="mini-stat">
-          <div class="mini-stat-val" id="sidebarSubs">—</div>
+          <div class="mini-stat-val" id="sidebarSubs">N/A</div>
           <div class="mini-stat-label">Subscribers</div>
         </div>
       </div>
@@ -408,14 +411,14 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" onclick="showToast('Folders manager coming soon')"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">—</span></a>
+    <a class="nav-item" onclick="showToast('Folders manager coming soon')"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
     <a class="nav-item" href="dropsub-artist-dashboard.html#upload"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" onclick="showToast('Subscriber list coming soon')"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">—</span></a>
+    <a class="nav-item" onclick="showToast('Subscriber list coming soon')"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">N/A</span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
     <a class="nav-item active"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
-    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge">—</span></a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge">N/A</span></a>
     <div class="nav-divider"></div>
     <div class="nav-section-label">Settings</div>
     <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
@@ -496,7 +499,7 @@
           <div class="chart-skel" id="chartSkeleton"></div>
           <div id="chartContent" style="display:none;">
             <div class="chart-summary">
-              <span class="chart-total-val" id="chartTotalVal">—</span>
+              <span class="chart-total-val" id="chartTotalVal">N/A</span>
               <span class="chart-total-label" id="chartTotalLabel">total revenue</span>
               <span class="chart-total-delta" id="chartDelta"></span>
             </div>
@@ -754,19 +757,23 @@
     var values = data.map(function(d) { return d.value || 0; });
     var rawMax  = Math.max.apply(null, values);
     var allZero = rawMax === 0;
-    var maxVal  = rawMax || 1;
+    function niceMax(v) {
+      var steps = [1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];
+      for (var s = 0; s < steps.length; s++) { if (steps[s] >= v) return steps[s]; }
+      return Math.ceil(v / 100000) * 100000;
+    }
+    var maxVal = allZero ? 100 : niceMax(rawMax);
     var n = data.length;
 
     function xOf(i) { return padL + (n > 1 ? (i / (n - 1)) * cW : cW / 2); }
     function yOf(v) { return padT + cH - (v / maxVal) * cH; }
 
-    // Y-axis gridlines + labels (4 levels; collapse to 2 when all data is zero)
+    // Y-axis: 5 evenly spaced ticks, never duplicate
     var gridLines = '';
-    var levels = allZero ? [0, 1] : [0, 0.25, 0.5, 0.75, 1];
-    levels.forEach(function(pct) {
+    [0, 0.25, 0.5, 0.75, 1].forEach(function(pct) {
       var y = padT + cH - pct * cH;
-      var v = allZero ? (pct === 0 ? 0 : 1) : maxVal * pct;
-      var label = allZero ? (pct === 0 ? '$0' : '$1') : (v >= 1000 ? '$' + (v / 1000).toFixed(0) + 'K' : '$' + Math.round(v));
+      var v = maxVal * pct;
+      var label = (v >= 1000) ? ('$' + Math.round(v / 1000) + 'K') : (v > 0 && v < 1) ? ('$' + v.toFixed(2)) : ('$' + Math.round(v));
       gridLines +=
         '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(43,43,43,0.15)" stroke-width="1"/>' +
         '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="9" fill="#5A5651">' + label + '</text>';
@@ -951,11 +958,11 @@
     tbody.innerHTML = folders.map(function(f, i) {
       var tier = (f.tier || f.access_type || '').toLowerCase();
       var badge = tier === 'subscription'
-        ? '<span class="access-badge sub">📋 SUB</span>'
+        ? '<span class="access-badge sub"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> SUB</span>'
         : tier === 'premium'
-        ? '<span class="access-badge premium">⭐ PREMIUM</span>'
-        : '<span class="access-badge free">✓ FREE</span>';
-      var icon = tier === 'premium' ? '⭐' : (tier === 'free' ? '📂' : '📁');
+        ? '<span class="access-badge premium"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> PREMIUM</span>'
+        : '<span class="access-badge free"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> FREE</span>';
+      var icon = tier === 'premium' ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' : (tier === 'free' ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="2 15 2 9 20 9"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>');
       var rankCls = i < 3 ? 'folder-rank top' : 'folder-rank';
       var revPct  = Math.round(((f.revenue || 0) / maxRev) * 80);
       return '<tr>' +
@@ -987,19 +994,19 @@
 
   // ── Activity type config ─────────────────────────────────────
   var ACT_CONFIG = {
-    subscriber_new:    { icon: '👥', cls: 'blue' },
-    new_subscriber:    { icon: '👥', cls: 'blue' },
-    purchase:          { icon: '⭐', cls: 'gold' },
-    premium_purchase:  { icon: '⭐', cls: 'gold' },
-    cancellation:      { icon: '🚫', cls: 'red' },
-    subscription_cancel: { icon: '🚫', cls: 'red' },
-    payout:            { icon: '💰', cls: 'gold' },
-    upload:            { icon: '⬆️', cls: 'blue' },
-    milestone:         { icon: '🔔', cls: 'green' },
+    subscriber_new:    { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', cls: 'blue' },
+    new_subscriber:    { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', cls: 'blue' },
+    purchase:          { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', cls: 'gold' },
+    premium_purchase:  { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>', cls: 'gold' },
+    cancellation:      { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>', cls: 'red' },
+    subscription_cancel: { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>', cls: 'red' },
+    payout:            { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>', cls: 'gold' },
+    upload:            { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>', cls: 'blue' },
+    milestone:         { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>', cls: 'green' },
   };
 
   function actConfig(type) {
-    return ACT_CONFIG[type] || { icon: '📌', cls: 'blue' };
+    return ACT_CONFIG[type] || { icon: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>', cls: 'blue' };
   }
 
   function renderActivity(items) {
@@ -1149,7 +1156,7 @@
         var activity = data.recent_activity  || [];
 
         if (data.artist_name) {
-          document.getElementById('artistNameTitle').textContent = '— ' + data.artist_name;
+          document.getElementById('artistNameTitle').textContent = data.artist_name;
         }
         document.getElementById('analyticsSubLabel').textContent = rangeLabelText(range) + ' · Updated just now';
 
@@ -1170,7 +1177,7 @@
         renderGrowthChart([]);
         renderFolders([]);
         renderActivity([]);
-        showToast('Network error — could not load analytics.');
+        showToast('Network error. Could not load analytics.');
       });
   }
 

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DropSub — Discover Artists</title>
+  <title>DropSub | Discover Artists</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -480,8 +483,8 @@
       <div class="user-avatar nav-avatar" onclick="toggleFanUserMenu(event)">?</div>
       <div class="user-dropdown" id="fanUserDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="fanDropdownName">—</div>
-          <div class="user-dropdown-email" id="fanDropdownEmail">—</div>
+          <div class="user-dropdown-name" id="fanDropdownName">N/A</div>
+          <div class="user-dropdown-email" id="fanDropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'"><i data-lucide="settings"></i> Settings</div>
         <div class="user-dropdown-divider"></div>
@@ -515,8 +518,8 @@
       <div class="user-avatar nav-avatar" onclick="toggleUserMenu(event)">RF</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
-          <div class="user-dropdown-name" id="dropdownName">—</div>
-          <div class="user-dropdown-email" id="dropdownEmail">—</div>
+          <div class="user-dropdown-name" id="dropdownName">N/A</div>
+          <div class="user-dropdown-email" id="dropdownEmail">N/A</div>
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-dashboard.html'"><i data-lucide="bar-chart-2"></i> Dashboard</div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'"><i data-lucide="settings"></i> Settings</div>
@@ -544,7 +547,7 @@
     <div class="hero-search">
       <span class="hero-search-icon"><i data-lucide="search"></i></span>
       <input type="text" id="heroSearch" placeholder="Search artists, genres, tags…" oninput="onSearch(this.value)" autocomplete="off"/>
-      <button class="hero-search-clear" id="searchClearBtn" onclick="clearSearch()">✕ Clear</button>
+      <button class="hero-search-clear" id="searchClearBtn" onclick="clearSearch()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear</button>
     </div>
     <div class="hero-credit">Pictured Säm Wilder</div>
   </div>
@@ -690,7 +693,7 @@
     var isFollowed   = _followedIds.has(a.id);
     var isSubbed     = _subscribedIds.has(a.id);
     var btnCls  = (isSubbed || isFollowed) ? ' following' : '';
-    var btnText = isSubbed ? '✓ Subscribed' : (isFollowed ? '✓ Following' : 'Follow');
+    var btnText = isSubbed ? 'Subscribed' : (isFollowed ? 'Following' : 'Follow');
     var safeName    = (a.name || '').replace(/'/g, "\\'");
     var bannerStyle = a.banner_url
       ? 'background:url(\'' + a.banner_url.replace(/'/g, '%27') + '\') center/cover no-repeat;'
@@ -703,7 +706,7 @@
     return '<div class="featured-card" onclick="viewArtist(\'' + a.slug + '\')">' +
       '<div class="fc-banner" style="' + bannerStyle + '">' +
         '<span class="fc-banner-badge">FEATURED</span>' +
-        (a.is_verified ? '<span class="fc-verified">✓</span>' : '') +
+        (a.is_verified ? '<span class="fc-verified"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span>' : '') +
       '</div>' +
       '<div class="fc-body">' +
         '<div class="fc-avatar-wrap"><div class="fc-avatar" style="background:#DFDDDA;overflow:hidden;display:flex;align-items:center;justify-content:center;">' + avatarInner + '</div></div>' +
@@ -746,16 +749,16 @@
     if (a.id === _myArtistId) {
       btnHtml = '';
     } else if (isSubbed) {
-      btnHtml = '<button class="ac-btn subscribed" onclick="event.stopPropagation()">✓ Subscribed</button>';
+      btnHtml = '<button class="ac-btn subscribed" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Subscribed</button>';
     } else if (isFollowed) {
-      btnHtml = '<button class="ac-btn following" onclick="event.stopPropagation();toggleFollowReal(\'' + a.id + '\',\'' + safeName + '\')">✓ Following</button>';
+      btnHtml = '<button class="ac-btn following" onclick="event.stopPropagation();toggleFollowReal(\'' + a.id + '\',\'' + safeName + '\')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> Following</button>';
     } else {
       btnHtml = '<button class="ac-btn follow" onclick="event.stopPropagation();toggleFollowReal(\'' + a.id + '\',\'' + safeName + '\')">Follow</button>';
     }
     return '<div class="artist-card" onclick="viewArtist(\'' + a.slug + '\')">' +
       '<div class="ac-banner" style="' + bannerStyle + '">' +
         collabBadge +
-        (a.is_verified ? '<span class="ac-category">✓ VERIFIED</span>' : '') +
+        (a.is_verified ? '<span class="ac-category"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> VERIFIED</span>' : '') +
       '</div>' +
       '<div class="ac-body">' +
         '<div class="ac-avatar-wrap"><div class="ac-avatar" style="background:#DFDDDA;overflow:hidden;">' + avatarHtml + '</div></div>' +
@@ -852,7 +855,7 @@
     if (!token) { showToast('Sign in to follow artists'); return; }
     var wasFollowing = _followedIds.has(artistId);
     if (wasFollowing) { _followedIds.delete(artistId); showToast('Unfollowed ' + artistName); }
-    else              { _followedIds.add(artistId);    showToast('✓ Following ' + artistName + '!'); }
+    else              { _followedIds.add(artistId);    showToast('Following ' + artistName + '!'); }
     renderFeatured();
     renderPage();
     fetch('https://api.dropsub.com/api/artists/' + artistId + '/follow', {
@@ -935,10 +938,10 @@
         var de  = document.getElementById('dropdownEmail');
         var fdn = document.getElementById('fanDropdownName');
         var fde = document.getElementById('fanDropdownEmail');
-        if (dn)  dn.textContent  = name  || '—';
-        if (de)  de.textContent  = email || '—';
-        if (fdn) fdn.textContent = name  || '—';
-        if (fde) fde.textContent = email || '—';
+        if (dn)  dn.textContent  = name  || 'N/A';
+        if (de)  de.textContent  = email || 'N/A';
+        if (fdn) fdn.textContent = name  || 'N/A';
+        if (fde) fde.textContent = email || 'N/A';
         // Correct nav if role differs from cached value
         var isArtist = u.role && u.role !== 'fan';
         var fanNavEl    = document.getElementById('fanNav');
