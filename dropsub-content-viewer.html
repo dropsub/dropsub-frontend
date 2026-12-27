@@ -69,16 +69,19 @@
     }
     .nav-link:hover { color: #DCEB8C; }
     .topnav-right { display: flex; align-items: center; gap: 12px; }
+    /* ── SEARCH (black header) ── */
     .search-bar {
       display: flex; align-items: center; gap: 8px;
-      background: #2B2B2B; border: 1px solid #2B2B2B;
+      background: #0E0E0E; border: 1.5px solid rgba(255,255,255,0.5);
       border-radius: 20px; padding: 5px 14px; width: 220px;
+      transition: border-color .15s;
     }
+    .search-bar:focus-within { border-color: #FFFFFF; }
     .search-bar input {
       background: none; border: none; outline: none; color: #FFFFFF;
       font-size: .82rem; font-family: inherit; width: 100%;
     }
-    .search-bar input::placeholder { color: rgba(255,255,255,0.5); }
+    .search-bar input::placeholder { color: rgba(255,255,255,0.7); opacity: 1; }
     .user-avatar {
       width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid #2B2B2B;
@@ -167,11 +170,17 @@
     .filter-tab.active .tab-count { background: rgba(43,43,43,0.08); color: #DCEB8C; }
     .toolbar-spacer { flex: 1; }
     .sort-select {
-      background: #DFDDDA; border: 1px solid #DFDDDA;
-      border-radius: 6px; padding: 5px 10px; color: #5A5651;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
+      border-radius: 6px; padding: 5px 10px; color: #0E0E0E;
       font-family: inherit; font-size: .78rem; outline: none; cursor: pointer;
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 8px center;
+      padding-right: 24px; background-color: #F0EEE9;
     }
-    .sort-select option { background: #DFDDDA; }
+    .sort-select:hover { border-color: #0E0E0E; }
+    .sort-select:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .sort-select option { background: #F0EEE9; color: #0E0E0E; }
     .view-toggle { display: flex; gap: 2px; }
     .view-btn {
       width: 28px; height: 28px; background: #DFDDDA;

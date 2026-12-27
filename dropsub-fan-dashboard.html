@@ -79,16 +79,19 @@
     .nav-link:hover { background: rgba(255,255,255,.12); color: #DCEB8C; }
     .nav-link.active { background: #FFFFFF; color: #0E0E0E; }
     .topnav-right { display: flex; align-items: center; gap: 12px; }
+    /* ── SEARCH (black header) ── */
     .search-bar {
       display: flex; align-items: center; gap: 8px;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #0E0E0E; border: 1.5px solid rgba(255,255,255,0.5);
       border-radius: 20px; padding: 5px 14px; width: 220px;
+      transition: border-color .15s;
     }
+    .search-bar:focus-within { border-color: #FFFFFF; }
     .search-bar input {
-      background: none; border: none; outline: none; color: #5A5651;
+      background: none; border: none; outline: none; color: #FFFFFF;
       font-size: .82rem; font-family: inherit; width: 100%;
     }
-    .search-bar input::placeholder { color: #5A5651; }
+    .search-bar input::placeholder { color: rgba(255,255,255,0.7); opacity: 1; }
     .user-avatar {
       width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid #2B2B2B; overflow: hidden;

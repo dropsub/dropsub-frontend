@@ -65,11 +65,27 @@
     .field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
     .field:last-child { margin-bottom:0; }
     .field label { font-size:.75rem; font-weight:600; color:#5A5651; letter-spacing:.04em; }
-    .field input, .field select, .field textarea { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:10px; padding:11px 14px; font-size:.88rem; color:#0E0E0E; font-family:inherit; outline:none; transition:border-color .15s; resize:vertical; }
-    .field input::placeholder, .field textarea::placeholder { color:#5A5651; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color:#0E0E0E; }
-    .field select { -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d5a8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; cursor:pointer; }
-    .field select option { background:#DFDDDA; }
+    /* ── FORM CONTROLS ── */
+    .field input, .field select, .field textarea {
+      background:#F0EEE9; border:1.5px solid #5A5651; border-radius:10px;
+      padding:11px 14px; font-size:.88rem; color:#0E0E0E;
+      font-family:inherit; outline:none; transition:border-color .15s; resize:vertical;
+    }
+    .field input::placeholder, .field textarea::placeholder { color:#5A5651; opacity:1; }
+    .field input:hover, .field select:hover, .field textarea:hover { border-color:#0E0E0E; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color:#0E0E0E; outline:3px solid #DCEB8C; outline-offset:1px;
+    }
+    .field input:disabled, .field select:disabled, .field textarea:disabled {
+      background:#DFDDDA; border-color:#DFDDDA; color:#5A5651;
+    }
+    .field select {
+      -webkit-appearance:none; appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 12px center;
+      padding-right:32px; cursor:pointer; background-color:#F0EEE9;
+    }
+    .field select option { background:#F0EEE9; }
     .field textarea { min-height:120px; }
     .btn-submit { width:100%; padding:13px; border-radius:10px; background:#0E0E0E; border:none; color:#fff; font-family:inherit; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .15s;  margin-top:8px; }
     .btn-submit:hover { transform:translateY(-1px);  }

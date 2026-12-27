@@ -163,15 +163,18 @@
     .form-field { display: flex; flex-direction: column; gap: 5px; }
     .form-field.full { grid-column: 1 / -1; }
     .form-label { font-size: .74rem; font-weight: 600; color: #5A5651; letter-spacing: .04em; }
+    /* ── FORM CONTROLS ── */
     .form-input {
       width: 100%; padding: 10px 13px;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: var(--radius); color: #0E0E0E;
-      font-family: inherit; font-size: .85rem; outline: none; transition: all .15s;
+      font-family: inherit; font-size: .85rem; outline: none; transition: border-color .15s;
     }
-    .form-input::placeholder { color: #5A5651; }
-    .form-input:focus { border-color: #0E0E0E; box-shadow: 0 0 0 3px rgba(43,43,43,0.15); background: #2B2B2B; }
-    .form-input.error { border-color: var(--error); box-shadow: 0 0 0 3px rgba(255,79,106,.1); }
+    .form-input::placeholder { color: #5A5651; opacity: 1; }
+    .form-input:hover { border-color: #0E0E0E; }
+    .form-input:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .form-input:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
+    .form-input.error { border-color: var(--error); }
     .field-error { font-size: .7rem; color: var(--error); display: none; }
     .field-error.show { display: block; }
 
@@ -195,12 +198,13 @@
 
     /* Payment fields */
     .card-field-wrap {
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: var(--radius); padding: 11px 13px;
       display: flex; align-items: center; gap: 10px;
-      transition: all .15s; cursor: text;
+      transition: border-color .15s; cursor: text;
     }
-    .card-field-wrap:focus-within { border-color: #0E0E0E; box-shadow: 0 0 0 3px rgba(43,43,43,0.15); }
+    .card-field-wrap:hover { border-color: #0E0E0E; }
+    .card-field-wrap:focus-within { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
     .card-field-wrap.error { border-color: var(--error); }
     .card-field-icon { color: #5A5651; flex-shrink: 0; display: flex; align-items: center; }
     .card-fake-input {

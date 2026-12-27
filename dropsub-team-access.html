@@ -150,9 +150,10 @@
     .role-badge.manager { background: rgba(122,156,200,.12); color: #5A5651; border: 1px solid rgba(122,156,200,.25); }
     .role-badge.owner { background: rgba(43,43,43,0.08); color: #DCEB8C; border: 1px solid rgba(43,43,43,0.2); }
 
-    .perm-select { background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 6px; padding: 5px 8px; font-size: .75rem; font-weight: 500; color: #5A5651; font-family: inherit; cursor: pointer; transition: border-color .15s; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a9cc8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 26px; }
-    .perm-select:focus { outline: none; border-color: #0E0E0E; }
-    .perm-select:disabled { opacity: .5; cursor: default; }
+    .perm-select { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 6px; padding: 5px 8px; font-size: .75rem; font-weight: 500; color: #0E0E0E; font-family: inherit; cursor: pointer; outline: none; transition: border-color .15s; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E0E0E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; padding-right: 26px; background-color: #F0EEE9; }
+    .perm-select:hover { border-color: #0E0E0E; }
+    .perm-select:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .perm-select:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; opacity: .7; cursor: default; }
     .perm-text { font-size: .78rem; color: #5A5651; }
 
     .date-cell { font-size: .76rem; color: #5A5651; white-space: nowrap; }
@@ -180,11 +181,15 @@
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A5651; }
-    .form-input { background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 8px; padding: 9px 12px; font-size: .83rem; color: #0E0E0E; font-family: inherit; transition: border-color .15s; }
-    .form-input:focus { outline: none; border-color: #0E0E0E; }
-    .form-input::placeholder { color: #5A5651; }
-    .form-select { background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 8px; padding: 9px 32px 9px 12px; font-size: .83rem; color: #0E0E0E; font-family: inherit; cursor: pointer; transition: border-color .15s; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a9cc8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-color: #2B2B2B; }
-    .form-select:focus { outline: none; border-color: #0E0E0E; }
+    /* ── FORM CONTROLS ── */
+    .form-input { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 8px; padding: 9px 12px; font-size: .83rem; color: #0E0E0E; font-family: inherit; outline: none; transition: border-color .15s; }
+    .form-input::placeholder { color: #5A5651; opacity: 1; }
+    .form-input:hover { border-color: #0E0E0E; }
+    .form-input:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
+    .form-input:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
+    .form-select { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 8px; padding: 9px 32px 9px 12px; font-size: .83rem; color: #0E0E0E; font-family: inherit; cursor: pointer; outline: none; transition: border-color .15s; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E0E0E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-color: #F0EEE9; }
+    .form-select:hover { border-color: #0E0E0E; }
+    .form-select:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
 
     .btn-invite { display: inline-flex; align-items: center; gap: 8px; background: #0E0E0E; border: none; border-radius: 8px; padding: 10px 22px; font-size: .83rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit;  }
     .btn-invite:hover { transform: translateY(-1px);  }

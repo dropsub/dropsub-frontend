@@ -227,15 +227,17 @@
 
     /* Action area */
     .action-area { padding: 0 20px 20px; }
+    /* ── FORM CONTROLS ── */
     .note-field {
-      width: 100%; background: #DFDDDA; border: 1px solid #DFDDDA;
-      border-radius: 8px; padding: 10px 12px; color: #5A5651;
+      width: 100%; background: #F0EEE9; border: 1.5px solid #5A5651;
+      border-radius: 8px; padding: 10px 12px; color: #0E0E0E;
       font-family: 'Inter', sans-serif; font-size: .82rem; resize: vertical;
       min-height: 72px; margin-bottom: 12px;
-      transition: border-color .15s;
+      outline: none; transition: border-color .15s;
     }
-    .note-field:focus { outline: none; border-color: #DFDDDA; }
-    .note-field::placeholder { color: #5A5651; }
+    .note-field::placeholder { color: #5A5651; opacity: 1; }
+    .note-field:hover { border-color: #0E0E0E; }
+    .note-field:focus { border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px; }
     .btn-row { display: flex; gap: 8px; }
     .btn-approve, .btn-reject {
       flex: 1; padding: 9px 14px; border-radius: 8px;

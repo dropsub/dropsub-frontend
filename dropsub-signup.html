@@ -244,27 +244,23 @@
       color: #5A5651; pointer-events: none;
       display: flex; align-items: center;
     }
+    /* ── FORM CONTROLS ── */
     .field-input {
       width: 100%; padding: 11px 14px 11px 38px;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: var(--radius); color: #0E0E0E;
       font-family: inherit; font-size: .875rem;
-      outline: none; transition: all .15s;
+      outline: none; transition: border-color .15s;
     }
     .field-input.no-icon { padding-left: 14px; }
-    .field-input::placeholder { color: #5A5651; }
+    .field-input::placeholder { color: #5A5651; opacity: 1; }
+    .field-input:hover { border-color: #0E0E0E; }
     .field-input:focus {
-      border-color: #0E0E0E;
-      box-shadow: 0 0 0 3px rgba(43,43,43,0.15);
-      background: #2B2B2B;
+      border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px;
     }
-    .field-input.error {
-      border-color: var(--error);
-      box-shadow: 0 0 0 3px rgba(255,79,106,.12);
-    }
-    .field-input.valid {
-      border-color: var(--success);
-    }
+    .field-input:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
+    .field-input.error { border-color: var(--error); }
+    .field-input.valid { border-color: var(--success); }
     .field-error {
       font-size: .72rem; color: var(--error); display: none;
     }
@@ -274,20 +270,20 @@
     /* Select */
     .field-select {
       width: 100%; padding: 11px 14px;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: var(--radius); color: #0E0E0E;
       font-family: inherit; font-size: .875rem;
-      outline: none; transition: all .15s; cursor: pointer;
+      outline: none; transition: border-color .15s; cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a9cc8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230E0E0E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
     }
+    .field-select:hover { border-color: #0E0E0E; }
     .field-select:focus {
-      border-color: #0E0E0E;
-      box-shadow: 0 0 0 3px rgba(43,43,43,0.15);
+      border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px;
     }
-    .field-select option { background: #DFDDDA; }
+    .field-select option { background: #F0EEE9; }
 
     /* Password strength */
     .pwd-wrap { position: relative; }

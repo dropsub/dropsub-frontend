@@ -577,23 +577,32 @@
       font-size: .65rem; font-weight: 700; flex-shrink: 0;
     }
 
-    /* Form fields in modal */
+    /* ── FORM CONTROLS (modal) ── */
     .mform { display: flex; flex-direction: column; gap: 14px; }
     .mform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .mfield { display: flex; flex-direction: column; gap: 5px; }
     .mfield label { font-size: .75rem; font-weight: 600; color: #5A5651; letter-spacing: .04em; }
     .mfield input, .mfield select, .mfield textarea {
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: var(--radius); color: #0E0E0E;
       font-family: inherit; font-size: .83rem; padding: 9px 12px;
-      outline: none; transition: all .15s;
+      outline: none; transition: border-color .15s;
     }
+    .mfield input::placeholder, .mfield textarea::placeholder { color: #5A5651; opacity: 1; }
+    .mfield input:hover, .mfield select:hover, .mfield textarea:hover { border-color: #0E0E0E; }
     .mfield input:focus, .mfield select:focus, .mfield textarea:focus {
-      border-color: #0E0E0E; box-shadow: 0 0 0 3px rgba(43,43,43,0.15);
-      background: #2B2B2B;
+      border-color: #0E0E0E; outline: 3px solid #DCEB8C; outline-offset: 1px;
     }
-    .mfield input::placeholder, .mfield textarea::placeholder { color: #5A5651; }
-    .mfield select option { background: #DFDDDA; }
+    .mfield input:disabled, .mfield select:disabled, .mfield textarea:disabled {
+      background: #DFDDDA; border-color: #DFDDDA; color: #5A5651;
+    }
+    .mfield select {
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      padding-right: 32px; background-color: #F0EEE9;
+    }
+    .mfield select option { background: #F0EEE9; color: #0E0E0E; }
     .mfield textarea { resize: vertical; min-height: 72px; }
 
     /* Tier selector in modal */
@@ -781,11 +790,18 @@
     .folder-select-wrap { margin-top:18px; }
     .folder-select-wrap label { display:block; font-size:.78rem; font-weight:600; color:#5A5651; margin-bottom:6px; }
     .folder-select-wrap select {
-      width:100%; background:#DFDDDA; border:1px solid #DFDDDA;
+      width:100%; background:#F0EEE9; border:1.5px solid #5A5651;
       color:#0E0E0E; border-radius:8px; padding:9px 12px;
       font-size:.85rem; cursor:pointer; font-family:inherit;
+      outline:none; transition:border-color .15s;
+      appearance:none; -webkit-appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 12px center;
+      padding-right:32px; background-color:#F0EEE9;
     }
-    .folder-select-wrap select:focus { outline:none; border-color:#0E0E0E; }
+    .folder-select-wrap select option { background:#F0EEE9; color:#0E0E0E; }
+    .folder-select-wrap select:hover { border-color:#0E0E0E; }
+    .folder-select-wrap select:focus { border-color:#0E0E0E; outline:3px solid #DCEB8C; outline-offset:1px; }
     .new-folder-section {
       background:#DFDDDA; border:1px solid #DFDDDA;
       border-radius:10px; padding:14px 14px 6px; margin-top:12px;
