@@ -140,22 +140,39 @@
 
     /* ── DISCOVER HERO ────────────────────────────── */
     .discover-hero {
-      background: #DFDDDA;
-      border: 1px solid rgba(43,43,43,0.2);
+      background-image: url('https://dropsub-media.s3.us-east-2.amazonaws.com/artists/sam+wilder+banner.jpeg');
+      background-size: cover;
+      background-position: center 30%;
+      border: none;
       padding: 32px 36px 28px;
+      position: relative;
     }
+    .discover-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(14,14,14,0.55);
+      z-index: 0;
+    }
+    .discover-hero > * { position: relative; z-index: 1; }
     .hero-eyebrow {
       font-size: .65rem; font-weight: 700; letter-spacing: .14em;
-      letter-spacing: 0.08em; text-transform: uppercase; color: #0E0E0E; margin-bottom: 8px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 8px;
       display: flex; align-items: center; gap: 8px;
     }
-    .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: #0E0E0E; border-radius: 1px; }
-    .hero-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; line-height: 1.1; }
+    .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: #FFFFFF; border-radius: 1px; }
+    .hero-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; line-height: 1.1; color: #FFFFFF; }
     .hero-title em {
       font-style: normal;
-      color: #0E0E0E;
+      color: #FFFFFF;
     }
-    .hero-sub { font-size: .85rem; color: #5A5651; margin-bottom: 22px; }
+    .hero-sub { font-size: .85rem; color: rgba(255,255,255,0.88); margin-bottom: 22px; }
+    .hero-credit {
+      position: absolute; bottom: 16px; right: 16px; z-index: 2;
+      font-size: 12px; font-weight: 600; color: #FFFFFF;
+      background: rgba(14,14,14,0.65); padding: 6px 12px;
+      border-radius: 999px; pointer-events: none;
+    }
 
     .hero-search {
       display: flex; align-items: center; gap: 10px;
@@ -398,9 +415,10 @@
       .notif-btn, .user-avatar { min-height: 44px; }
 
       /* Discover hero */
-      .discover-hero { padding: 20px 16px 16px; }
+      .discover-hero { padding: 20px 16px 56px; }
       .hero-title { font-size: 1.3rem; }
       .hero-search { max-width: 100%; }
+      .hero-credit { font-size: 10px; padding: 4px 8px; bottom: 12px; right: 12px; }
 
       /* Filter bar: horizontal scroll */
       .filter-bar { padding: 10px 12px; flex-wrap: nowrap; overflow-x: auto; gap: 10px; }
@@ -518,7 +536,7 @@
 <div class="page-body">
 
   <!-- Hero / Search -->
-  <div class="discover-hero">
+  <div class="discover-hero" role="img" aria-label="Photo of Säm Wilder">
     <div class="hero-eyebrow">Discover</div>
     <div class="hero-title">Find your next <em>favorite artist</em></div>
     <div class="hero-sub">Explore exclusive content Drops from your favorite music artists.</div>
@@ -527,6 +545,7 @@
       <input type="text" id="heroSearch" placeholder="Search artists, genres, tags…" oninput="onSearch(this.value)" autocomplete="off"/>
       <button class="hero-search-clear" id="searchClearBtn" onclick="clearSearch()">✕ Clear</button>
     </div>
+    <div class="hero-credit">Pictured Säm Wilder</div>
   </div>
 
   <!-- Filter bar -->
@@ -690,7 +709,7 @@
         '<div class="fc-name">' + (a.name || '') + '</div>' +
         '<div class="fc-genre">' + (a.genre || '') + '</div>' +
         '<div class="fc-stats">' +
-          '<div class="fc-stat">👥 <span class="fc-stat-val">' + followersTxt + '</span> followers</div>' +
+          '<div class="fc-stat"><i data-lucide="users"></i> <span class="fc-stat-val">' + followersTxt + '</span></div>' +
         '</div>' +
         (a.id === _myArtistId ? '' : '<button class="fc-btn' + btnCls + '" onclick="event.stopPropagation();toggleFollowReal(\'' + a.id + '\',\'' + safeName + '\')">' + btnText + '</button>') +
       '</div>' +
