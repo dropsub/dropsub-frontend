@@ -394,10 +394,11 @@
       width: 32px; height: 32px; border-radius: 6px;
       background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: .85rem; transition: all .12s; color: #5A5651;
+      cursor: pointer; font-size: .85rem; transition: all .12s; color: #FFFFFF;
       text-decoration: none;
     }
-    .lb-icon-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); }
+    .lb-icon-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #FFFFFF; }
+    .lb-icon-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 1px; }
 
     .lightbox-stage {
       flex: 1; display: flex; align-items: center; justify-content: center;
@@ -545,10 +546,11 @@
       width: 24px; height: 24px; border-radius: 5px;
       background: rgba(14,14,14,.7); border: 1px solid rgba(255,255,255,.1);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: .72rem; color: #5A5651;
+      cursor: pointer; font-size: .72rem; color: #FFFFFF;
       transition: all .12s; position: relative;
     }
-    .card-action-btn:hover { background: rgba(43,43,43,0.08); border-color: #0E0E0E; color: #fff; }
+    .card-action-btn:hover { background: #2B2B2B; border-color: rgba(255,255,255,.2); color: #FFFFFF; }
+    .card-action-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 1px; }
     .card-action-btn.danger:hover { background: rgba(239,68,68,.25); border-color: #ef4444; color: #f87171; }
     .flag-dropdown {
       position: absolute; top: 100%; right: 0; margin-top: 4px;
