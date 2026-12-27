@@ -48,7 +48,7 @@
 
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav {
-      background: #DFDDDA; border-bottom: 1px solid #DFDDDA;
+      background: #0E0E0E; border-bottom: 1px solid #2B2B2B;
       height: 48px; display: flex; align-items: center;
       justify-content: space-between; padding: 0 20px;
       flex-shrink: 0; z-index: 50; position: sticky; top: 0;
@@ -56,26 +56,26 @@
     .topnav-left { display: flex; align-items: center; gap: 20px; }
     .logo {
       display: flex; align-items: center; gap: 8px;
-      font-weight: 800; font-size: .95rem; text-decoration: none; color: #0E0E0E;
+      font-weight: 800; font-size: .95rem; text-decoration: none; color: #FFFFFF;
     }
     .logo-icon { width: 30px; height: 30px; background: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
     .logo-icon svg { width: 22px; height: 22px; }
     .nav-links { display: flex; gap: 4px; }
     .nav-link {
       padding: 5px 12px; border-radius: 6px; font-size: .82rem;
-      font-weight: 500; color: #5A5651; cursor: pointer;
+      font-weight: 500; color: #FFFFFF; cursor: pointer;
       transition: all .15s; text-decoration: none;
     }
-    .nav-link:hover { background: #2B2B2B; color: #fff; }
-    .nav-link.active { background: #0E0E0E; color: #fff; }
+    .nav-link:hover { background: rgba(255,255,255,.12); color: #DCEB8C; }
+    .nav-link.active { background: #FFFFFF; color: #0E0E0E; }
     .nav-tabs { display: flex; gap: 2px; }
     .nav-tab {
       padding: 5px 12px; border-radius: 6px; font-size: .8rem;
-      font-weight: 500; color: #5A5651; cursor: pointer;
+      font-weight: 500; color: #FFFFFF; cursor: pointer;
       transition: all .15s; text-decoration: none;
     }
-    .nav-tab:hover { background: #2B2B2B; color: #fff; }
-    .nav-tab.active { background: #0E0E0E; color: #fff; }
+    .nav-tab:hover { background: rgba(255,255,255,.12); color: #DCEB8C; }
+    .nav-tab.active { background: #FFFFFF; color: #0E0E0E; }
     .topnav-right { display: flex; align-items: center; gap: 10px; }
     .search-bar {
       display: flex; align-items: center; gap: 8px;
@@ -94,10 +94,10 @@
     .notif-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; background: #0E0E0E; border-radius: 50%; border: 1px solid #DFDDDA; }
     .user-avatar {
       width: 30px; height: 30px; border-radius: 50%;
-      border: 2px solid #0E0E0E; overflow: hidden;
-      background: linear-gradient(135deg, #0E0E0E, #0E0E0E);
+      border: 1px solid #2B2B2B; overflow: hidden;
+      background: linear-gradient(135deg, #2B2B2B, #2B2B2B);
       display: flex; align-items: center; justify-content: center;
-      font-size: .68rem; font-weight: 700; cursor: pointer;
+      font-size: .68rem; font-weight: 700; cursor: pointer; color: #FFFFFF;
     }
     .btn-upgrade {
       background: #0E0E0E;
@@ -262,10 +262,10 @@
     }
     .fc-btn:hover { transform: translateY(-1px);  }
     .fc-btn.following {
-      background: transparent; border: 1px solid var(--success);
-      color: var(--success); box-shadow: none;
+      background: transparent; border: 1px solid #0E0E0E;
+      color: #0E0E0E; box-shadow: none;
     }
-    .fc-btn.following:hover { background: rgba(63,160,106,.08); transform: none; }
+    .fc-btn.following:hover { background: rgba(43,43,43,0.08); transform: none; }
 
     /* ── ARTIST GRID ──────────────────────────────── */
     .artists-grid {
@@ -326,9 +326,9 @@
     }
     .ac-btn.follow:hover { border-color: #0E0E0E; color: #0E0E0E; background: rgba(43,43,43,0.08); }
     .ac-btn.following {
-      background: transparent; border: 1px solid var(--success); color: var(--success);
+      background: transparent; border: 1px solid #0E0E0E; color: #0E0E0E;
     }
-    .ac-btn.following:hover { background: rgba(63,160,106,.08); }
+    .ac-btn.following:hover { background: rgba(43,43,43,0.08); }
     .ac-btn.subscribed {
       background: transparent; border: 1px solid var(--success); color: var(--success); opacity: .8; cursor: default;
     }
@@ -344,9 +344,9 @@
     /* ── TOAST ────────────────────────────────────── */
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #2B2B2B; border: 1px solid #DFDDDA;
+      background: #2B2B2B; border: 1px solid #2B2B2B;
       border-radius: 24px; padding: 9px 18px;
-      font-size: .81rem; color: #0E0E0E; font-weight: 500;
+      font-size: .81rem; color: #FFFFFF; font-weight: 500;
       opacity: 0; transition: all .25s; z-index: 400; white-space: nowrap;
       box-shadow: 0 6px 20px rgba(0,0,0,.4);
     }
@@ -431,7 +431,7 @@
   <div class="topnav-left">
     <button class="mob-nav-toggle" onclick="dsDiscToggle('fanMobMenu')" aria-label="Menu">&#9776;</button>
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
     <nav class="nav-links">
       <a class="nav-link" href="dropsub-fan-dashboard.html">Following</a>
@@ -469,7 +469,7 @@
   <div class="topnav-left">
     <button class="mob-nav-toggle" onclick="dsDiscToggle('artistMobMenu')" aria-label="Menu">&#9776;</button>
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
     <div class="nav-tabs">
       <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>

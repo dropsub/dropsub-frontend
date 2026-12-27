@@ -45,20 +45,20 @@
     html, body { height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
 
     /* ── TOP NAV ──────────────────────────────────── */
-    .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #DFDDDA; border-bottom: 1px solid #DFDDDA; flex-shrink: 0; z-index: 50; }
+    .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
     .topnav-left { display: flex; align-items: center; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem; text-decoration: none; color: #0E0E0E; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem; text-decoration: none; color: #FFFFFF; }
     .logo-icon { width: 30px; height: 30px; background: #fff; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
     .logo-icon svg { width: 20px; height: 20px; }
     .nav-tabs { display: flex; gap: 2px; }
-    .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .8rem; font-weight: 500; color: #5A5651; cursor: pointer; transition: all .15s; text-decoration: none; }
-    .nav-tab:hover { background: #2B2B2B; color: #fff; }
-    .nav-tab.active { background: #DFDDDA; color: #0E0E0E; }
+    .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .8rem; font-weight: 500; color: #FFFFFF; cursor: pointer; transition: all .15s; text-decoration: none; }
+    .nav-tab:hover { background: rgba(255,255,255,.12); color: #DCEB8C; }
+    .nav-tab.active { background: #FFFFFF; color: #0E0E0E; }
     .topnav-right { display: flex; align-items: center; gap: 10px; }
-    .notif-btn { display: flex; align-items: center; justify-content: center; font-size: .85rem; cursor: pointer; position: relative; }
-    .notif-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; background: #0E0E0E; border-radius: 50%; border: 1px solid #DFDDDA; }
+    .notif-btn { display: flex; align-items: center; justify-content: center; font-size: .85rem; cursor: pointer; position: relative; color: #FFFFFF; }
+    .notif-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; background: #ff4f6a; border-radius: 50%; border: 1px solid #0E0E0E; }
     .user-menu-wrap { position: relative; }
-    .user-avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0E0E0E; background: linear-gradient(135deg, #0E0E0E, #0E0E0E); display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 700; cursor: pointer; }
+    .user-avatar { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2B2B2B; background: linear-gradient(135deg, #2B2B2B, #2B2B2B); display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 700; cursor: pointer; color: #FFFFFF; }
     .user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; min-width: 200px; box-shadow: 0 12px 40px rgba(0,0,0,.5); z-index: 100; overflow: hidden; animation: dropdownIn .15s cubic-bezier(.22,1,.36,1); }
     .user-dropdown.open { display: block; }
     @keyframes dropdownIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
@@ -190,7 +190,7 @@
     .folder-table th.num { text-align: right; }
     .folder-table td { padding: 11px 16px; font-size: .81rem; vertical-align: middle; border-bottom: 1px solid rgba(43,43,43,.4); }
     .folder-table tbody tr { cursor: default; transition: background .12s; }
-    .folder-table tbody tr:hover { background: #2B2B2B; }
+    .folder-table tbody tr:hover { background: #F0EEE9; color: #0E0E0E; }
     .folder-table tbody tr:last-child td { border-bottom: none; }
     .folder-name-cell { display: flex; align-items: center; gap: 10px; }
     .folder-rank { font-size: .7rem; font-weight: 700; color: #5A5651; width: 18px; text-align: center; flex-shrink: 0; }
@@ -199,9 +199,9 @@
     .f-name { font-weight: 600; color: #0E0E0E; }
     .f-meta { font-size: .68rem; color: #5A5651; margin-top: 1px; }
     .access-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .05em; }
-    .access-badge.sub     { background: rgba(43,43,43,0.08); color: #0E0E0E; }
-    .access-badge.free    { background: rgba(63,160,106,.15); color: #3fa06a; }
-    .access-badge.premium { background: rgba(220,235,140,0.35); color: var(--accent-gold); }
+    .access-badge.sub     { background: #0E0E0E; color: #FFFFFF; }
+    .access-badge.free    { background: #DCEB8C; color: #0E0E0E; }
+    .access-badge.premium { background: #DCEB8C; color: #0E0E0E; }
     .num-cell { text-align: right; }
     .rev-val { font-size: .84rem; font-weight: 700; color: var(--accent-gold); }
     .sub-val { font-size: .82rem; color: #5A5651; font-weight: 600; }
@@ -254,7 +254,7 @@
     .storage-skel-bar { height: 7px; border-radius: 4px; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; }
 
     /* ── TOAST ────────────────────────────────────── */
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 24px; padding: 9px 18px; font-size: .81rem; color: #0E0E0E; font-weight: 500; opacity: 0; transition: all .25s; z-index: 400; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #2B2B2B; border: 1px solid #2B2B2B; border-radius: 24px; padding: 9px 18px; font-size: .81rem; color: #FFFFFF; font-weight: 500; opacity: 0; transition: all .25s; z-index: 400; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ── MOBILE NAV TOGGLE ─── */
@@ -337,7 +337,7 @@
   <div class="topnav-left">
     <button class="mob-nav-toggle" onclick="dsAnalyticsToggleMobNav()" aria-label="Menu">&#9776;</button>
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
     <div class="nav-tabs">
       <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>
@@ -748,19 +748,21 @@
     var cH = H - padT - padB;
 
     var values = data.map(function(d) { return d.value || 0; });
-    var maxVal  = Math.max.apply(null, values) || 1;
+    var rawMax  = Math.max.apply(null, values);
+    var allZero = rawMax === 0;
+    var maxVal  = rawMax || 1;
     var n = data.length;
 
     function xOf(i) { return padL + (n > 1 ? (i / (n - 1)) * cW : cW / 2); }
     function yOf(v) { return padT + cH - (v / maxVal) * cH; }
 
-    // Y-axis gridlines + labels (4 levels)
+    // Y-axis gridlines + labels (4 levels; collapse to 2 when all data is zero)
     var gridLines = '';
-    var levels = [0, 0.25, 0.5, 0.75, 1];
+    var levels = allZero ? [0, 1] : [0, 0.25, 0.5, 0.75, 1];
     levels.forEach(function(pct) {
       var y = padT + cH - pct * cH;
-      var v = maxVal * pct;
-      var label = v >= 1000 ? '$' + (v / 1000).toFixed(0) + 'K' : '$' + Math.round(v);
+      var v = allZero ? (pct === 0 ? 0 : 1) : maxVal * pct;
+      var label = allZero ? (pct === 0 ? '$0' : '$1') : (v >= 1000 ? '$' + (v / 1000).toFixed(0) + 'K' : '$' + Math.round(v));
       gridLines +=
         '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(43,43,43,0.15)" stroke-width="1"/>' +
         '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="9" fill="#5A5651">' + label + '</text>';
@@ -795,7 +797,7 @@
     var dots = '';
     pts.forEach(function(p, i) {
       dots += '<circle cx="' + p.x + '" cy="' + p.y + '" r="14" fill="transparent" class="chart-hit" data-i="' + i + '"/>';
-      dots += '<circle cx="' + p.x + '" cy="' + p.y + '" r="3.5" fill="#DCEB8C" class="chart-dot"/>';
+      dots += '<circle cx="' + p.x + '" cy="' + p.y + '" r="3.5" fill="#0E0E0E" class="chart-dot"/>';
     });
 
     var svg = document.getElementById('chartSvg');
@@ -828,14 +830,14 @@
         // Highlight dot
         svg.querySelectorAll('.chart-dot').forEach(function(c, ci) {
           c.setAttribute('r', ci === idx ? '5' : '3.5');
-          c.setAttribute('fill', ci === idx ? '#0E0E0E' : '#DCEB8C');
+          c.setAttribute('fill', '#0E0E0E');
         });
       });
       el.addEventListener('mouseleave', function() {
         tooltip.classList.remove('show');
         svg.querySelectorAll('.chart-dot').forEach(function(c) {
           c.setAttribute('r', '3.5');
-          c.setAttribute('fill', '#DCEB8C');
+          c.setAttribute('fill', '#0E0E0E');
         });
       });
     });
@@ -856,18 +858,22 @@
     var padL = 40, padR = 16, padT = 12, padB = 28;
     var cW = W - padL - padR, cH = H - padT - padB;
     var values = data.map(function(d) { return d.value || 0; });
-    var maxVal  = Math.max.apply(null, values) || 1;
+    var rawMax  = Math.max.apply(null, values);
+    var allZero = rawMax === 0;
+    var maxVal  = rawMax || 1;
     var n = data.length;
 
     function xOf(i) { return padL + (n > 1 ? (i / (n - 1)) * cW : cW / 2); }
     function yOf(v) { return padT + cH - (v / maxVal) * cH; }
 
     var gridLines = '';
-    [0, 0.5, 1].forEach(function(pct) {
+    var growthLevels = allZero ? [0, 1] : [0, 0.5, 1];
+    growthLevels.forEach(function(pct) {
       var y = padT + cH - pct * cH;
+      var label = allZero ? (pct === 0 ? '0' : '') : Math.round(maxVal * pct);
       gridLines +=
         '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(43,43,43,0.15)" stroke-width="1"/>' +
-        '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="9" fill="#5A5651">' + Math.round(maxVal * pct) + '</text>';
+        '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="9" fill="#5A5651">' + label + '</text>';
     });
 
     var pts = data.map(function(d, i) { return { x: xOf(i), y: yOf(d.value || 0) }; });

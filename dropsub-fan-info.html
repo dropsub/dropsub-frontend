@@ -79,37 +79,35 @@
       height: 60px;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 48px;
-      background: rgba(14,14,14,.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid #DFDDDA;
-      transition: all .2s;
+      background: #0E0E0E;
+      border-bottom: 1px solid #2B2B2B;
+      transition: background .2s;
     }
     .nav-left { display: flex; align-items: center; gap: 40px; flex: 0 0 auto; }
     .nav-center { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: center; }
     .nav-link {
       padding: 6px 14px; border-radius: 6px;
-      font-size: .84rem; font-weight: 500; color: #DFDDDA;
+      font-size: .84rem; font-weight: 500; color: #FFFFFF;
       text-decoration: none; cursor: pointer; transition: all .15s;
     }
-    .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .nav-link:hover { color: #DCEB8C; }
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .btn-ghost {
       padding: 7px 18px; border-radius: 20px;
-      background: none; border: 1px solid #DFDDDA;
-      color: #DFDDDA; font-family: inherit;
+      background: transparent; border: 1px solid #FFFFFF;
+      color: #FFFFFF; font-family: inherit;
       font-size: .84rem; font-weight: 500; cursor: pointer; transition: all .15s;
       text-decoration: none; display: inline-block;
     }
-    .btn-ghost:hover { border-color: #fff; color: #fff; }
+    .btn-ghost:hover { border-color: #DCEB8C; color: #DCEB8C; }
     .btn-primary {
       padding: 8px 20px; border-radius: 20px;
-      background: #0E0E0E;
-      border: none; color: #fff; font-family: inherit;
+      background: #DCEB8C;
+      border: none; color: #0E0E0E; font-family: inherit;
       font-size: .84rem; font-weight: 700; cursor: pointer;
       transition: all .15s; text-decoration: none; display: inline-block;
-      
     }
-    .btn-primary:hover { transform: translateY(-1px);  }
+    .btn-primary:hover { transform: translateY(-1px); }
 
     /* ── SECTIONS ────────────────────────────────── */
     section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
@@ -295,18 +293,18 @@
     }
     .mob-menu {
       display: none; position: fixed; top: 60px; left: 0; right: 0;
-      background: rgba(14,14,14,.97); backdrop-filter: blur(16px);
-      border-bottom: 1px solid #DFDDDA;
+      background: #0E0E0E;
+      border-bottom: 1px solid #2B2B2B;
       flex-direction: column; z-index: 200; padding: 4px 0 8px;
     }
     .mob-menu.open { display: flex; }
     .mob-link {
       display: flex; align-items: center;
       padding: 13px 24px; font-size: .9rem; font-weight: 500;
-      color: #DFDDDA; text-decoration: none; min-height: 44px;
-      transition: background .15s;
+      color: #FFFFFF; text-decoration: none; min-height: 44px;
+      transition: color .15s;
     }
-    .mob-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .mob-link:hover { color: #DCEB8C; }
 
     @media (max-width: 768px) {
       .nav { padding: 0 16px; }
@@ -333,7 +331,7 @@
   <nav class="nav">
     <div class="nav-left">
       <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
     </div>
     <div class="nav-center">
@@ -446,7 +444,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="footer-logo">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </div>
         <p class="footer-desc">The alternative to Dropbox where fans pay to access an artist's creative assets and archives. Built for artists, managers, and the fans who love them.</p>
       </div>

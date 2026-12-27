@@ -32,19 +32,19 @@
     .wrap { position:relative; z-index:1; }
 
     /* NAV */
-    .nav { position:sticky; top:0; z-index:100; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; background:rgba(14,14,14,.88); backdrop-filter:blur(16px); border-bottom:1px solid #DFDDDA; transition:box-shadow .2s; }
+    .nav { position:sticky; top:0; z-index:100; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; background:#0E0E0E; border-bottom:1px solid #2B2B2B; }
     .nav-left { display:flex; align-items:center; gap:40px; }
     .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:.02em; text-decoration:none; color:#0E0E0E; }
     .logo-icon { width:34px; height:34px; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; }
     .logo-icon svg { width:22px; height:22px; }
     .nav-links { display:flex; gap:2px; }
-    .nav-link { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:500; color: #DFDDDA; text-decoration:none; transition:all .15s; }
-    .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .nav-link { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:500; color: #FFFFFF; text-decoration:none; transition:all .15s; }
+    .nav-link:hover { background: rgba(255,255,255,.12); color: #DCEB8C; }
     .nav-right { display:flex; align-items:center; gap:10px; }
-    .btn-ghost { padding:7px 18px; border-radius:20px; background:none; border:1px solid #DFDDDA; color: #DFDDDA; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
+    .btn-ghost { padding:7px 18px; border-radius:20px; background:transparent; border:1px solid #FFFFFF; color: #FFFFFF; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
     .btn-ghost:hover { border-color: #fff; color: #fff; }
-    .btn-primary { padding:8px 20px; border-radius:20px; background:#0E0E0E; border:none; color:#fff; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block;  }
-    .btn-primary:hover { transform:translateY(-1px);  }
+    .btn-primary { padding:8px 20px; border-radius:20px; background:#DCEB8C; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { transform:translateY(-1px); }
 
     /* PAGE */
     .page-hero { max-width:800px; margin:0 auto; padding:80px 48px 56px; text-align:center; }
@@ -76,7 +76,7 @@
     .topics-title { font-size:1.4rem; font-weight:800; color:#5A5651; }
     .topics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
     .topic-card { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:14px; padding:24px; opacity:.65; transition:all .2s; position:relative; overflow:hidden; }
-    .topic-card::after { content:'Coming soon'; position:absolute; top:12px; right:12px; background:#2B2B2B; border:1px solid #DFDDDA; border-radius:20px; padding:2px 10px; font-size:.62rem; font-weight:700; color:#5A5651; letter-spacing:.06em; text-transform:uppercase; }
+    .topic-card::after { content:'Coming soon'; position:absolute; top:12px; right:12px; background:#0E0E0E; border:1px solid #2B2B2B; border-radius:20px; padding:2px 10px; font-size:.62rem; font-weight:700; color:#FFFFFF; letter-spacing:.06em; text-transform:uppercase; }
     .topic-card:hover { opacity:.9; border-color:#DFDDDA; transform:translateY(-2px); }
     .topic-tag { font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: #0E0E0E; margin-bottom:10px; }
     .topic-title { font-size:.95rem; font-weight:800; color:#0E0E0E; line-height:1.35; margin-bottom:8px; }
@@ -117,7 +117,7 @@
 <nav class="nav" id="nav">
   <div class="nav-left">
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
     <div class="nav-links">
       <a class="nav-link" href="dropsub-landing.html#how">How it works</a>
@@ -183,7 +183,7 @@
   <div class="footer-inner">
     <div>
       <a class="footer-logo" href="dropsub-landing.html">
-  <span style="display:inline-flex;align-items:center;justify-content:center;background:#0E0E0E;border-radius:10px;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
+  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
       <p class="footer-desc">The alternative to Dropbox where fans pay to access an artist's creative assets and archives.</p>
     </div>
