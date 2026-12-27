@@ -797,10 +797,10 @@
       border: 1px solid; cursor: pointer; transition: all .18s; white-space: nowrap;
       font-family: inherit; letter-spacing: .04em;
     }
-    .privacy-toggle-btn.pub { background: rgba(41,200,120,.08); border-color: rgba(41,200,120,.3); color: #29c878; }
-    .privacy-toggle-btn.pub:hover { background: rgba(41,200,120,.18); }
-    .privacy-toggle-btn.priv { background: rgba(80,200,120,0.35); border-color: #DFDDDA; color: var(--accent-gold); }
-    .privacy-toggle-btn.priv:hover { background: rgba(80,200,120,0.35); }
+    .privacy-toggle-btn.pub { background: rgba(80,200,120,0.18); border: 1.5px solid #1F7A4A; color: #14532D; }
+    .privacy-toggle-btn.pub:hover { background: rgba(80,200,120,0.28); }
+    .privacy-toggle-btn.priv { background: transparent; border: 1.5px solid #0E0E0E; color: #0E0E0E; }
+    .privacy-toggle-btn.priv:hover { background: rgba(14,14,14,0.08); }
     .folder-select-wrap { margin-top:18px; }
     .folder-select-wrap label { display:block; font-size:.78rem; font-weight:600; color:#5A5651; margin-bottom:6px; }
     .folder-select-wrap select {
@@ -1034,7 +1034,7 @@
           <div class="mini-stat-val gold" id="sidebarRevVal">N/A</div>
           <div class="mini-stat-label">This month</div>
         </div>
-        <div class="mini-stat">
+        <div class="mini-stat" style="cursor:pointer" onclick="window.location.href='dropsub-artist-subscribers.html'">
           <div class="mini-stat-val" id="sidebarSubsVal">N/A</div>
           <div class="mini-stat-label">Subscribers</div>
         </div>
@@ -1045,7 +1045,7 @@
     <a class="nav-item active" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
     <a class="nav-item" onclick="document.getElementById('dropsSection').scrollIntoView({behavior:'smooth'});document.getElementById('dropsSection').classList.add('panel-highlight');setTimeout(function(){document.getElementById('dropsSection').classList.remove('panel-highlight');},1200)"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="dropsBadge">0</span></a>
     <a class="nav-item" onclick="openUploadModal()"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" href="dropsub-subscriptions.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">0</span></a>
+    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">0</span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
@@ -1075,7 +1075,7 @@
           <div class="stat-card-value gold" id="statRevValue">N/A</div>
           <div class="stat-card-delta neutral" id="statRevDelta">This month</div>
         </div>
-        <div class="stat-card" onclick="window.location.href='dropsub-subscriptions.html'" style="cursor:pointer">
+        <div class="stat-card" onclick="window.location.href='dropsub-artist-subscribers.html'" style="cursor:pointer">
           <div class="stat-card-top">
             <div class="stat-card-label">Subscribers</div>
             <div class="stat-card-icon"><i data-lucide="users"></i></div>
@@ -1110,7 +1110,7 @@
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               <div class="panel-title">
                 <i data-lucide="folder-open"></i> Drops
-                <span id="dropsFolderCount" style="font-size:.7rem;font-weight:500;color:#5A5651;background:#2B2B2B;padding:2px 8px;border-radius:10px;">0 folders</span>
+                <span id="dropsFolderCount" style="font-size:.7rem;font-weight:700;color:#FFFFFF;background:#0E0E0E;padding:2px 8px;border-radius:10px;">0 folders</span>
               </div>
               <div class="drops-view-tabs">
                 <button class="dvt-tab active" id="dvtActive" onclick="setDropsView('active')">Active</button>
@@ -1135,7 +1135,7 @@
                 <th>Revenue</th>
                 <th>Subscribers</th>
                 <th>Added</th>
-                <th></th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="folderTableBody"></tbody>
@@ -1759,7 +1759,7 @@
       const size = f.size || '—';
 
       const badge = type === 'sub' || type === 'subscription'
-        ? '<span class="access-badge sub"><i data-lucide="clipboard"></i> SUBSCRIPTION</span>'
+        ? '<span class="access-badge sub">SUBSCRIPTION</span>'
         : type === 'free'
         ? '<span class="access-badge free"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> FREE</span>'
         : '<span class="access-badge premium"><i data-lucide="star"></i> PREMIUM</span>';
