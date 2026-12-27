@@ -411,13 +411,14 @@
     .row-actions { display: flex; gap: 6px; justify-content: flex-end; opacity: 0; transition: opacity .15s; }
     .file-table tbody tr:hover .row-actions { opacity: 1; }
     .row-action-btn {
-      width: 26px; height: 26px; background: #0E0E0E;
+      width: 26px; height: 26px; background: #0E0E0E; padding: 0;
       border: 1px solid #2B2B2B; border-radius: 5px; color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
       font-size: .75rem; cursor: pointer; transition: all .15s;
     }
     .row-action-btn:hover { background: #2B2B2B; border-color: #0E0E0E; color: #FFFFFF; }
     .row-action-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 1px; }
+    .row-action-btn svg { pointer-events: none; }
 
     /* ── RIGHT SIDEBAR ───────────────────────────────── */
     .sidebar-right {
@@ -1802,9 +1803,21 @@
       var tdAct = document.createElement('td');
       if (canAccess) {
         var w = document.createElement('div'); w.className = 'row-actions';
-        var shareBtn = document.createElement('div'); shareBtn.className = 'row-action-btn'; shareBtn.title = 'Share';
+        var shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = 'row-action-btn'; shareBtn.title = 'Share'; shareBtn.setAttribute('aria-label', 'Copy share link');
         shareBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-        shareBtn.onclick = function(e) { e.stopPropagation(); showToast('Link copied!'); };
+        (function(fid) {
+          shareBtn.onclick = function(e) {
+            e.stopPropagation();
+            var url = window.location.origin + '/dropsub-content-viewer.html?folder_id=' + fid;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function() { showToast('Link copied!'); }).catch(function() { showToast('Could not copy link'); });
+            } else {
+              var ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0;'; document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); showToast('Link copied!'); } catch(err) { showToast('Could not copy link'); }
+              document.body.removeChild(ta);
+            }
+          };
+        })(f.id);
         w.appendChild(shareBtn);
         if (f.is_collab) {
           var upBtn = document.createElement('div'); upBtn.className = 'row-action-btn'; upBtn.title = 'Upload to collab folder';
