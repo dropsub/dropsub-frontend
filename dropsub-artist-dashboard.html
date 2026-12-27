@@ -238,7 +238,9 @@
     .stat-card-delta.neutral { color: #5A5651; }
 
     /* ── MAIN GRID ────────────────────────────── */
-    .main-grid { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .cards-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
+    @media (max-width: 900px) { .cards-row { grid-template-columns: 1fr; } }
 
     /* ── FOLDERS PANEL ────────────────────────── */
     .panel {
@@ -294,7 +296,8 @@
     .dvt-tab.active { background: #DFDDDA; color: #0E0E0E; border: 1px solid #DFDDDA; }
 
     /* Folder table */
-    .folder-table { width: 100%; border-collapse: collapse; }
+    .table-scroll { overflow-x: auto; }
+    .folder-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 760px; }
     .folder-table th {
       padding: 9px 16px; text-align: left;
       font-size: .68rem; font-weight: 700; letter-spacing: .07em;
@@ -384,7 +387,6 @@
     .confirm-btn.danger:hover { background: #dc2626; }
 
     /* ── RIGHT SIDEBAR ────────────────────────── */
-    .right-col { display: flex; flex-direction: column; gap: 14px; }
 
     /* Mobile upload card — HERO FEATURE */
     .mobile-upload-card {
@@ -1127,7 +1129,16 @@
             <button class="dtb-btn" id="organizeBtn" onclick="toggleOrganizeMode()"><span><i data-lucide="folder"></i></span> ORGANIZE</button>
             <button class="dtb-btn" id="organizeDoneBtn" style="display:none;background:#0E0E0E;color:#fff;border-color:#0E0E0E;" onclick="toggleOrganizeMode()"><span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> DONE</button>
           </div>
-          <table class="folder-table">
+          <div class="table-scroll"><table class="folder-table">
+            <colgroup>
+              <col>
+              <col style="width:140px">
+              <col style="width:110px">
+              <col style="width:120px">
+              <col style="width:110px">
+              <col style="width:120px">
+              <col style="width:120px">
+            </colgroup>
             <thead>
               <tr>
                 <th>Folder</th>
@@ -1136,14 +1147,17 @@
                 <th>Subscribers</th>
                 <th>Added</th>
                 <th>Status</th>
+                <th style="text-align:right;padding-right:16px;">Actions</th>
               </tr>
             </thead>
             <tbody id="folderTableBody"></tbody>
-          </table>
+          </table></div>
         </div>
 
-        <!-- Right column -->
-        <div class="right-col">
+      </div><!-- /main-grid -->
+
+      <!-- Cards row -->
+      <div class="cards-row">
 
           <!-- Mobile upload — HERO FEATURE -->
           <div class="mobile-upload-card">
@@ -1224,8 +1238,7 @@
             </div>
           </div>
 
-        </div><!-- /right-col -->
-      </div><!-- /main-grid -->
+      </div><!-- /cards-row -->
     </div><!-- /content-scroll -->
   </div><!-- /main -->
 </div><!-- /app-shell -->
@@ -1627,6 +1640,9 @@
 
 <!-- ══ MORE MENU ════════════════════════════════════════════════ -->
 <div class="more-menu" id="moreMenu">
+  <div class="more-menu-item" id="moreMenuPin" onclick="moreMenuPinAction()"><i data-lucide="pin"></i> Pin folder</div>
+  <div class="more-menu-item" id="moreMenuEdit" onclick="openEditModal(_moreMenuIdx); closeMoreMenu()"><i data-lucide="pencil"></i> Edit folder</div>
+  <div class="more-menu-sep"></div>
   <div class="more-menu-item" id="moreMenuArchive" onclick="archiveFolder()"><i data-lucide="archive"></i> Archive</div>
   <div class="more-menu-item" id="moreMenuRestore" onclick="restoreFolder()" style="display:none"><i data-lucide="rotate-ccw"></i> Restore to Drops</div>
   <div class="more-menu-sep"></div>
@@ -1779,22 +1795,18 @@
                 <div class="folder-name">${f.name}</div>
                 <div class="folder-meta">${fileCount.toLocaleString()} files · ${size}</div>
               </div>
-              ${collabOn ? '<span class="collab-badge">COLLAB ON</span>' : ''}
+              ${collabOn ? '<span class="collab-badge">COLLAB</span>' : ''}
             </div>
           </td>
           <td>${badge}</td>
           <td class="revenue-cell">${revenue}</td>
           <td class="subs-cell">${typeof subs === 'number' ? subs.toLocaleString() : subs}</td>
-          <td style="font-size:.75rem;color:#5A5651;">${date}</td>
-          <td>
-            <div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-              <button class="privacy-toggle-btn ${isPublic ? 'pub' : 'priv'}" onclick="event.stopPropagation();toggleFolderPrivacy(${idx})" title="${isPublic ? 'Public — click to make private' : 'Private — click to make public'}">${isPublic ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Public' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private'}</button>
-              <div class="folder-actions">
-                <div class="fol-btn ${f.is_pinned ? 'pin-active' : ''}" onclick="event.stopPropagation();toggleFolderPin(${idx})" title="${f.is_pinned ? 'Unpin folder' : 'Pin folder (max 2)'}"><i data-lucide="pin"></i></div>
-                <div class="fol-btn" onclick="event.stopPropagation();openEditModal(${idx})" title="Edit folder"><i data-lucide="pencil"></i></div>
-                <div class="fol-btn" onclick="event.stopPropagation();openMoreMenu(${idx},this)" title="More options"><i data-lucide="more-horizontal"></i></div>
-              </div>
-              <button class="share-link-btn" type="button" aria-label="Share link" onclick="event.stopPropagation();shareFolderLink('${f.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
+          <td style="font-size:.75rem;color:#5A5651;white-space:nowrap;">${date}</td>
+          <td><button class="privacy-toggle-btn ${isPublic ? 'pub' : 'priv'}" onclick="event.stopPropagation();toggleFolderPrivacy(${idx})" title="${isPublic ? 'Public — click to make private' : 'Private — click to make public'}">${isPublic ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Public' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private'}</button></td>
+          <td style="text-align:right;padding-right:16px;padding-left:8px;">
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <button class="share-link-btn" type="button" aria-label="Share link" onclick="event.stopPropagation();shareFolderLink('${f.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
+              <div class="fol-btn" onclick="event.stopPropagation();openMoreMenu(${idx},this)" title="More options"><i data-lucide="more-horizontal"></i></div>
             </div>
           </td>
         </tr>`;
@@ -2468,6 +2480,8 @@
     var menu = document.getElementById('moreMenu');
     document.getElementById('moreMenuArchive').style.display = _dropsView === 'active'   ? '' : 'none';
     document.getElementById('moreMenuRestore').style.display = _dropsView === 'archived' ? '' : 'none';
+    var f = _currentFolders[idx];
+    document.getElementById('moreMenuPin').innerHTML = (f && f.is_pinned ? '<i data-lucide="pin-off"></i> Unpin folder' : '<i data-lucide="pin"></i> Pin folder');
     var rect = el.getBoundingClientRect();
     menu.style.top  = (rect.bottom + 6) + 'px';
     menu.style.left = Math.max(4, rect.right - 192) + 'px';
@@ -2477,6 +2491,12 @@
   function closeMoreMenu() {
     document.getElementById('moreMenu').classList.remove('open');
     _moreMenuIdx = -1;
+  }
+  function moreMenuPinAction() {
+    if (_moreMenuIdx < 0) return;
+    var idx = _moreMenuIdx;
+    closeMoreMenu();
+    toggleFolderPin(idx);
   }
   document.addEventListener('click', function(e) {
     if (!document.getElementById('moreMenu').contains(e.target)) closeMoreMenu();
