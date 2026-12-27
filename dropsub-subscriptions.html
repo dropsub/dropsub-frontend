@@ -83,13 +83,14 @@
     .search-bar {
       display: flex; align-items: center; gap: 8px;
       background: #0E0E0E; border: 1.5px solid rgba(255,255,255,0.5);
-      border-radius: 20px; padding: 5px 14px; width: 220px;
-      transition: border-color .15s;
+      border-radius: 20px; padding: 5px 14px; width: 280px;
+      transition: border-color .15s; color: #FFFFFF;
     }
     .search-bar:focus-within { border-color: #FFFFFF; }
     .search-bar input {
       background: none; border: none; outline: none; color: #FFFFFF;
       font-size: .82rem; font-family: inherit; width: 100%;
+      text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
     }
     .search-bar input::placeholder { color: rgba(255,255,255,0.7); opacity: 1; }
     .user-avatar {
@@ -763,8 +764,22 @@
         var name = user.full_name || user.name || user.username || '';
         var initials = name.split(' ').filter(Boolean)
           .map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2);
+        // Use artist photo for the header avatar when the user has an artist profile
+        var headerAvatarUrl = (user.artist && user.artist.avatar_url) || user.avatar_url || '';
         var avatar = document.getElementById('userAvatar');
-        if (avatar) { avatar.textContent = initials || '?'; avatar.title = name; }
+        if (avatar) {
+          if (headerAvatarUrl) {
+            avatar.textContent = '';
+            var img = document.createElement('img');
+            img.src = headerAvatarUrl;
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+            img.onerror = function() { img.remove(); avatar.textContent = initials || '?'; };
+            avatar.appendChild(img);
+          } else {
+            avatar.textContent = initials || '?';
+          }
+          avatar.title = name;
+        }
         // Admin nav link (visible to admins only)
         if (user.is_admin) {
           var navLinks = document.querySelector('nav.nav-links');

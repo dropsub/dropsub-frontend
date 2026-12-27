@@ -87,13 +87,14 @@
     .search-bar {
       display: flex; align-items: center; gap: 8px;
       background: #0E0E0E; border: 1.5px solid rgba(255,255,255,0.5);
-      border-radius: 20px; padding: 5px 14px; width: 220px;
-      transition: border-color .15s;
+      border-radius: 20px; padding: 5px 14px; width: 280px;
+      transition: border-color .15s; color: #FFFFFF;
     }
     .search-bar:focus-within { border-color: #FFFFFF; }
     .search-bar input {
       background: none; border: none; outline: none; color: #FFFFFF;
       font-size: .82rem; font-family: inherit; width: 100%;
+      text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
     }
     .search-bar input::placeholder { color: rgba(255,255,255,0.7); opacity: 1; }
     .user-avatar {
@@ -216,16 +217,16 @@
     .featured-overlay {
       position: absolute; bottom: 0; left: 0; right: 0;
       padding: 14px 20px;
-      background: linear-gradient(to top, rgba(14,14,14,.85), transparent);
+      background: rgba(14,14,14,0.6);
       display: flex; align-items: flex-end; justify-content: space-between; z-index: 3;
     }
-    .artist-title { font-size: 1.3rem; font-weight: 700; letter-spacing: .04em; }
-    .artist-subtitle { font-size: .75rem; color: #5A5651; }
+    .artist-title { font-size: 1.3rem; font-weight: 700; letter-spacing: .04em; color: #FFFFFF; }
+    .artist-subtitle { font-size: .75rem; color: rgba(255,255,255,0.85); }
     .featured-tags { display: flex; gap: 6px; }
     .featured-tag {
-      background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2);
+      background: #0E0E0E; border: 1px solid rgba(255,255,255,0.4);
       border-radius: 4px; padding: 3px 9px; font-size: .7rem; font-weight: 600;
-      color: #0E0E0E; letter-spacing: .04em;
+      color: #FFFFFF; letter-spacing: .04em;
     }
 
     /* ── BANNER CAROUSEL ─────────────────────────────── */
@@ -1390,19 +1391,20 @@
         // Unwrap { user: { role, full_name, ... } } envelope from /api/auth/me
         var u = user.user || user;
         try { sessionStorage.setItem('ds_profile', JSON.stringify(u)); } catch(e) {}
-        console.log('[dropsub] fan-dashboard avatar_url:', u.avatar_url || null);
         var name = u.full_name || u.name || u.username || '';
         var email = u.email || '';
         var parts = name.trim().split(/\s+/).filter(Boolean);
         var initials = '';
         if (parts.length >= 2)       initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         else if (parts.length === 1) initials = parts[0].slice(0, 2).toUpperCase();
+        // Use artist photo for the header avatar when the user has an artist profile
+        var headerAvatarUrl = (u.artist && u.artist.avatar_url) || u.avatar_url || '';
         var avatar = document.getElementById('userAvatar');
         if (avatar) {
-          if (u.avatar_url) {
+          if (headerAvatarUrl) {
             avatar.textContent = '';
             var img = document.createElement('img');
-            img.src = u.avatar_url;
+            img.src = headerAvatarUrl;
             img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
             img.onerror = function() { img.remove(); avatar.textContent = initials || '?'; };
             avatar.appendChild(img);
@@ -1800,7 +1802,7 @@
       if (canAccess) {
         var w = document.createElement('div'); w.className = 'row-actions';
         var shareBtn = document.createElement('div'); shareBtn.className = 'row-action-btn'; shareBtn.title = 'Share';
-        shareBtn.textContent = '🔗';
+        shareBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
         shareBtn.onclick = function(e) { e.stopPropagation(); showToast('Link copied!'); };
         w.appendChild(shareBtn);
         if (f.is_collab) {

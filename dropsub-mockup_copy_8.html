@@ -87,13 +87,14 @@
     .search-bar {
       display: flex; align-items: center; gap: 8px;
       background: #0E0E0E; border: 1.5px solid rgba(255,255,255,0.5);
-      border-radius: 20px; padding: 5px 14px; width: 220px;
-      transition: border-color .15s;
+      border-radius: 20px; padding: 5px 14px; width: 280px;
+      transition: border-color .15s; color: #FFFFFF;
     }
     .search-bar:focus-within { border-color: #FFFFFF; }
     .search-bar input {
       background: none; border: none; outline: none; color: #FFFFFF;
       font-size: .82rem; font-family: inherit; width: 100%;
+      text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
     }
     .search-bar input::placeholder { color: rgba(255,255,255,0.7); opacity: 1; }
     .user-avatar {
@@ -997,7 +998,7 @@
       if (isFree || isSub) {
         var w = document.createElement('div'); w.className = 'row-actions';
         var b = document.createElement('div'); b.className = 'row-action-btn'; b.title = 'Share';
-        b.textContent = '🔗';
+        b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
         b.onclick = function(e) { e.stopPropagation(); showToast('Link copied!'); };
         w.appendChild(b); tdAct.appendChild(w);
       } else if (isPremOwned) {

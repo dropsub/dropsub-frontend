@@ -10,40 +10,40 @@
   var _style = document.createElement('style');
   _style.textContent = [
     // Base button — bell icon only, no circle
-    '.notif-btn{display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;position:relative;color:var(--text-mid,#7a9cc8);flex-shrink:0;}',
-    '.notif-btn:hover{color:var(--text-white,#e8f0ff);}',
+    '.notif-btn{display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;position:relative;color:#FFFFFF;flex-shrink:0;}',
+    '.notif-btn:hover{color:rgba(255,255,255,0.8);}',
     // Wrapper (injected by script)
     '.notif-wrap{position:relative;display:inline-flex;}',
     // Red badge
     '.notif-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;background:#e53935;border-radius:8px;border:2px solid var(--bg-deepest,#080f1c);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;padding:0 3px;z-index:10;pointer-events:none;line-height:1;}',
     // Dropdown panel
-    '.notif-panel{display:none;position:absolute;top:calc(100% + 10px);right:0;width:360px;background:var(--bg-panel,#0f1d35);border:1px solid var(--border-bright,#1e3a5f);border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.65);z-index:400;overflow:hidden;}',
+    '.notif-panel{display:none;position:absolute;top:calc(100% + 10px);right:0;width:360px;background:#F0EEE9;border:1px solid #DFDDDA;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.25);z-index:400;overflow:hidden;}',
     '.notif-panel.open{display:block;animation:_notifIn .15s cubic-bezier(.22,1,.36,1);}',
     '@keyframes _notifIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}',
     // Panel header
-    '.notif-panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid var(--border,#1a2f4e);}',
-    '.notif-panel-title{font-size:.72rem;font-weight:700;color:var(--text-white,#e8f0ff);letter-spacing:.07em;text-transform:uppercase;}',
-    '.notif-mark-all-btn{font-size:.72rem;color:var(--blue-bright,#2979ff);background:none;border:none;cursor:pointer;padding:2px 0;}',
-    '.notif-mark-all-btn:hover{text-decoration:underline;}',
+    '.notif-panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid #DFDDDA;background:#DFDDDA;}',
+    '.notif-panel-title{font-size:.72rem;font-weight:700;color:#0E0E0E;letter-spacing:.07em;text-transform:uppercase;}',
+    '.notif-mark-all-btn{font-size:.72rem;color:#0E0E0E;background:none;border:none;cursor:pointer;padding:2px 0;text-decoration:underline;}',
+    '.notif-mark-all-btn:hover{opacity:.7;}',
     // Scrollable list
     '.notif-list-inner{max-height:380px;overflow-y:auto;}',
     // Notification row
-    '.notif-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;cursor:pointer;border-left:3px solid transparent;transition:background .12s;}',
-    '.notif-item+.notif-item{border-top:1px solid var(--border,#1a2f4e);}',
-    '.notif-item:hover{background:var(--bg-hover,rgba(41,121,255,.07));}',
-    '.notif-item.unread{border-left-color:var(--blue-bright,#2979ff);background:rgba(41,121,255,.05);}',
+    '.notif-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;cursor:pointer;border-left:3px solid transparent;transition:background .12s;background:#F0EEE9;}',
+    '.notif-item+.notif-item{border-top:1px solid #DFDDDA;}',
+    '.notif-item:hover{background:#DFDDDA;}',
+    '.notif-item.unread{border-left-color:#0E0E0E;background:#DFDDDA;}',
     // Icon circle
     '.notif-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}',
-    '.notif-icon.follower{background:rgba(245,166,35,.13);color:#f5a623;}',
-    '.notif-icon.subscriber{background:rgba(41,121,255,.15);color:var(--blue-bright,#2979ff);}',
-    '.notif-icon.drop{background:rgba(76,175,80,.13);color:#66bb6a;}',
+    '.notif-icon.follower{background:rgba(229,56,59,0.12);color:#E5383B;}',
+    '.notif-icon.subscriber{background:rgba(80,200,120,0.15);color:#1F7A4A;}',
+    '.notif-icon.drop{background:rgba(14,14,14,0.08);color:#0E0E0E;}',
     // Text area
     '.notif-text{flex:1;min-width:0;}',
-    '.notif-item-title{font-size:.8rem;font-weight:600;color:var(--text-white,#e8f0ff);line-height:1.3;}',
-    '.notif-item-desc{font-size:.75rem;color:var(--text-mid,#7a9cc8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
-    '.notif-item-time{font-size:.68rem;color:var(--text-dim,#3d5a8a);margin-top:3px;}',
+    '.notif-item-title{font-size:.8rem;font-weight:700;color:#0E0E0E;line-height:1.3;}',
+    '.notif-item-desc{font-size:.75rem;color:#5A5651;opacity:1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    '.notif-item-time{font-size:.68rem;color:#5A5651;margin-top:3px;}',
     // Empty state
-    '.notif-empty-state{padding:36px 16px;text-align:center;color:var(--text-dim,#3d5a8a);font-size:.8rem;}',
+    '.notif-empty-state{padding:36px 16px;text-align:center;color:#5A5651;font-size:.8rem;}',
   ].join('');
   document.head.appendChild(_style);
 
