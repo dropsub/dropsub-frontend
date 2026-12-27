@@ -5,10 +5,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact — DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -23,7 +26,8 @@
       --border:#DFDDDA; --border-bright:#DFDDDA; --success:#3fa06a; --error:#ff4f6a; --radius:8px;
     }
     html { scroll-behavior: smooth; }
-    body { font-family:'Inter',sans-serif; background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    button, input, select, textarea { font-family: inherit; }
     .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
     .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
     .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
@@ -48,8 +52,8 @@
 
     /* PAGE */
     .page-hero { max-width:800px; margin:0 auto; padding:80px 48px 60px; text-align:center; }
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:20px; padding:5px 14px; font-size:.7rem; font-weight:700; color: #0E0E0E; letter-spacing:.1em; text-transform:uppercase; margin-bottom:24px; }
-    .page-title { font-size:3rem; font-weight:900; letter-spacing:-.04em; line-height:1.1; margin-bottom:16px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:20px; padding:5px 14px; font-size:.7rem; font-weight:700; color: #0E0E0E; letter-spacing: 0.08em; text-transform:uppercase; margin-bottom:24px; }
+    .page-title { font-size:3rem; font-weight:800; letter-spacing: -0.02em; line-height:1.1; margin-bottom:16px; }
     .page-subtitle { font-size:1rem; color:#5A5651; line-height:1.7; max-width:500px; margin:0 auto; }
 
     /* CONTACT LAYOUT */
@@ -117,7 +121,7 @@
     .footer-logo-icon { width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; }
     .footer-logo-icon svg { width:18px; height:18px; }
     .footer-desc { font-size:.83rem; color:#5A5651; line-height:1.65; max-width:280px; }
-    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
+    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
     .footer-links { display:flex; flex-direction:column; gap:10px; }
     .footer-link { font-size:.83rem; color:#5A5651; text-decoration:none; transition:color .15s; }
     .footer-link:hover { color:#0E0E0E; }

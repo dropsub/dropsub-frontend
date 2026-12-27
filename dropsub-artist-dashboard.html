@@ -5,12 +5,15 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Artist Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -43,7 +46,8 @@
       --radius:        8px;
     }
 
-    html, body { height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── TOP NAV ──────────────────────────────── */
     .topnav {
@@ -140,7 +144,7 @@
     .left-nav::-webkit-scrollbar { width: 0; }
     .nav-section-label {
       font-size: .65rem; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: #5A5651;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651;
       padding: 12px 16px 6px;
     }
     .nav-item {
@@ -183,14 +187,14 @@
       width: 40px; height: 40px; border-radius: 50%;
       background: #DFDDDA;
       display: flex; align-items: center; justify-content: center;
-      font-size: .75rem; font-weight: 800; border: 2px solid #0E0E0E;
+      font-size: .75rem; font-weight: 700; border: 2px solid #0E0E0E;
        flex-shrink: 0;
     }
-    .artist-mini-name { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .artist-mini-name { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .artist-mini-role { font-size: .68rem; color: #5A5651; }
     .artist-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mini-stat { text-align: center; }
-    .mini-stat-val { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .mini-stat-val { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .mini-stat-val.gold {
       color: #0E0E0E;
     }
@@ -215,9 +219,9 @@
     }
     .stat-card:hover { border-color: #DFDDDA; }
     .stat-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .stat-card-label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A5651; }
+    .stat-card-label { font-size: .7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; }
     .stat-card-icon { font-size: .9rem; }
-    .stat-card-value { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; color: #0E0E0E; line-height: 1; margin-bottom: 4px; }
+    .stat-card-value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; color: #0E0E0E; line-height: 1; margin-bottom: 4px; }
     .stat-card-value.gold {
       color: #0E0E0E;
     }
@@ -291,7 +295,7 @@
     .folder-table th {
       padding: 9px 16px; text-align: left;
       font-size: .68rem; font-weight: 700; letter-spacing: .07em;
-      text-transform: uppercase; color: #5A5651;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651;
       border-bottom: 1px solid #DFDDDA; background: #DFDDDA;
     }
     .folder-table td { padding: 10px 16px; font-size: .81rem; vertical-align: middle; border-bottom: 1px solid rgba(43,43,43,.4); }
@@ -357,7 +361,7 @@
       animation: modalIn .3s cubic-bezier(.22,1,.36,1);
     }
     .confirm-icon { font-size: 2rem; margin-bottom: 12px; }
-    .confirm-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .confirm-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
     .confirm-desc { font-size: .83rem; color: #5A5651; margin-bottom: 22px; line-height: 1.6; }
     .confirm-actions { display: flex; gap: 10px; justify-content: flex-end; }
     .confirm-btn {
@@ -388,12 +392,12 @@
     }
     .mu-label {
       font-size: .65rem; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: #DCEB8C; margin-bottom: 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #DCEB8C; margin-bottom: 10px;
       display: flex; align-items: center; gap: 6px;
     }
     .mu-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #DCEB8C; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
-    .mu-title { font-size: .95rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .mu-title { font-size: .95rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
     .mu-desc { font-size: .75rem; color: #DFDDDA; line-height: 1.5; margin-bottom: 16px; }
 
     /* QR code mock */
@@ -446,7 +450,7 @@
     .activity-icon.green { background: rgba(63,160,106,.15); }
     .activity-icon.red { background: rgba(255,79,106,.15); }
     .activity-body { flex: 1; min-width: 0; }
-    .activity-text { font-size: .78rem; color: #5A5651; line-height: 1.4; margin-bottom: 2px; }
+    .activity-text { font-size: .78rem; color: #5A5651; line-height: 1.6; margin-bottom: 2px; }
     .activity-text strong { color: #0E0E0E; }
     .activity-time { font-size: .67rem; color: #5A5651; }
 
@@ -463,7 +467,7 @@
     .chart-bar-wrap:hover .chart-bar { background: #0E0E0E; }
     .chart-label { font-size: .62rem; color: #5A5651; }
     .chart-total { display: flex; align-items: baseline; gap: 8px; }
-    .chart-total-val { font-size: 1.4rem; font-weight: 900; color: var(--accent-gold); letter-spacing: -.03em; }
+    .chart-total-val { font-size: 1.4rem; font-weight: 700; color: var(--accent-gold); letter-spacing: -0.01em; }
     .chart-total-label { font-size: .75rem; color: #5A5651; }
 
     /* ── UPLOAD MODAL ─────────────────────────── */
@@ -485,7 +489,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 18px 22px; border-bottom: 1px solid #DFDDDA;
     }
-    .modal-title { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .modal-close {
       width: 30px; height: 30px; border-radius: 50%;
       background: #DFDDDA; border: 1px solid #DFDDDA;
@@ -549,7 +553,7 @@
     .file-item-size { color: #5A5651; font-size: .75rem; flex-shrink: 0; }
     .file-item-remove {
       background: none; border: none; color: #5A5651; cursor: pointer;
-      font-size: .85rem; padding: 0 2px; flex-shrink: 0; line-height: 1;
+      font-size: .85rem; padding: 0 2px; flex-shrink: 0; line-height: 1.6;
     }
     .file-item-remove:hover { color: #ff4f6a; }
     .file-summary { font-size: .75rem; color: #5A5651; padding: 4px 2px; }
@@ -690,7 +694,7 @@
       box-shadow: 0 32px 80px rgba(0,0,0,.6);
       animation: modalIn .3s cubic-bezier(.22,1,.36,1);
     }
-    .qr-modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .qr-modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
     .qr-modal-sub { font-size: .82rem; color: #5A5651; margin-bottom: 20px; line-height: 1.5; }
     .qr-modal-code {
       background: #fff; border-radius: 14px; padding: 16px;
@@ -759,7 +763,7 @@
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 9px; border-radius: 20px;
       background: rgba(220,235,140,0.35); border: 1px solid var(--accent-gold);
-      color: var(--accent-gold); font-size: .62rem; font-weight: 800;
+      color: var(--accent-gold); font-size: .62rem; font-weight: 700;
       letter-spacing: .06em; pointer-events: none; flex-shrink: 0;
     }
 
@@ -816,7 +820,7 @@
     .priv-btn.pub:hover { background:rgba(41,200,120,.1); }
     .priv-btn.priv { border-color:#DFDDDA; color:var(--accent-gold); }
     .priv-btn.priv:hover { background:rgba(220,235,140,0.35); }
-    .priv-desc { font-size:.72rem; color:#5A5651; line-height:1.4; }
+    .priv-desc { font-size:.72rem; color:#5A5651; line-height: 1.6; }
 
     /* ── COLLAB MODAL ────────────────────────── */
     .collab-modal-overlay {
@@ -839,7 +843,7 @@
       color: var(--accent-gold); letter-spacing: .08em; text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .collab-modal-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -.02em; }
+    .collab-modal-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
     .collab-modal-desc { font-size: .85rem; color: #5A5651; line-height: 1.7; margin-bottom: 22px; }
     .collab-modal-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
     .collab-feature { display: flex; align-items: flex-start; gap: 10px; font-size: .82rem; color: #5A5651; line-height: 1.5; }

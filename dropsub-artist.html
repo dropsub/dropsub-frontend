@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -35,7 +38,8 @@
       --success:       #4ade80;
     }
 
-    html, body { min-height: 100%; font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; }
+    html, body { min-height: 100%; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; position: sticky; top: 0; z-index: 50; }
@@ -74,11 +78,11 @@
     /* ── ARTIST HEADER ───────────────────────────── */
     .artist-header { max-width: 900px; margin: 0 auto; padding: 0 24px; }
     .avatar-wrap { margin-top: -44px; margin-bottom: 14px; position: relative; z-index: 1; display: inline-block; }
-    .artist-avatar { width: 88px; height: 88px; border-radius: 50%; border: 4px solid #F0EEE9; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; overflow: hidden; }
+    .artist-avatar { width: 88px; height: 88px; border-radius: 50%; border: 4px solid #F0EEE9; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; overflow: hidden; }
     .artist-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .artist-meta { margin-bottom: 20px; }
     .verified-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius: 20px; padding: 2px 10px; font-size: .65rem; font-weight: 700; color: #0E0E0E; letter-spacing: .06em; margin-bottom: 8px; }
-    .artist-name { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+    .artist-name { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
     .artist-genre { font-size: .8rem; color: #5A5651; margin-top: 4px; }
 
     .artist-bio { max-width: 900px; margin: 0 auto 20px; padding: 0 24px; font-size: .88rem; color: #5A5651; line-height: 1.65; }
@@ -92,7 +96,7 @@
     /* ── DROPS SECTION ───────────────────────────── */
     .drops-section { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
     .section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .section-title { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+    .section-title { font-size: 1rem; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
     .section-count { font-size: .72rem; color: #5A5651; font-weight: 600; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 10px; padding: 2px 8px; }
 
     /* ── FILTER BAR ──────────────────────────────── */
@@ -122,14 +126,14 @@
     .fc-cover img { width: 100%; height: 100%; object-fit: cover; }
     .fc-cover-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(14,14,14,.6) 100%); }
     .fc-badge-group { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; align-items: flex-start; }
-    .fc-access-badge { font-size: .6rem; font-weight: 800; letter-spacing: .08em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
+    .fc-access-badge { font-size: .6rem; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
     .badge-free         { background: rgba(74,222,128,.15); border: 1px solid rgba(74,222,128,.3); color: #4ade80; }
     .badge-subscription { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); color: #0E0E0E; }
     .badge-premium      { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
     .badge-collab       { background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
     .badge-locked { position: absolute; top: 10px; right: 10px; font-size: .95rem; }
     .fc-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .fc-name { font-size: .88rem; font-weight: 800; line-height: 1.3; }
+    .fc-name { font-size: .88rem; font-weight: 700; line-height: 1.6; }
     .fc-desc { font-size: .74rem; color: #5A5651; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .fc-meta { display: flex; align-items: center; gap: 12px; }
     .fc-meta-item { font-size: .68rem; color: #5A5651; display: flex; align-items: center; gap: 4px; }

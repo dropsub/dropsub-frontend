@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Fan Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -43,8 +46,9 @@
     }
 
     html, body { height: 100%; overflow: hidden; }
+    button, input, select, textarea { font-family: inherit; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       display: flex; flex-direction: column;
@@ -156,7 +160,7 @@
     .artist-ring img { width: 100%; height: 100%; object-fit: cover; }
     .artist-name {
       font-size: .58rem; font-weight: 600; text-align: center;
-      color: #5A5651; letter-spacing: .05em; text-transform: uppercase;
+      color: #5A5651; letter-spacing: 0.08em; text-transform: uppercase;
       line-height: 1.2;
     }
     .artist-item.active .artist-name { color: #0E0E0E; }
@@ -215,7 +219,7 @@
       background: linear-gradient(to top, rgba(14,14,14,.85), transparent);
       display: flex; align-items: flex-end; justify-content: space-between; z-index: 3;
     }
-    .artist-title { font-size: 1.3rem; font-weight: 800; letter-spacing: .04em; }
+    .artist-title { font-size: 1.3rem; font-weight: 700; letter-spacing: .04em; }
     .artist-subtitle { font-size: .75rem; color: #5A5651; }
     .featured-tags { display: flex; gap: 6px; }
     .featured-tag {
@@ -339,7 +343,7 @@
     .file-table th {
       padding: 9px 16px; text-align: left;
       font-size: .7rem; font-weight: 700; color: #5A5651;
-      letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+      letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
     }
     .file-table th:last-child { text-align: right; }
     .file-table tbody tr {
@@ -355,7 +359,7 @@
       display: flex; align-items: center; gap: 12px;
     }
     .folder-icon {
-      font-size: 1.3rem; flex-shrink: 0; line-height: 1;
+      font-size: 1.3rem; flex-shrink: 0; line-height: 1.6;
     }
     .folder-icon.blue { filter: hue-rotate(0deg); }
     .folder-icon.gold { filter: hue-rotate(35deg) saturate(2) brightness(1.1); }
@@ -367,7 +371,7 @@
     .access-badge {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 4px 10px; border-radius: 5px; font-size: .72rem;
-      font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
     }
     .access-badge.subscription {
       background: rgba(43,43,43,0.08); color: #0E0E0E;
@@ -426,7 +430,7 @@
     }
     .rs-label {
       font-size: .65rem; font-weight: 700; color: #5A5651;
-      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;
       display: flex; align-items: center; gap: 6px;
     }
     .rs-label .dot { width: 5px; height: 5px; background: #0E0E0E; border-radius: 50%; }
@@ -519,7 +523,7 @@
     }
     @keyframes popIn { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
     .modal-icon { font-size: 2.5rem; margin-bottom: 14px; }
-    .modal h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .modal h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
     .modal p { font-size: .88rem; color: #5A5651; line-height: 1.6; margin-bottom: 22px; }
     .modal-tiers { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
     .modal-tier {
@@ -531,7 +535,7 @@
     .modal-tier.featured { background: rgba(43,43,43,0.08); border-color: #0E0E0E; }
     .tier-name { font-size: .88rem; font-weight: 700; }
     .tier-desc { font-size: .72rem; color: #5A5651; margin-top: 2px; }
-    .tier-price { font-size: 1rem; font-weight: 800; color: #0E0E0E; }
+    .tier-price { font-size: 1rem; font-weight: 700; color: #0E0E0E; }
     .modal-actions { display: flex; gap: 10px; }
     .modal-btn {
       flex: 1; padding: 11px; border-radius: 8px; font-size: .88rem; font-weight: 700;
@@ -549,7 +553,7 @@
       box-shadow: 0 30px 80px rgba(0,0,0,.6);
       animation: popIn .25s ease;
     }
-    .upload-modal h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 20px; }
+    .upload-modal h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; }
     .upload-drop {
       border: 2px dashed #DFDDDA; border-radius: 10px;
       padding: 36px; text-align: center; cursor: pointer; margin-bottom: 18px;
@@ -560,7 +564,7 @@
     .upload-drop p { font-size: .85rem; color: #5A5651; }
     .upload-drop strong { color: #0E0E0E; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .form-group label { display: block; font-size: .72rem; font-weight: 600; color: #5A5651; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
+    .form-group label { display: block; font-size: .72rem; font-weight: 700; color: #5A5651; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
     .form-group select, .form-group input {
       width: 100%; padding: 9px 12px; border-radius: 7px;
       background: #DFDDDA; border: 1px solid #DFDDDA;
@@ -574,7 +578,7 @@
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 20px;
       background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA;
-      color: var(--accent-gold); font-size: .6rem; font-weight: 800;
+      color: var(--accent-gold); font-size: .6rem; font-weight: 700;
       letter-spacing: .06em; white-space: nowrap; flex-shrink: 0; margin-left: 8px;
       cursor: default;
     }
@@ -1484,7 +1488,7 @@
       media.innerHTML =
         '<div style="width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(135deg,#F0EEE9,#F0EEE9);">' +
           '<div style="font-size:2.6rem;opacity:.45;"><i data-lucide="music-2"></i></div>' +
-          '<div style="font-size:1.35rem;font-weight:800;color:#0E0E0E;letter-spacing:-.02em;">Welcome to DropSub</div>' +
+          '<div style="font-size:1.35rem;font-weight:700;color:#0E0E0E;letter-spacing: -0.01em;">Welcome to DropSub</div>' +
           '<div style="font-size:.82rem;color:#5A5651;text-align:center;max-width:320px;line-height:1.55;">Follow your favorite artists to see their latest drops here.</div>' +
         '</div>';
       if (typeof lucide !== 'undefined') lucide.createIcons();

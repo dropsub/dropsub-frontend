@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Team Access</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -42,7 +45,8 @@
       --radius:        8px;
     }
 
-    html, body { height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── TOP NAV ────────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
@@ -88,7 +92,7 @@
     /* ── LEFT NAV ───────────────────────────────────── */
     .left-nav { width: 220px; background: var(--bg-sidebar); border-right: 1px solid #DFDDDA; display: flex; flex-direction: column; padding: 16px 0; flex-shrink: 0; overflow-y: auto; }
     .left-nav::-webkit-scrollbar { width: 0; }
-    .nav-section-label { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; padding: 12px 16px 6px; }
+    .nav-section-label { font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; padding: 12px 16px 6px; }
     .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; cursor: pointer; transition: all .15s; font-size: .83rem; font-weight: 500; color: #5A5651; margin: 1px 8px; border-radius: 8px; text-decoration: none; }
     .nav-item:hover { background: #2B2B2B; color: #fff; }
     .nav-item.active { background: #DFDDDA; color: #0E0E0E; }
@@ -99,12 +103,12 @@
     .nav-divider { height: 1px; background: #DFDDDA; margin: 8px 16px; }
     .artist-mini { margin: 0 8px 8px; padding: 12px; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 10px; }
     .artist-mini-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .artist-mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; border: 2px solid #0E0E0E;  flex-shrink: 0; overflow: hidden; }
-    .artist-mini-name { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .artist-mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; border: 2px solid #0E0E0E;  flex-shrink: 0; overflow: hidden; }
+    .artist-mini-name { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .artist-mini-role { font-size: .68rem; color: #5A5651; }
     .artist-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mini-stat { text-align: center; }
-    .mini-stat-val { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .mini-stat-val { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .mini-stat-val.gold { color: #0E0E0E; }
     .mini-stat-val.blue { background: #0E0E0E; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .mini-stat-label { font-size: .6rem; color: #5A5651; }
@@ -118,7 +122,7 @@
 
     /* ── PAGE HEADER ────────────────────────────────── */
     .page-header { margin-bottom: 20px; }
-    .page-title { font-size: 1.2rem; font-weight: 900; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+    .page-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
     .page-sub { font-size: .78rem; color: #5A5651; margin-top: 3px; }
 
     /* ── PANELS ─────────────────────────────────────── */
@@ -133,19 +137,19 @@
 
     /* ── TEAM TABLE ─────────────────────────────────── */
     .team-table { width: 100%; border-collapse: collapse; }
-    .team-table th { padding: 9px 16px; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
+    .team-table th { padding: 9px 16px; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
     .team-table td { padding: 12px 16px; font-size: .81rem; vertical-align: middle; border-bottom: 1px solid rgba(43,43,43,.4); }
     .team-table tbody tr { transition: background .12s; }
     .team-table tbody tr:hover { background: #2B2B2B; }
     .team-table tbody tr:last-child td { border-bottom: none; }
 
     .member-cell { display: flex; align-items: center; gap: 10px; }
-    .member-avatar { width: 34px; height: 34px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 800; border: 1.5px solid #0E0E0E; flex-shrink: 0; overflow: hidden; }
+    .member-avatar { width: 34px; height: 34px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; border: 1.5px solid #0E0E0E; flex-shrink: 0; overflow: hidden; }
     .member-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .member-name { font-size: .83rem; font-weight: 600; color: #0E0E0E; }
     .member-email { font-size: .7rem; color: #5A5651; margin-top: 1px; }
 
-    .role-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+    .role-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
     .role-badge.artist { background: rgba(43,43,43,0.08); color: #DCEB8C; border: 1px solid rgba(43,43,43,0.2); }
     .role-badge.manager { background: rgba(122,156,200,.12); color: #5A5651; border: 1px solid rgba(122,156,200,.25); }
     .role-badge.owner { background: rgba(43,43,43,0.08); color: #DCEB8C; border: 1px solid rgba(43,43,43,0.2); }
@@ -180,7 +184,7 @@
     .form-row { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A5651; }
+    .form-label { font-size: .7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; }
     /* ── FORM CONTROLS ── */
     .form-input { background: #F0EEE9; border: 1.5px solid #5A5651; border-radius: 8px; padding: 9px 12px; font-size: .83rem; color: #0E0E0E; font-family: inherit; outline: none; transition: border-color .15s; }
     .form-input::placeholder { color: #5A5651; opacity: 1; }

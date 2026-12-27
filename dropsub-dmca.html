@@ -5,10 +5,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DMCA / Copyright Policy — DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -23,7 +26,8 @@
       --border:#DFDDDA; --border-bright:#DFDDDA; --success:#3fa06a; --error:#ff4f6a; --radius:8px;
     }
     html { scroll-behavior: smooth; }
-    body { font-family:'Inter',sans-serif; background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    button, input, select, textarea { font-family: inherit; }
     .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
     .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
     .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
@@ -53,7 +57,7 @@
     .breadcrumb { font-size:.73rem; color:#5A5651; margin-bottom:8px; }
     .breadcrumb a { color:#5A5651; text-decoration:none; }
     .breadcrumb a:hover { color:#5A5651; }
-    .page-title { font-size:2.4rem; font-weight:900; letter-spacing:-.04em; line-height:1.1; margin-bottom:10px; }
+    .page-title { font-size:2.4rem; font-weight:800; letter-spacing: -0.02em; line-height:1.1; margin-bottom:10px; }
     .page-meta { font-size:.78rem; color:#5A5651; }
     .page-meta strong { color:#5A5651; }
 
@@ -63,7 +67,7 @@
 
     /* TOC */
     .toc { position:sticky; top:80px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:14px; padding:20px; }
-    .toc-title { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5A5651; margin-bottom:14px; }
+    .toc-title { font-size:.68rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:14px; }
     .toc-list { list-style:none; display:flex; flex-direction:column; gap:2px; }
     .toc-item a { display:block; padding:6px 10px; border-radius:6px; font-size:.77rem; color:#5A5651; text-decoration:none; transition:all .15s; line-height:1.4; }
     .toc-item a:hover { background:#2B2B2B; color:#fff; }
@@ -74,8 +78,8 @@
     .doc-section { padding:40px 0; border-bottom:1px solid #DFDDDA; }
     .doc-section:last-child { border-bottom:none; }
     .section-header { display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
-    .section-num { font-size:.72rem; font-weight:800; letter-spacing:.08em; color:#DCEB8C; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:5px; padding:3px 8px; flex-shrink:0; }
-    .section-title { font-size:1.25rem; font-weight:700; letter-spacing:-.02em; }
+    .section-num { font-size:.72rem; font-weight:700; letter-spacing:.08em; color:#DCEB8C; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:5px; padding:3px 8px; flex-shrink:0; }
+    .section-title { font-size:1.25rem; font-weight:700; letter-spacing: -0.01em; }
     .doc-section p { font-size:.88rem; color:#5A5651; line-height:1.8; margin-bottom:14px; }
     .doc-section p:last-child { margin-bottom:0; }
     .doc-section a { color: #0E0E0E; text-decoration:none; }
@@ -83,7 +87,7 @@
 
     /* NOTICE CARD */
     .notice-card { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:12px; padding:20px 22px; margin:16px 0; }
-    .notice-card-title { font-size:.78rem; font-weight:700; letter-spacing:.05em; color:#5A5651; margin-bottom:12px; text-transform:uppercase; }
+    .notice-card-title { font-size:.78rem; font-weight:700; letter-spacing: 0.08em; color:#5A5651; margin-bottom:12px; text-transform:uppercase; }
     .notice-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
     .notice-list li { display:flex; align-items:flex-start; gap:10px; font-size:.84rem; color:#5A5651; line-height:1.6; }
     .notice-list li::before { content:''; display:block; width:6px; height:6px; border-radius:50%; background:#DCEB8C; margin-top:7px; flex-shrink:0; }
@@ -92,7 +96,7 @@
     .steps { display:flex; flex-direction:column; gap:0; margin:16px 0; }
     .step { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid rgba(43,43,43,.5); }
     .step:last-child { border-bottom:none; }
-    .step-num { width:28px; height:28px; border-radius:50%; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; color:#DCEB8C; flex-shrink:0; margin-top:1px; }
+    .step-num { width:28px; height:28px; border-radius:50%; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; color:#DCEB8C; flex-shrink:0; margin-top:1px; }
     .step-body { flex:1; }
     .step-title { font-size:.85rem; font-weight:700; margin-bottom:4px; }
     .step-desc { font-size:.82rem; color:#5A5651; line-height:1.6; }
@@ -112,7 +116,7 @@
     .footer-logo-icon { width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; }
     .footer-logo-icon svg { width:18px; height:18px; }
     .footer-desc { font-size:.83rem; color:#5A5651; line-height:1.65; max-width:280px; }
-    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
+    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
     .footer-links { display:flex; flex-direction:column; gap:10px; }
     .footer-link { font-size:.83rem; color:#5A5651; text-decoration:none; transition:color .15s; }
     .footer-link:hover { color:#0E0E0E; }

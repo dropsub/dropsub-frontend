@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>For Fans — DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -39,11 +42,12 @@
 
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       overflow-x: hidden;
     }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ──────────────────────────────── */
     .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -129,8 +133,8 @@
     }
     @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.8); } }
     .info-hero h1 {
-      font-size: 3.2rem; font-weight: 900; line-height: 1.1;
-      letter-spacing: -.04em; margin-bottom: 20px; color: #0E0E0E;
+      font-size: 3.2rem; font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 20px; color: #0E0E0E;
     }
     .info-hero p { font-size: 1.05rem; line-height: 1.7; color: #5A5651; max-width: 560px; }
 
@@ -140,11 +144,11 @@
       background: rgba(220,235,140,0.35); border: 1px solid #DFDDDA;
       border-radius: 20px; padding: 4px 14px;
       font-size: .7rem; font-weight: 700; color: var(--accent-gold);
-      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
     }
     .section-headline {
-      font-size: 2.6rem; font-weight: 900; line-height: 1.1;
-      letter-spacing: -.03em; margin-bottom: 16px;
+      font-size: 2.6rem; font-weight: 700; line-height: 1.6;
+      letter-spacing: -0.01em; margin-bottom: 16px;
       color: #0E0E0E;
     }
     .section-sub {
@@ -190,7 +194,7 @@
       background: #0E0E0E;
       border-radius: 20px; padding: 3px 10px;
       font-size: .65rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; color: #DCEB8C;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #DCEB8C;
     }
     .tier-card:hover { transform: translateY(-4px); border-color: #DFDDDA; }
     .tier-card.featured:hover { border-color: var(--accent-amber); }
@@ -202,8 +206,8 @@
     .tier-icon.free    { background: rgba(63,160,106,.15); }
     .tier-icon.sub     { background: rgba(220,235,140,0.35); }
     .tier-icon.premium { background: rgba(43,43,43,0.08); }
-    .tier-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
-    .tier-price { font-size: 2rem; font-weight: 900; letter-spacing: -.03em; margin-bottom: 8px; color: #0E0E0E; }
+    .tier-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .tier-price { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; color: #0E0E0E; }
     .tier-price span { font-size: .9rem; font-weight: 500; color: #5A5651; }
     .tier-desc { font-size: .85rem; color: #5A5651; line-height: 1.6; margin-bottom: 24px; }
     .tier-features { display: flex; flex-direction: column; gap: 10px; }
@@ -226,8 +230,8 @@
     }
     .cta-inner { max-width: 640px; margin: 0 auto; }
     .cta-headline {
-      font-size: 2.8rem; font-weight: 900; line-height: 1.1;
-      letter-spacing: -.03em; margin-bottom: 20px; color: #fff;
+      font-size: 2.8rem; font-weight: 700; line-height: 1.6;
+      letter-spacing: -0.01em; margin-bottom: 20px; color: #fff;
     }
     .cta-sub { font-size: 1rem; color: #DFDDDA; line-height: 1.7; margin-bottom: 36px; }
     .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -247,7 +251,7 @@
     .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
     .footer-logo { display: flex; align-items: center; gap:0; font-weight: 800; font-size: .95rem; margin-bottom: 14px; }
     .footer-desc { font-size: .83rem; color: #5A5651; line-height: 1.65; max-width: 280px; margin-bottom: 20px; }
-    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
+    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
     .footer-link { font-size: .83rem; color: #5A5651; text-decoration: none; transition: color .15s; }
     .footer-link:hover { color: #0E0E0E; }

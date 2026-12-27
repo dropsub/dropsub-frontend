@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Payouts</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -43,7 +46,8 @@
       --stripe-purple: #635bff;
     }
 
-    html, body { height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
@@ -91,7 +95,7 @@
     /* ── LEFT NAV ─────────────────────────────────── */
     .left-nav { width: 220px; background: var(--bg-sidebar); border-right: 1px solid #DFDDDA; display: flex; flex-direction: column; padding: 16px 0; flex-shrink: 0; overflow-y: auto; }
     .left-nav::-webkit-scrollbar { width: 0; }
-    .nav-section-label { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; padding: 12px 16px 6px; }
+    .nav-section-label { font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; padding: 12px 16px 6px; }
     .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; cursor: pointer; transition: all .15s; font-size: .83rem; font-weight: 500; color: #5A5651; margin: 1px 8px; border-radius: 8px; text-decoration: none; }
     .nav-item:hover { background: #2B2B2B; color: #fff; }
     .nav-item.active { background: #DFDDDA; color: #0E0E0E; }
@@ -102,12 +106,12 @@
     .nav-divider { height: 1px; background: #DFDDDA; margin: 8px 16px; }
     .artist-mini { margin: 0 8px 8px; padding: 12px; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 10px; }
     .artist-mini-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .artist-mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; border: 2px solid #0E0E0E;  flex-shrink: 0; }
-    .artist-mini-name { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .artist-mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; border: 2px solid #0E0E0E;  flex-shrink: 0; }
+    .artist-mini-name { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .artist-mini-role { font-size: .68rem; color: #5A5651; }
     .artist-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mini-stat { text-align: center; }
-    .mini-stat-val { font-size: .85rem; font-weight: 800; color: #0E0E0E; }
+    .mini-stat-val { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
     .mini-stat-val.gold { color: #0E0E0E; }
     .mini-stat-label { font-size: .6rem; color: #5A5651; }
 
@@ -120,7 +124,7 @@
 
     /* ── PAGE HEADER ─────────────────────────────── */
     .page-header { margin-bottom: 20px; }
-    .page-title { font-size: 1.2rem; font-weight: 900; letter-spacing: -.02em; }
+    .page-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
     .page-sub { font-size: .78rem; color: #5A5651; margin-top: 3px; }
 
     /* ── STAT CARDS ──────────────────────────────── */
@@ -128,9 +132,9 @@
     .stat-card { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; padding: 16px 18px; transition: border-color .2s; }
     .stat-card:hover { border-color: #DFDDDA; }
     .stat-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .stat-card-label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5A5651; }
+    .stat-card-label { font-size: .7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; }
     .stat-card-icon { font-size: .9rem; }
-    .stat-card-value { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; color: #0E0E0E; line-height: 1; margin-bottom: 4px; }
+    .stat-card-value { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; color: #0E0E0E; line-height: 1; margin-bottom: 4px; }
     .stat-card-value.gold { color: #0E0E0E; }
     .stat-card-value.blue { background: #0E0E0E; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .stat-card-sub { font-size: .72rem; color: #5A5651; }
@@ -165,7 +169,7 @@
     /* Not-connected state */
     .connect-cta { padding: 32px 28px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
     .connect-cta-left { flex: 1; min-width: 260px; }
-    .connect-cta-headline { font-size: 1.05rem; font-weight: 800; color: #0E0E0E; margin-bottom: 6px; }
+    .connect-cta-headline { font-size: 1.05rem; font-weight: 700; color: #0E0E0E; margin-bottom: 6px; }
     .connect-cta-desc { font-size: .82rem; color: #5A5651; line-height: 1.55; max-width: 420px; }
     .connect-cta-points { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
     .connect-cta-point { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: #5A5651; }
@@ -185,7 +189,7 @@
     .connect-status-icon.pending    { background: rgba(220,235,140,0.35); }
     .connect-status-icon.restricted { background: rgba(255,79,106,.12); }
     .connect-status-body { flex: 1; min-width: 200px; }
-    .connect-status-title { font-size: .95rem; font-weight: 800; margin-bottom: 4px; }
+    .connect-status-title { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
     .connect-status-title.enabled    { color: var(--success); }
     .connect-status-title.pending    { color: var(--accent-gold); }
     .connect-status-title.restricted { color: var(--error); }
@@ -201,7 +205,7 @@
     .connect-divider { width: 1px; background: #DFDDDA; align-self: stretch; flex-shrink: 0; margin: 0 8px; }
     .connect-account-meta { display: flex; flex-direction: column; gap: 6px; padding-left: 10px; flex-shrink: 0; min-width: 160px; }
     .meta-row { display: flex; flex-direction: column; gap: 1px; }
-    .meta-label { font-size: .63rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #5A5651; }
+    .meta-label { font-size: .63rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; }
     .meta-value { font-size: .8rem; font-weight: 600; color: #5A5651; }
 
     /* ── LOWER GRID ──────────────────────────────── */
@@ -209,7 +213,7 @@
 
     /* ── PAYOUTS TABLE ───────────────────────────── */
     .payout-table { width: 100%; border-collapse: collapse; }
-    .payout-table th { padding: 9px 16px; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
+    .payout-table th { padding: 9px 16px; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
     .payout-table th.num { text-align: right; }
     .payout-table td { padding: 12px 16px; font-size: .81rem; vertical-align: middle; border-bottom: 1px solid rgba(43,43,43,.4); }
     .payout-table tbody tr { transition: background .12s; }
@@ -217,12 +221,12 @@
     .payout-table tbody tr:last-child td { border-bottom: none; }
     .payout-date { color: #5A5651; font-weight: 500; }
     .payout-date-sub { font-size: .68rem; color: #5A5651; margin-top: 1px; }
-    .payout-amount { font-size: .9rem; font-weight: 800; color: var(--accent-gold); text-align: right; }
+    .payout-amount { font-size: .9rem; font-weight: 700; color: var(--accent-gold); text-align: right; }
     .payout-dest { display: flex; align-items: center; gap: 7px; }
     .bank-icon { width: 26px; height: 26px; background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: .75rem; flex-shrink: 0; }
     .bank-name { font-size: .78rem; color: #5A5651; }
     .bank-last4 { font-size: .68rem; color: #5A5651; }
-    .payout-status { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .payout-status { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     .payout-status.paid       { background: rgba(63,160,106,.15); color: var(--success); }
     .payout-status.pending    { background: rgba(43,43,43,0.08); color: #DCEB8C; }
     .payout-status.in_transit { background: rgba(220,235,140,0.35); color: var(--accent-gold); }
@@ -247,7 +251,7 @@
 
     /* Payout schedule */
     .schedule-body { padding: 18px; }
-    .schedule-interval { font-size: 1.4rem; font-weight: 900; color: #0E0E0E; letter-spacing: -.02em; text-transform: capitalize; margin-bottom: 2px; }
+    .schedule-interval { font-size: 1.4rem; font-weight: 700; color: #0E0E0E; letter-spacing: -0.01em; text-transform: capitalize; margin-bottom: 2px; }
     .schedule-detail { font-size: .78rem; color: #5A5651; margin-bottom: 14px; }
     .schedule-next { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .schedule-next-icon { font-size: 1rem; flex-shrink: 0; }

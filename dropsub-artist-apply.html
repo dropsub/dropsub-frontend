@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Apply as an Artist — DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -40,11 +43,12 @@
 
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       overflow-x: hidden;
     }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ──────────────────────────────── */
     .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -132,8 +136,8 @@
     }
     @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.8); } }
     .apply-hero h1 {
-      font-size: 3.2rem; font-weight: 900; line-height: 1.1;
-      letter-spacing: -.04em; margin-bottom: 20px; color: #0E0E0E;
+      font-size: 3.2rem; font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 20px; color: #0E0E0E;
     }
     .apply-hero p {
       font-size: 1.05rem; line-height: 1.7; color: #5A5651; max-width: 560px;
@@ -145,11 +149,11 @@
       background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2);
       border-radius: 20px; padding: 4px 14px;
       font-size: .7rem; font-weight: 700; color: #0E0E0E;
-      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
     }
     .section-headline {
-      font-size: 2.6rem; font-weight: 900; line-height: 1.1;
-      letter-spacing: -.03em; margin-bottom: 16px;
+      font-size: 2.6rem; font-weight: 700; line-height: 1.6;
+      letter-spacing: -0.01em; margin-bottom: 16px;
       color: #0E0E0E;
     }
     .section-sub {
@@ -173,11 +177,11 @@
     .step-card:hover::before { opacity: 1; }
     .step-number {
       font-size: .72rem; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: #0E0E0E;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #0E0E0E;
       margin-bottom: 16px;
     }
     .step-icon { font-size: 2rem; margin-bottom: 16px; }
-    .step-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; color: #0E0E0E; }
+    .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: #0E0E0E; }
     .step-desc { font-size: .85rem; color: #5A5651; line-height: 1.6; }
 
     /* ── MONETIZATION TIERS ───────────────────────── */
@@ -200,7 +204,7 @@
       background: #0E0E0E;
       border-radius: 20px; padding: 3px 10px;
       font-size: .65rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase;
+      letter-spacing: 0.08em; text-transform: uppercase;
     }
     .tier-card:hover { transform: translateY(-4px); border-color: #DFDDDA; }
     .tier-card.featured:hover { border-color: #DCEB8C; }
@@ -212,8 +216,8 @@
     .tier-icon.free    { background: rgba(63,160,106,.15); }
     .tier-icon.sub     { background: rgba(43,43,43,0.08); }
     .tier-icon.premium { background: rgba(220,235,140,0.35); }
-    .tier-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
-    .tier-price { font-size: 2rem; font-weight: 900; letter-spacing: -.03em; margin-bottom: 8px; color: #0E0E0E; }
+    .tier-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .tier-price { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; color: #0E0E0E; }
     .tier-price span { font-size: .9rem; font-weight: 500; color: #5A5651; }
     .tier-desc { font-size: .85rem; color: #5A5651; line-height: 1.6; margin-bottom: 24px; }
     .tier-features { display: flex; flex-direction: column; gap: 10px; }
@@ -300,7 +304,7 @@
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 24px;
     }
-    .apply-success h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; color: #0E0E0E; }
+    .apply-success h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; color: #0E0E0E; }
     .apply-success p { font-size: .92rem; color: #5A5651; line-height: 1.6; }
 
     /* ── FOOTER ──────────────────────────────────── */
@@ -308,7 +312,7 @@
     .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
     .footer-logo { display: flex; align-items: center; gap:0; font-weight: 800; font-size: .95rem; margin-bottom: 14px; }
     .footer-desc { font-size: .83rem; color: #5A5651; line-height: 1.65; max-width: 280px; margin-bottom: 20px; }
-    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
+    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
     .footer-link { font-size: .83rem; color: #5A5651; text-decoration: none; transition: color .15s; }
     .footer-link:hover { color: #0E0E0E; }

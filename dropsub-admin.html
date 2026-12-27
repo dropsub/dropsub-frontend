@@ -5,12 +5,15 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Admin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -37,7 +40,8 @@
       --radius:        8px;
     }
 
-    html, body { min-height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: #0E0E0E; }
+    html, body { min-height: 100%; font-family: var(--font); background: var(--bg); color: #0E0E0E; }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── TOP NAV ──────────────────────────────── */
     .topnav {
@@ -121,7 +125,7 @@
     .app-table thead { position: sticky; top: 0; z-index: 10; }
     .app-table th {
       text-align: left; padding: 10px 16px;
-      font-size: .7rem; font-weight: 600; text-transform: uppercase;
+      font-size: .7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       letter-spacing: .06em; color: #5A5651;
       background: var(--bg); border-bottom: 1px solid #DFDDDA;
     }
@@ -216,7 +220,7 @@
     .detail-title { font-size: .95rem; font-weight: 700; flex: 1; }
     .detail-body { padding: 20px; flex: 1; }
     .field-group { margin-bottom: 16px; }
-    .field-label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #5A5651; margin-bottom: 4px; }
+    .field-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5651; margin-bottom: 4px; }
     .field-value { font-size: .83rem; color: #5A5651; word-break: break-all; }
     .field-value a { color: var(--accent); text-decoration: none; }
     .field-value a:hover { text-decoration: underline; }
@@ -231,7 +235,7 @@
     .note-field {
       width: 100%; background: #F0EEE9; border: 1.5px solid #5A5651;
       border-radius: 8px; padding: 10px 12px; color: #0E0E0E;
-      font-family: 'Inter', sans-serif; font-size: .82rem; resize: vertical;
+      font-family: var(--font); font-size: .82rem; resize: vertical;
       min-height: 72px; margin-bottom: 12px;
       outline: none; transition: border-color .15s;
     }
@@ -263,7 +267,7 @@
       padding: 16px; margin-top: 16px;
     }
     .invite-box.show { display: block; }
-    .invite-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #5A5651; margin-bottom: 8px; }
+    .invite-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5651; margin-bottom: 8px; }
     .invite-code-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .invite-code {
       flex: 1; background: var(--bg); border: 1px solid #DFDDDA;

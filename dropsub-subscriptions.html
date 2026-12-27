@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — My Subscriptions</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -39,8 +42,9 @@
     }
 
     html, body { height: 100%; overflow: hidden; }
+    button, input, select, textarea { font-family: inherit; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       display: flex; flex-direction: column;
@@ -181,7 +185,7 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 2rem;
     }
-    .empty-title { font-size: 1.1rem; font-weight: 800; }
+    .empty-title { font-size: 1.1rem; font-weight: 700; }
     .empty-desc { font-size: .85rem; color: #5A5651; max-width: 320px; line-height: 1.6; }
     .btn-browse {
       padding: 10px 24px; border-radius: 10px;
@@ -257,7 +261,7 @@
     .status-badge {
       flex-shrink: 0; padding: 3px 10px; border-radius: 20px;
       font-size: .65rem; font-weight: 700; letter-spacing: .07em;
-      text-transform: uppercase; white-space: nowrap;
+      letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
     }
     .status-badge.active   { background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.25); color: #4ade80; }
     .status-badge.canceled { background: rgba(43,43,43,.15); border: 1px solid #DFDDDA; color: #5A5651; }
@@ -272,13 +276,13 @@
     }
     .sub-detail-label {
       font-size: .72rem; color: #5A5651; font-weight: 500;
-      letter-spacing: .04em; text-transform: uppercase;
+      letter-spacing: 0.08em; text-transform: uppercase;
     }
     .sub-detail-value {
       font-size: .82rem; color: #5A5651; font-weight: 600; text-align: right;
     }
     .sub-detail-value.price {
-      font-size: .92rem; font-weight: 800;
+      font-size: .92rem; font-weight: 700;
       background: #0E0E0E;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -330,7 +334,7 @@
     }
     @keyframes popIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
     .modal-icon { font-size: 2.2rem; margin-bottom: 14px; }
-    .modal h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
     .modal p { font-size: .86rem; color: #5A5651; line-height: 1.65; margin-bottom: 22px; }
     .modal-highlight {
       background: #DFDDDA; border: 1px solid #DFDDDA;

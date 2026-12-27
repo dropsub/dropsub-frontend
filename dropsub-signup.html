@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Create Account</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -41,11 +44,12 @@
 
     html, body {
       min-height: 100%;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       overflow-x: hidden;
     }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ────────────────────────────── */
     .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -172,7 +176,7 @@
 
     .card-header { margin-bottom: 28px; }
     .card-title {
-      font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em;
+      font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em;
       color: #0E0E0E; margin-bottom: 6px;
     }
     .card-sub {
@@ -223,7 +227,7 @@
       font-size: .9rem; font-weight: 700; color: #0E0E0E;
       margin-bottom: 4px;
     }
-    .type-desc { font-size: .72rem; color: #5A5651; line-height: 1.4; }
+    .type-desc { font-size: .72rem; color: #5A5651; line-height: 1.6; }
 
     /* ── FORM ──────────────────────────────────── */
     .form { display: flex; flex-direction: column; gap: 16px; }
@@ -404,7 +408,7 @@
       to   { transform: scale(1); opacity: 1; }
     }
     .success-title {
-      font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;
     }
     .success-sub {
       font-size: .88rem; color: #5A5651; line-height: 1.6; margin-bottom: 28px;

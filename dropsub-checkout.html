@@ -5,11 +5,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>DropSub — Checkout</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -41,11 +44,12 @@
 
     html, body {
       min-height: 100%;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
       background: #F0EEE9;
       color: #0E0E0E;
       overflow-x: hidden;
     }
+    button, input, select, textarea { font-family: inherit; }
 
     /* ── BACKGROUND ─────────────────────────────── */
     .bg-fixed { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -144,9 +148,9 @@
     .plan-icon { font-size: 1.4rem; flex-shrink: 0; }
     .plan-info { flex: 1; }
     .plan-name { font-size: .88rem; font-weight: 700; color: #0E0E0E; margin-bottom: 2px; }
-    .plan-desc { font-size: .74rem; color: #5A5651; line-height: 1.4; }
+    .plan-desc { font-size: .74rem; color: #5A5651; line-height: 1.6; }
     .plan-price { text-align: right; flex-shrink: 0; }
-    .plan-price-val { font-size: 1.05rem; font-weight: 800; color: #0E0E0E; }
+    .plan-price-val { font-size: 1.05rem; font-weight: 700; color: #0E0E0E; }
     .plan-price-per { font-size: .68rem; color: #5A5651; }
     .plan-badge {
       position: absolute; top: -1px; right: 14px;
@@ -216,7 +220,7 @@
     .card-brands { display: flex; gap: 6px; flex-shrink: 0; }
     .card-brand {
       height: 20px; padding: 0 6px; border-radius: 4px;
-      font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+      font-size: .6rem; font-weight: 700; letter-spacing: .02em;
       display: flex; align-items: center; opacity: .4; transition: opacity .2s;
     }
     .card-brand.visa { background: #1a1f71; color: #fff; }
@@ -244,7 +248,7 @@
       width: 100%; padding: 15px;
       background: #0E0E0E;
       border: none; border-radius: 10px;
-      color: #fff; font-family: inherit; font-size: .95rem; font-weight: 800;
+      color: #fff; font-family: inherit; font-size: .95rem; font-weight: 700;
       cursor: pointer; letter-spacing: .02em;
       transition: all .15s; position: relative; overflow: hidden;
       
@@ -269,7 +273,7 @@
       padding: 16px 20px; border-bottom: 1px solid #DFDDDA;
       background: #DFDDDA;
       font-size: .75rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: #5A5651;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651;
     }
 
     /* Artist info */
@@ -281,11 +285,11 @@
       width: 48px; height: 48px; border-radius: 12px;
       background: #DFDDDA;
       display: flex; align-items: center; justify-content: center;
-      font-size: .8rem; font-weight: 800; border: 2px solid #0E0E0E;
+      font-size: .8rem; font-weight: 700; border: 2px solid #0E0E0E;
        flex-shrink: 0;
     }
     .order-artist-info { flex: 1; }
-    .order-artist-name { font-size: .9rem; font-weight: 800; color: #0E0E0E; margin-bottom: 2px; }
+    .order-artist-name { font-size: .9rem; font-weight: 700; color: #0E0E0E; margin-bottom: 2px; }
     .order-artist-sub { font-size: .72rem; color: #5A5651; }
     .order-verified { font-size: .65rem; color: var(--success); font-weight: 600; display: flex; align-items: center; gap: 3px; margin-top: 3px; }
 
@@ -314,7 +318,7 @@
     .price-line-label { color: #5A5651; }
     .price-line-value { font-weight: 600; color: #0E0E0E; }
     .price-line-value.discount { color: var(--success); }
-    .price-line-value.total { font-size: 1rem; font-weight: 900; }
+    .price-line-value.total { font-size: 1rem; font-weight: 700; }
     .price-line.total { border-top: 1px solid #DFDDDA; margin-top: 4px; padding-top: 12px; }
     .price-line.total .price-line-label { font-weight: 700; color: #0E0E0E; font-size: .88rem; }
 
@@ -325,7 +329,7 @@
       background: #DFDDDA; border: 1px solid #DFDDDA;
       border-radius: var(--radius); color: #0E0E0E;
       font-family: inherit; font-size: .8rem; outline: none; transition: all .15s;
-      text-transform: uppercase; letter-spacing: .05em;
+      text-transform: uppercase; letter-spacing: 0.08em;
     }
     .promo-input::placeholder { text-transform: none; letter-spacing: 0; color: #5A5651; }
     .promo-input:focus { border-color: #0E0E0E; }
@@ -379,7 +383,7 @@
       animation: successPop .5s cubic-bezier(.22,1,.36,1) .1s both;
     }
     @keyframes successPop { from { transform:scale(.4); opacity:0; } to { transform:scale(1); opacity:1; } }
-    .success-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -.02em; }
+    .success-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
     .success-artist { color: #0E0E0E; }
     .success-sub { font-size: .88rem; color: #5A5651; line-height: 1.65; margin-bottom: 28px; }
     .success-details {

@@ -5,10 +5,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Press — DropSub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     --black:     #0E0E0E;
     --lime:      #DCEB8C;
@@ -23,7 +26,8 @@
       --border:#DFDDDA; --border-bright:#DFDDDA; --radius:8px;
     }
     html { scroll-behavior: smooth; }
-    body { font-family:'Inter',sans-serif; background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    button, input, select, textarea { font-family: inherit; }
     .bg-fixed { position:fixed; inset:0; z-index:0; pointer-events:none; }
     .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.1; }
     .orb-1 { width:700px; height:700px; background: #2B2B2B; top:-200px; left:-200px; }
@@ -48,8 +52,8 @@
 
     /* PAGE */
     .page-hero { max-width:800px; margin:0 auto; padding:80px 48px 60px; text-align:center; }
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:20px; padding:5px 14px; font-size:.7rem; font-weight:700; color: #0E0E0E; letter-spacing:.1em; text-transform:uppercase; margin-bottom:24px; }
-    .page-title { font-size:3rem; font-weight:900; letter-spacing:-.04em; line-height:1.1; margin-bottom:16px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:20px; padding:5px 14px; font-size:.7rem; font-weight:700; color: #0E0E0E; letter-spacing: 0.08em; text-transform:uppercase; margin-bottom:24px; }
+    .page-title { font-size:3rem; font-weight:800; letter-spacing: -0.02em; line-height:1.1; margin-bottom:16px; }
     .page-subtitle { font-size:1rem; color:#5A5651; line-height:1.7; max-width:520px; margin:0 auto; }
 
     .content-wrap { max-width:1100px; margin:0 auto; padding:0 48px 80px; }
@@ -57,14 +61,14 @@
     /* Company facts */
     .facts-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:16px; overflow:hidden; margin-bottom:48px; }
     .fact-item { background:#DFDDDA; padding:32px 24px; text-align:center; }
-    .fact-num { font-size:2.2rem; font-weight:900; letter-spacing:-.04em; line-height:1; margin-bottom:6px; }
+    .fact-num { font-size:2.2rem; font-weight:700; letter-spacing: -0.02em; line-height:1; margin-bottom:6px; }
     .fact-num.gold { color: #0E0E0E; }
     .fact-num.blue { background: #0E0E0E; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .fact-label { font-size:.75rem; color:#5A5651; line-height:1.4; }
 
     /* Company overview */
-    .section-label { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#0E0E0E; margin-bottom:10px; }
-    .section-title { font-size:1.6rem; font-weight:900; letter-spacing:-.025em; margin-bottom:16px; }
+    .section-label { font-size:.65rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#0E0E0E; margin-bottom:10px; }
+    .section-title { font-size:1.6rem; font-weight:700; letter-spacing: -0.01em; margin-bottom:16px; }
     .section-body { font-size:.9rem; color:#5A5651; line-height:1.8; max-width:700px; }
     .section-body + .section-body { margin-top:12px; }
 
@@ -72,7 +76,7 @@
 
     /* Boilerplate */
     .boilerplate { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:12px; padding:24px 28px; }
-    .boilerplate-label { font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5A5651; margin-bottom:12px; }
+    .boilerplate-label { font-size:.65rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:12px; }
     .boilerplate-text { font-size:.85rem; color:#5A5651; line-height:1.75; }
 
     /* Logo pack */
@@ -81,15 +85,15 @@
     .logo-item:hover { border-color:#0E0E0E; }
     .logo-item.dark-bg { background:#0E0E0E; color:#FFFFFF; }
     .logo-item.light-bg { background:#F0EEE9; color:#0E0E0E; }
-    .logo-preview { font-size:1.2rem; font-weight:900; letter-spacing:.02em; }
+    .logo-preview { font-size:1.2rem; font-weight:700; letter-spacing:.02em; }
     .logo-preview.on-light { color:#F0EEE9; }
     .logo-item-label { font-size:.7rem; color:#5A5651; }
     .logo-item-dl { font-size:.68rem; color: #0E0E0E; display:flex; align-items:center; gap:4px; }
-    .coming-tag { display:inline-block; background:#0E0E0E; border:1px solid #2B2B2B; border-radius:20px; padding:3px 10px; font-size:.62rem; font-weight:700; color:#FFFFFF; letter-spacing:.06em; text-transform:uppercase; margin-top:4px; }
+    .coming-tag { display:inline-block; background:#0E0E0E; border:1px solid #2B2B2B; border-radius:20px; padding:3px 10px; font-size:.62rem; font-weight:700; color:#FFFFFF; letter-spacing: 0.08em; text-transform:uppercase; margin-top:4px; }
 
     /* Press contact */
     .press-contact-card { background: #0E0E0E; border: 1px solid rgba(43,43,43,0.2); border-radius:20px; padding:40px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-    .pcc-left h2 { font-size:1.4rem; font-weight:900; margin-bottom:8px; color:#fff; }
+    .pcc-left h2 { font-size:1.4rem; font-weight:700; margin-bottom:8px; color:#fff; }
     .pcc-left p { font-size:.88rem; color:#DFDDDA; line-height:1.65; max-width:480px; }
     .pcc-right { display:flex; flex-direction:column; gap:10px; flex-shrink:0; }
     .contact-chip { display:flex; align-items:center; gap:10px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:10px; padding:10px 16px; font-size:.84rem; color:#5A5651; text-decoration:none; transition:all .15s; }
@@ -105,7 +109,7 @@
     .footer-logo-icon { width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; }
     .footer-logo-icon svg { width:18px; height:18px; }
     .footer-desc { font-size:.83rem; color:#5A5651; line-height:1.65; max-width:280px; margin-bottom:20px; }
-    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
+    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
     .footer-links { display:flex; flex-direction:column; gap:10px; }
     .footer-link { font-size:.83rem; color:#5A5651; text-decoration:none; transition:color .15s; }
     .footer-link:hover { color:#0E0E0E; }
@@ -201,7 +205,7 @@
       </div>
       <div class="logo-item" style="background:#DFDDDA;">
         <span class="logo-preview" style="color:#fff; display:flex; align-items:center; gap:8px;">
-          <span style="width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#F0EEE9;">DS</span>
+          <span style="width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#F0EEE9;">DS</span>
           DropSub
         </span>
         <span class="logo-item-label">Logo + wordmark — dark</span>
