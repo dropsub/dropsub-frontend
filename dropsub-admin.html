@@ -100,7 +100,7 @@
       color: #5A5651; background: transparent;
       border: 1px solid transparent; transition: all .15s; white-space: nowrap;
     }
-    .filter-tab:hover { background: #2B2B2B; color: #5A5651; }
+    .filter-tab:hover { background: #2B2B2B; color: #FFFFFF; }
     .filter-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .count-badge {
       display: inline-flex; align-items: center; justify-content: center;
@@ -145,9 +145,9 @@
       display: inline-flex; align-items: center; gap: 5px;
       padding: 2px 9px; border-radius: 12px; font-size: .72rem; font-weight: 600;
     }
-    .status-badge.pending  { background: rgba(80,200,120,0.35); color: #0E0E0E; }
-    .status-badge.approved { background: rgba(31,122,74,.15); color: #4cc98b; }
-    .status-badge.rejected { background: rgba(255,79,106,.15); color: #ff4f6a; }
+    .status-badge.pending  { background: #F0EEE9; border: 1.5px dashed #5A5651; color: #0E0E0E; }
+    .status-badge.approved { background: rgba(80,200,120,0.18); border: 1.5px solid #1F7A4A; color: #14532D; }
+    .status-badge.rejected { background: #DFDDDA; border: 1.5px solid #DFDDDA; color: #5A5651; }
 
     /* Card layout (mobile) */
     .app-cards { display: none; padding: 12px; }
@@ -183,11 +183,11 @@
       padding: 16px; border-top: 1px solid #DFDDDA;
     }
     .page-btn {
-      padding: 5px 12px; border-radius: 6px; font-size: .78rem; font-weight: 500;
-      background: #DFDDDA; color: #5A5651; border: 1px solid #DFDDDA;
+      padding: 5px 12px; border-radius: 6px; font-size: .78rem; font-weight: 700;
+      background: #0E0E0E; color: #FFFFFF; border: 1px solid #0E0E0E;
       cursor: pointer; transition: all .12s;
     }
-    .page-btn:hover:not(:disabled) { background: #2B2B2B; color: #fff; }
+    .page-btn:hover:not(:disabled) { background: #2B2B2B; border-color: #2B2B2B; }
     .page-btn:disabled { opacity: .35; cursor: not-allowed; }
     .page-info { font-size: .78rem; color: #5A5651; }
 
@@ -251,9 +251,10 @@
       font-size: .82rem; font-weight: 700; cursor: pointer;
       border: none; transition: opacity .15s;
     }
-    .btn-approve { background: var(--success); color: #fff; }
-    .btn-reject  { background: var(--error); color: #fff; }
-    .btn-approve:hover, .btn-reject:hover { opacity: .85; }
+    .btn-approve { background: #0E0E0E; color: #FFFFFF; border: none; }
+    .btn-reject  { background: transparent; color: #0E0E0E; border: 1.5px solid #0E0E0E; }
+    .btn-approve:hover { background: #2B2B2B; }
+    .btn-reject:hover  { background: #DFDDDA; }
     .btn-approve:disabled, .btn-reject:disabled { opacity: .4; cursor: not-allowed; }
     .action-status {
       display: none; align-items: center; gap: 8px;
@@ -279,16 +280,16 @@
     }
     .btn-copy {
       flex-shrink: 0; padding: 6px 10px; border-radius: 6px;
-      background: #2B2B2B; border: 1px solid #DFDDDA;
-      color: #5A5651; font-size: .75rem; font-weight: 600;
+      background: #0E0E0E; border: 1px solid #0E0E0E;
+      color: #FFFFFF; font-size: .75rem; font-weight: 700;
       cursor: pointer; transition: all .12s; white-space: nowrap;
     }
-    .btn-copy:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-copy:hover { background: #2B2B2B; border-color: #2B2B2B; }
     .invite-link-row { display: flex; align-items: center; gap: 8px; }
     .invite-link {
       flex: 1; font-size: .73rem; color: var(--accent);
-      word-break: break-all; cursor: pointer;
-      text-decoration: none;
+      overflow-wrap: anywhere; cursor: pointer;
+      text-decoration: none; min-width: 0;
     }
     .invite-link:hover { text-decoration: underline; }
 
@@ -296,11 +297,104 @@
     .reviewed-banner {
       display: none; align-items: center; gap: 8px;
       padding: 10px 12px; border-radius: 8px; font-size: .8rem;
-      margin-bottom: 12px;
+      margin-bottom: 12px; font-weight: 600;
     }
     .reviewed-banner.show { display: flex; }
-    .reviewed-banner.approved { background: rgba(31,122,74,.12); color: #4cc98b; }
-    .reviewed-banner.rejected { background: rgba(255,79,106,.12); color: #ff4f6a; }
+    .reviewed-banner.approved { background: rgba(80,200,120,0.18); border: 1.5px solid #1F7A4A; color: #14532D; }
+    .reviewed-banner.rejected { background: #DFDDDA; border: 1.5px solid #DFDDDA; color: #5A5651; }
+
+    /* ── CHECKBOX COLUMN ─────────────────────── */
+    .col-cb { width: 40px; padding: 10px 8px 10px 16px !important; }
+    .row-cb-cell { padding: 12px 8px 12px 16px !important; vertical-align: middle; }
+    .row-cb {
+      width: 16px; height: 16px; cursor: pointer; accent-color: #0E0E0E;
+      flex-shrink: 0;
+    }
+    .row-cb:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* ── BULK BAR ─────────────────────────────── */
+    .bulk-bar {
+      display: none; align-items: center; gap: 12px;
+      padding: 10px 16px; background: #0E0E0E; color: #FFFFFF;
+      font-size: .83rem; font-weight: 600; border-bottom: 1px solid #2B2B2B;
+      flex-wrap: wrap;
+    }
+    .bulk-bar.show { display: flex; }
+    .bulk-count { flex: 1; min-width: 80px; }
+    .bulk-select-all-link {
+      font-size: .78rem; font-weight: 600; color: #50C878;
+      background: none; border: none; cursor: pointer; padding: 0;
+      text-decoration: underline; white-space: nowrap;
+    }
+    .bulk-clear {
+      font-size: .78rem; font-weight: 600; color: #DFDDDA;
+      background: none; border: none; cursor: pointer; padding: 0;
+      text-decoration: underline; white-space: nowrap;
+    }
+    .bulk-clear:hover { color: #FFFFFF; }
+    .bulk-delete-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 6px;
+      background: #B91C1C; color: #FFFFFF;
+      border: none; font-size: .78rem; font-weight: 700;
+      cursor: pointer; transition: background .12s; white-space: nowrap;
+    }
+    .bulk-delete-btn:hover { background: #991b1b; }
+    .bulk-delete-btn svg { width: 13px; height: 13px; fill: none; stroke: #FFFFFF; stroke-width: 2; flex-shrink: 0; }
+
+    /* ── CONFIRM DIALOG ───────────────────────── */
+    .dialog-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.55); z-index: 500;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .dialog-backdrop.open { display: flex; }
+    .dialog-box {
+      background: #F0EEE9; border-radius: 12px;
+      padding: 28px 24px 24px; max-width: 420px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .dialog-title { font-size: 1rem; font-weight: 800; color: #0E0E0E; margin-bottom: 10px; }
+    .dialog-body  { font-size: .85rem; color: #5A5651; line-height: 1.6; margin-bottom: 20px; }
+    .dialog-confirm-field {
+      width: 100%; background: #FFFFFF; border: 1.5px solid #5A5651;
+      border-radius: 8px; padding: 9px 12px; font-size: .85rem; color: #0E0E0E;
+      font-family: var(--font); margin-bottom: 16px;
+      outline: none; transition: border-color .15s;
+    }
+    .dialog-confirm-field:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
+    .dialog-confirm-label { font-size: .78rem; color: #5A5651; margin-bottom: 6px; }
+    .dialog-confirm-label strong { color: #0E0E0E; font-family: monospace; }
+    .dialog-btn-row { display: flex; gap: 10px; justify-content: flex-end; }
+    .dialog-cancel {
+      padding: 8px 18px; border-radius: 8px; font-size: .83rem; font-weight: 700;
+      background: transparent; border: 1.5px solid #0E0E0E; color: #0E0E0E;
+      cursor: pointer; transition: background .12s;
+    }
+    .dialog-cancel:hover { background: #DFDDDA; }
+    .dialog-delete {
+      padding: 8px 18px; border-radius: 8px; font-size: .83rem; font-weight: 700;
+      background: #B91C1C; color: #FFFFFF; border: none;
+      cursor: pointer; transition: background .12s;
+    }
+    .dialog-delete:hover:not(:disabled) { background: #991b1b; }
+    .dialog-delete:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ── TOAST ────────────────────────────────── */
+    .toast-container {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 600; display: flex; flex-direction: column; gap: 8px; align-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 20px; border-radius: 8px;
+      font-size: .83rem; font-weight: 600; color: #FFFFFF;
+      background: #0E0E0E; box-shadow: 0 4px 20px rgba(0,0,0,.35);
+      pointer-events: auto; animation: toastIn .2s ease;
+      max-width: 360px; text-align: center;
+    }
+    .toast.error { background: #B91C1C; }
+    @keyframes toastIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
     /* ── RESPONSIVE ───────────────────────────── */
     @media (max-width: 768px) {
@@ -381,11 +475,23 @@
   <!-- Applications list -->
   <div class="list-pane">
 
+    <!-- Bulk action bar -->
+    <div class="bulk-bar" id="bulkBar">
+      <span class="bulk-count" id="bulkCount">0 selected</span>
+      <button class="bulk-select-all-link" id="bulkSelectAllLink" style="display:none;" onclick="selectAllPending()"></button>
+      <button class="bulk-clear" onclick="clearSelection()">Clear selection</button>
+      <button class="bulk-delete-btn" onclick="openBulkDeleteDialog()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Delete selected
+      </button>
+    </div>
+
     <!-- Table (desktop) -->
     <div class="app-table-wrap">
       <table class="app-table">
         <thead>
           <tr>
+            <th class="col-cb"><input type="checkbox" class="row-cb" id="selectAllCb" title="Select all" onchange="toggleSelectAll(this)" onclick="event.stopPropagation()"></th>
             <th>Applicant</th>
             <th>Artist name</th>
             <th>Genre</th>
@@ -531,15 +637,37 @@
 
 </div><!-- /main-wrap -->
 
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Bulk delete confirm dialog -->
+<div class="dialog-backdrop" id="bulkDialog" onclick="onDialogBackdropClick(event)">
+  <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-title" id="dialogTitle">Delete applications?</div>
+    <div class="dialog-body" id="dialogBody">This permanently removes them. No emails are sent. This cannot be undone.</div>
+    <div id="dialogConfirmWrap" style="display:none;">
+      <div class="dialog-confirm-label">Type <strong>DELETE</strong> to confirm</div>
+      <input class="dialog-confirm-field" id="dialogConfirmInput" type="text" placeholder="DELETE" autocomplete="off" oninput="onDialogConfirmInput()">
+    </div>
+    <div class="dialog-btn-row">
+      <button class="dialog-cancel" id="dialogCancel" onclick="closeBulkDialog()">Cancel</button>
+      <button class="dialog-delete" id="dialogDeleteBtn" onclick="confirmBulkDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const API = 'https://api.dropsub.com';
   const FRONTEND = 'https://dropsub.com';
 
-  let currentFilter = '';
-  let currentPage   = 1;
-  let totalPages    = 1;
-  let selectedId    = null;
-  let counts        = { '': 0, pending: 0, approved: 0, rejected: 0 };
+  let currentFilter   = '';
+  let currentPage     = 1;
+  let totalPages      = 1;
+  let totalCount      = 0;
+  let selectedId      = null;
+  let counts          = { '': 0, pending: 0, approved: 0, rejected: 0 };
+  let checkedIds      = new Set();
+  let currentPageApps = [];
 
   // ── Auth guard + bootstrap ──────────────────────
   async function init() {
@@ -654,15 +782,28 @@
     document.getElementById('pagination').style.display = 'none';
   }
 
+  function statusBadgeHtml(status) {
+    const checkSvg = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    if (status === 'approved') return `<span class="status-badge approved">${checkSvg} approved</span>`;
+    if (status === 'pending')  return `<span class="status-badge pending">pending</span>`;
+    return `<span class="status-badge rejected">rejected</span>`;
+  }
+
   function renderList(apps) {
+    currentPageApps = apps;
     const el = document.getElementById('listEmpty');
     if (!apps.length) { showListEmpty('No applications found.'); return; }
     el.style.display = 'none';
 
     // Table rows
     const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = apps.map(a => `
-      <tr class="app-row${a.id === selectedId ? ' selected' : ''}" onclick="selectApp('${a.id}')">
+    tbody.innerHTML = apps.map(a => {
+      const isApproved = a.status === 'approved';
+      const cbHtml = isApproved
+        ? `<input type="checkbox" class="row-cb" disabled title="Approved applications cannot be deleted">`
+        : `<input type="checkbox" class="row-cb" data-id="${esc(a.id)}" ${checkedIds.has(a.id) ? 'checked' : ''} onchange="toggleRowCheck(this,'${esc(a.id)}')" onclick="event.stopPropagation()">`;
+      return `<tr class="app-row${a.id === selectedId ? ' selected' : ''}" onclick="selectApp('${esc(a.id)}')">
+        <td class="row-cb-cell">${cbHtml}</td>
         <td>
           <div class="app-name">${esc(a.full_name)}</div>
           <div class="app-email">${esc(a.email)}</div>
@@ -670,30 +811,33 @@
         <td>${esc(a.artist_name)}</td>
         <td>${esc(a.genre || 'N/A')}</td>
         <td>${fmtDate(a.created_at)}</td>
-        <td><span class="status-badge ${a.status}">${a.status}</span></td>
-      </tr>
-    `).join('');
+        <td>${statusBadgeHtml(a.status)}</td>
+      </tr>`;
+    }).join('');
 
     // Cards (mobile)
     const cardList = document.getElementById('cardList');
     cardList.innerHTML = apps.map(a => `
-      <div class="app-card${a.id === selectedId ? ' selected' : ''}" onclick="selectApp('${a.id}')">
+      <div class="app-card${a.id === selectedId ? ' selected' : ''}" onclick="selectApp('${esc(a.id)}')">
         <div class="card-top">
           <div>
             <div class="card-name">${esc(a.full_name)}</div>
             <div class="card-meta">${esc(a.artist_name)}${a.genre ? ' · ' + esc(a.genre) : ''}</div>
             <div class="card-meta">${esc(a.email)}</div>
           </div>
-          <span class="status-badge ${a.status}">${a.status}</span>
+          ${statusBadgeHtml(a.status)}
         </div>
         <div class="card-bottom">
           <span class="card-date">${fmtDate(a.created_at)}</span>
         </div>
       </div>
     `).join('');
+
+    updateSelectAllCb();
   }
 
   function renderPagination(page, total, count) {
+    totalCount = count || 0;
     const el = document.getElementById('pagination');
     if (total <= 1) { el.style.display = 'none'; return; }
     el.style.display = 'flex';
@@ -708,6 +852,8 @@
     el.classList.add('active');
     currentFilter = el.dataset.status;
     currentPage   = 1;
+    checkedIds.clear();
+    updateBulkBar();
     loadApplications();
   }
 
@@ -716,7 +862,191 @@
     const next = currentPage + dir;
     if (next < 1 || next > totalPages) return;
     currentPage = next;
+    checkedIds.clear();
+    updateBulkBar();
     loadApplications();
+  }
+
+  // ── Bulk select helpers ─────────────────────
+  function toggleRowCheck(cb, id) {
+    if (cb.checked) checkedIds.add(id);
+    else checkedIds.delete(id);
+    updateBulkBar();
+    updateSelectAllCb();
+  }
+
+  function toggleSelectAll(cb) {
+    const selectableCbs = document.querySelectorAll('#tableBody .row-cb:not(:disabled)');
+    selectableCbs.forEach(el => {
+      const id = el.dataset.id;
+      if (cb.checked) { checkedIds.add(id); el.checked = true; }
+      else { checkedIds.delete(id); el.checked = false; }
+    });
+    updateBulkBar();
+  }
+
+  function updateSelectAllCb() {
+    const cb = document.getElementById('selectAllCb');
+    if (!cb) return;
+    const selectableCbs = document.querySelectorAll('#tableBody .row-cb:not(:disabled)');
+    const total = selectableCbs.length;
+    const checked = [...selectableCbs].filter(el => el.checked).length;
+    cb.checked = total > 0 && checked === total;
+    cb.indeterminate = checked > 0 && checked < total;
+  }
+
+  function updateBulkBar() {
+    const bar = document.getElementById('bulkBar');
+    const countEl = document.getElementById('bulkCount');
+    const n = checkedIds.size;
+    if (n === 0) {
+      bar.classList.remove('show');
+    } else {
+      bar.classList.add('show');
+      countEl.textContent = `${n} selected`;
+    }
+    // Show "Select all N pending" when on pending tab and paginated
+    const link = document.getElementById('bulkSelectAllLink');
+    const isPending = currentFilter === 'pending';
+    const isPaginated = totalPages > 1;
+    if (isPending && isPaginated && counts['pending'] > 0) {
+      link.style.display = '';
+      link.textContent = `Select all ${counts['pending']} pending`;
+    } else {
+      link.style.display = 'none';
+    }
+  }
+
+  function clearSelection() {
+    checkedIds.clear();
+    document.querySelectorAll('#tableBody .row-cb').forEach(el => { el.checked = false; });
+    updateSelectAllCb();
+    updateBulkBar();
+  }
+
+  // ── Bulk delete dialog ───────────────────────
+  let _bulkDialogIds = [];
+
+  function openBulkDeleteDialog() {
+    _bulkDialogIds = [...checkedIds];
+    const n = _bulkDialogIds.length;
+    document.getElementById('dialogTitle').textContent = `Delete ${n} application${n !== 1 ? 's' : ''}?`;
+    document.getElementById('dialogBody').textContent = 'This permanently removes them. No emails are sent. This cannot be undone.';
+    const wrap = document.getElementById('dialogConfirmWrap');
+    const inp  = document.getElementById('dialogConfirmInput');
+    const btn  = document.getElementById('dialogDeleteBtn');
+    if (n >= 10) {
+      wrap.style.display = 'block';
+      inp.value = '';
+      btn.disabled = true;
+    } else {
+      wrap.style.display = 'none';
+      btn.disabled = false;
+    }
+    document.getElementById('bulkDialog').classList.add('open');
+    setTimeout(() => { (n >= 10 ? inp : document.getElementById('dialogCancel')).focus(); }, 50);
+  }
+
+  function closeBulkDialog() {
+    document.getElementById('bulkDialog').classList.remove('open');
+    document.getElementById('dialogConfirmInput').value = '';
+    document.getElementById('dialogDeleteBtn').disabled = false;
+  }
+
+  function onDialogBackdropClick(e) {
+    if (e.target === document.getElementById('bulkDialog')) closeBulkDialog();
+  }
+
+  function onDialogConfirmInput() {
+    const val = document.getElementById('dialogConfirmInput').value;
+    document.getElementById('dialogDeleteBtn').disabled = (val !== 'DELETE');
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('bulkDialog').classList.contains('open')) {
+      closeBulkDialog();
+    }
+  });
+
+  async function confirmBulkDelete() {
+    const ids = _bulkDialogIds;
+    if (!ids.length) return;
+    closeBulkDialog();
+    const token = window.getAuthToken();
+    let deleted = 0, skipped = 0;
+
+    // Send in batches of 100
+    const batches = [];
+    for (let i = 0; i < ids.length; i += 100) batches.push(ids.slice(i, i + 100));
+
+    try {
+      for (const batch of batches) {
+        const res = await fetch(`${API}/api/admin/applications/bulk-delete`, {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: batch }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Delete failed');
+        deleted += data.deleted || batch.length;
+        skipped += data.skipped_approved || 0;
+      }
+
+      // If open detail panel row was deleted, close it
+      if (selectedId && ids.includes(selectedId)) closeDetail();
+
+      checkedIds.clear();
+      updateBulkBar();
+      await Promise.all([loadCounts(), loadApplications()]);
+
+      let msg = `Deleted ${deleted} application${deleted !== 1 ? 's' : ''}`;
+      if (skipped) msg += ` (${skipped} approved skipped)`;
+      showToast(msg);
+    } catch (e) {
+      showToast(e.message || 'Delete failed', true);
+    }
+  }
+
+  // Select all pending across pages (max 500)
+  async function selectAllPending() {
+    const token = window.getAuthToken();
+    const pageSize = 100;
+    let page = 1, collected = [];
+    try {
+      while (collected.length < 500) {
+        const res = await fetch(`${API}/api/admin/applications?status=pending&page=${page}&limit=${pageSize}`, {
+          headers: { Authorization: 'Bearer ' + token }
+        });
+        const data = await res.json();
+        const apps = data.applications || [];
+        apps.forEach(a => { if (a.status !== 'approved') collected.push(a.id); });
+        if (collected.length >= (data.total || 0) || apps.length < pageSize) break;
+        page++;
+      }
+      collected.forEach(id => checkedIds.add(id));
+      // Re-sync checkboxes on current page
+      document.querySelectorAll('#tableBody .row-cb:not(:disabled)').forEach(el => {
+        if (checkedIds.has(el.dataset.id)) el.checked = true;
+      });
+      updateSelectAllCb();
+      updateBulkBar();
+    } catch (e) {
+      showToast('Could not load all pending IDs', true);
+    }
+  }
+
+  // ── Toast ────────────────────────────────────
+  function showToast(msg, isError) {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast' + (isError ? ' error' : '');
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.transition = 'opacity .3s';
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 350);
+    }, 3500);
   }
 
   // ── Select application ──────────────────────────
@@ -775,7 +1105,7 @@
     document.getElementById('detailContent').style.display     = 'flex';
 
     document.getElementById('detailHeading').textContent = a.artist_name;
-    document.getElementById('detailStatus').innerHTML    = `<span class="status-badge ${a.status}">${a.status}</span>`;
+    document.getElementById('detailStatus').innerHTML    = statusBadgeHtml(a.status);
 
     document.getElementById('dFullName').textContent    = a.full_name   || 'N/A';
     document.getElementById('dArtistName').textContent  = a.artist_name || 'N/A';
@@ -920,8 +1250,8 @@
     navigator.clipboard.writeText(code).then(() => {
       const btn = document.querySelector('.invite-code-row .btn-copy');
       const orig = btn.textContent;
-      btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = orig; }, 1500);
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
     });
   }
 
@@ -930,8 +1260,8 @@
     navigator.clipboard.writeText(link).then(() => {
       const btn = document.querySelector('.invite-link-row .btn-copy');
       const orig = btn.textContent;
-      btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = orig; }, 1500);
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
     });
   }
 
