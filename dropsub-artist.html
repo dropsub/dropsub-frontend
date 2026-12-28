@@ -127,14 +127,13 @@
     .folder-card:hover { border-color: #DFDDDA; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
     .fc-cover { height: 120px; background: #DFDDDA; position: relative; overflow: hidden; }
     .fc-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .fc-cover-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(14,14,14,.6) 100%); }
-    .fc-badge-group { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; align-items: flex-start; }
-    .fc-access-badge { font-size: .6rem; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; }
-    .badge-free         { background: rgba(74,222,128,.15); border: 1px solid rgba(74,222,128,.3); color: #4ade80; }
-    .badge-subscription { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); color: #0E0E0E; }
-    .badge-premium      { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
-    .badge-collab       { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; color: var(--accent-gold); }
-    .badge-locked { position: absolute; top: 10px; right: 10px; font-size: .95rem; }
+    .fc-badge-group { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; max-width: calc(100% - 64px); }
+    .fc-access-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .badge-free         { background: #50C878; color: #0E0E0E; }
+    .badge-subscription { background: #0E0E0E; color: #FFFFFF; }
+    .badge-premium      { background: #0E0E0E; color: #FFFFFF; }
+    .badge-collab       { background: #F0EEE9; color: #14532D; border: 1.5px solid #1F7A4A; }
+    .badge-locked { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: #F0EEE9; border: 1.5px solid #0E0E0E; display: flex; align-items: center; justify-content: center; }
     .fc-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .fc-name { font-size: .88rem; font-weight: 700; line-height: 1.6; }
     .fc-desc { font-size: .74rem; color: #5A5651; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -524,7 +523,7 @@
                      : f.access_type === 'subscription' ? 'Subscription'
                      : 'Premium';
 
-      var lockIcon = (f.access_status === 'locked') ? '<span class="badge-locked"><i data-lucide="lock"></i></span>' : '';
+      var lockIcon = (f.access_status === 'locked') ? '<span class="badge-locked" aria-label="Locked, subscription required"><i data-lucide="lock" style="width:18px;height:18px;stroke:#0E0E0E;"></i></span>' : '';
 
       var price = '';
       if (f.access_type === 'subscription' && f.sub_price)
@@ -550,7 +549,6 @@
       var collabBadge = f.is_collab ? '<span class="fc-access-badge badge-collab">COLLAB</span>' : '';
       return '<div class="folder-card" onclick="viewFolder(\'' + f.id + '\')">' +
         '<div class="fc-cover" style="' + coverStyle + '">' +
-          '<div class="fc-cover-overlay"></div>' +
           '<div class="fc-badge-group">' +
             '<span class="fc-access-badge ' + badgeCls + '">' + badgeLabel + '</span>' +
             collabBadge +
@@ -561,7 +559,7 @@
           '<div class="fc-name">' + f.name + '</div>' +
           (desc ? '<div class="fc-desc">' + desc + '</div>' : '') +
           '<div class="fc-meta">' +
-            (f.file_count ? '<div class="fc-meta-item"><i data-lucide="file"></i> <strong>' + f.file_count + '</strong> files</div>' : '') +
+            (f.file_count ? '<div class="fc-meta-item"><i data-lucide="file"></i> <strong>' + f.file_count + '</strong> ' + (f.file_count === 1 ? 'file' : 'files') + '</div>' : '') +
             (f.event_date ? '<div class="fc-meta-item"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + new Date(f.event_date).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + '</div>' : '') +
           '</div>' +
         '</div>' +

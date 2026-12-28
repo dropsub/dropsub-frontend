@@ -1304,7 +1304,7 @@
         '<div class="pinned-icon"><i data-lucide="' + iconName + '"></i></div>' +
         '<div>' +
           '<div class="pinned-name">' + (f.name || '') + '</div>' +
-          '<div class="pinned-meta">' + accessLabel + ' · ' + fileCount + ' files</div>' +
+          '<div class="pinned-meta">' + accessLabel + ' · ' + fileCount + (fileCount === 1 ? ' file' : ' files') + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
