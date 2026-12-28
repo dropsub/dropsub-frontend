@@ -924,7 +924,7 @@
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('3 new subscriber notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">RF</div>
+      <div class="user-avatar" id="navAvatar" data-shell="header-avatar" onclick="toggleUserMenu(event)">RF</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
           <div class="user-dropdown-name" id="dropdownName">Richard Frias</div>
@@ -967,19 +967,19 @@
     <!-- Artist mini profile -->
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">RF</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar" data-shell="artist-avatar">RF</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">Richard Frias</div>
-          <div class="artist-mini-role" id="sidebarRole">Artist Manager</div>
+          <div class="artist-mini-name" id="sidebarName" data-shell="artist-name">Richard Frias</div>
+          <div class="artist-mini-role" id="sidebarRole" data-shell="role">Artist Manager</div>
         </div>
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val gold" id="sidebarRevVal">N/A</div>
+          <div class="mini-stat-val gold" id="sidebarRevVal" data-shell="revenue-month">N/A</div>
           <div class="mini-stat-label">This month</div>
         </div>
         <div class="mini-stat" style="cursor:pointer" onclick="window.location.href='dropsub-artist-subscribers.html'">
-          <div class="mini-stat-val" id="sidebarSubsVal">N/A</div>
+          <div class="mini-stat-val" id="sidebarSubsVal" data-shell="subscribers">N/A</div>
           <div class="mini-stat-label">Subscribers</div>
         </div>
       </div>
@@ -987,14 +987,14 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item active" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="dropsBadge">0</span></a>
+    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="dropsBadge" data-badge="drops" style="display:none;"></span></a>
     <a class="nav-item" onclick="openUploadModal()"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">0</span></a>
+    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge" data-badge="subscribers" style="display:none;"></span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
     <a class="nav-item" href="dropsub-artist-analytics.html"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
-    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" style="display:none;"></span></a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" data-badge="payouts" style="display:none;"></span></a>
     <div class="nav-divider"></div>
     <div class="nav-section-label">Settings</div>
     <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
@@ -2671,24 +2671,8 @@
     var initials    = profileName.split(' ').filter(Boolean)
       .map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || '?';
 
-    var imgTag = avatarUrl
-      ? '<img src="' + avatarUrl + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="">'
-      : null;
-
-    var navAvatarEl     = document.getElementById('navAvatar');
-    var sidebarAvatarEl = document.getElementById('sidebarAvatar');
-    if (imgTag) {
-      navAvatarEl.innerHTML     = imgTag;
-      sidebarAvatarEl.innerHTML = imgTag;
-    } else {
-      navAvatarEl.textContent     = initials;
-      sidebarAvatarEl.textContent = initials;
-    }
-
     if (profileName) document.getElementById('dropdownName').textContent = profileName;
-    if (artistName)  document.getElementById('sidebarName').textContent  = artistName;
     if (email) document.getElementById('dropdownEmail').textContent = email;
-    if (role)  document.getElementById('sidebarRole').textContent   = role.charAt(0).toUpperCase() + role.slice(1);
 
     // Admin nav tab (visible to admins only)
     if (user.is_admin) {
@@ -2722,24 +2706,7 @@
       fetchDashboardStats();
       fetchTaxStatus();
       initQRCodes();
-      fetchPayoutBadge(artistId);
     }
-  }
-
-  function fetchPayoutBadge(id) {
-    var el = document.getElementById('navPayoutsBadge');
-    if (!el) return;
-    var tok = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
-    fetch('https://api.dropsub.com/api/artists/' + id + '/stripe-balance', {
-      headers: { 'Authorization': 'Bearer ' + tok }
-    })
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(d) {
-        if (!d || d.available == null) return;
-        el.textContent = '$' + (d.available / 100).toFixed(2);
-        el.style.display = '';
-      })
-      .catch(function() {});
   }
 
   function fetchDashboardStats() {
@@ -2759,14 +2726,8 @@
       document.getElementById('statRevValue').textContent = rev;
       var chartTotal = document.getElementById('chart-total-val');
       if (chartTotal) chartTotal.textContent = rev;
-      var sideRev = document.getElementById('sidebarRevVal');
-      if (sideRev) sideRev.textContent = rev;
       var subsCount = (s.subscribers || 0).toLocaleString();
       document.getElementById('statSubsValue').textContent = subsCount;
-      var sideSubs = document.getElementById('sidebarSubsVal');
-      if (sideSubs) sideSubs.textContent = subsCount;
-      var navSubs = document.getElementById('navSubsBadge');
-      if (navSubs) navSubs.textContent = subsCount;
 
       document.getElementById('statFilesValue').textContent = (s.file_count || 0).toLocaleString();
       var fc = data.folders ? data.folders.length : 0;
@@ -3093,5 +3054,7 @@
   }
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script src="dropsub-artist-shell.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function() { DropSubShell.init(); });</script>
 </body>
 </html>

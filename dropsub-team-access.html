@@ -303,7 +303,7 @@
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('No new notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">N/A</div>
+      <div class="user-avatar" id="navAvatar" data-shell="header-avatar" onclick="toggleUserMenu(event)">N/A</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
           <div class="user-dropdown-name" id="dropdownName">N/A</div>
@@ -339,40 +339,39 @@
   <div class="left-nav">
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">N/A</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar" data-shell="artist-avatar">N/A</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">N/A</div>
-          <div class="artist-mini-role" id="sidebarRole">Artist</div>
+          <div class="artist-mini-name" id="sidebarName" data-shell="artist-name">N/A</div>
+          <div class="artist-mini-role" id="sidebarRole" data-shell="role">Artist</div>
         </div>
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val blue" id="sidebarMemberCount">N/A</div>
-          <div class="mini-stat-label">Members</div>
+          <div class="mini-stat-val gold" id="sidebarRevVal" data-shell="revenue-month">N/A</div>
+          <div class="mini-stat-label">This month</div>
         </div>
-        <div class="mini-stat">
-          <div class="mini-stat-val" id="sidebarSlotsLeft">N/A</div>
-          <div class="mini-stat-label">Slots Left</div>
+        <div class="mini-stat" style="cursor:pointer" onclick="window.location.href='dropsub-artist-subscribers.html'">
+          <div class="mini-stat-val" id="sidebarSubsVal" data-shell="subscribers">N/A</div>
+          <div class="mini-stat-label">Subscribers</div>
         </div>
       </div>
     </div>
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops</a>
+    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge" data-badge="drops" style="display:none;"></span></a>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" href="dropsub-discover.html"><span class="nav-icon"><i data-lucide="search"></i></span>Discover</a>
-    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers</a>
+    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge" data-badge="subscribers" style="display:none;"></span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
     <a class="nav-item" href="dropsub-artist-analytics.html"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
-    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts</a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" data-badge="payouts" style="display:none;"></span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Settings</div>
     <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
-    <a class="nav-item active" href="dropsub-team-access.html"><span class="nav-icon"><i data-lucide="user-plus"></i></span>Team Access</a>
+    <a class="nav-item active" href="dropsub-team-access.html"><span class="nav-icon"><i data-lucide="users-2"></i></span>Team Access</a>
     <a class="nav-item" href="dropsub-account-settings.html"><span class="nav-icon"><i data-lucide="settings"></i></span>Settings</a>
 
     <div class="nav-divider"></div>
@@ -791,14 +790,9 @@
 
         var name  = user.full_name || user.name || user.username || '';
         var email = user.email || '';
-        var role  = user.role  || '';
-        var ini   = name.split(' ').filter(Boolean).map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || '?';
 
-        document.getElementById('navAvatar').textContent     = ini;
-        document.getElementById('sidebarAvatar').textContent = ini;
-        if (name)  { document.getElementById('dropdownName').textContent = name; document.getElementById('sidebarName').textContent = name; }
+        if (name)  document.getElementById('dropdownName').textContent  = name;
         if (email) document.getElementById('dropdownEmail').textContent = email;
-        if (role)  document.getElementById('sidebarRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
 
         var artist = user.artist;
         if (artist && artist.id) {
@@ -857,6 +851,7 @@
     document.getElementById('teamMobOverlay').classList.remove('open');
   }
 </script>
-<script>document.addEventListener('DOMContentLoaded', function() { if (typeof lucide !== 'undefined') lucide.createIcons(); });</script>
+<script src="dropsub-artist-shell.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();DropSubShell.init();});</script>
 </body>
 </html>

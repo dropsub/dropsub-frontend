@@ -359,7 +359,7 @@
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('3 new subscriber notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
     <div class="user-menu-wrap">
-      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">RF</div>
+      <div class="user-avatar" id="navAvatar" data-shell="header-avatar" onclick="toggleUserMenu(event)">RF</div>
       <div class="user-dropdown" id="userDropdown">
         <div class="user-dropdown-header">
           <div class="user-dropdown-name" id="dropdownName">Richard Frias</div>
@@ -395,19 +395,19 @@
   <div class="left-nav">
     <div class="artist-mini">
       <div class="artist-mini-top">
-        <div class="artist-mini-avatar" id="sidebarAvatar">RF</div>
+        <div class="artist-mini-avatar" id="sidebarAvatar" data-shell="artist-avatar">RF</div>
         <div>
-          <div class="artist-mini-name" id="sidebarName">Richard Frias</div>
-          <div class="artist-mini-role" id="sidebarRole">Artist Manager</div>
+          <div class="artist-mini-name" id="sidebarName" data-shell="artist-name">Richard Frias</div>
+          <div class="artist-mini-role" id="sidebarRole" data-shell="role">Artist Manager</div>
         </div>
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val gold" id="sidebarRevenue">N/A</div>
+          <div class="mini-stat-val gold" id="sidebarRevenue" data-shell="revenue-month">N/A</div>
           <div class="mini-stat-label">This month</div>
         </div>
         <div class="mini-stat">
-          <div class="mini-stat-val" id="sidebarSubs">N/A</div>
+          <div class="mini-stat-val" id="sidebarSubs" data-shell="subscribers">N/A</div>
           <div class="mini-stat-label">Subscribers</div>
         </div>
       </div>
@@ -415,14 +415,14 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
-    <a class="nav-item" href="dropsub-artist-dashboard.html#upload"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
-    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">N/A</span></a>
+    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge" data-badge="drops" style="display:none;"></span></a>
+    <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
+    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge" data-badge="subscribers" style="display:none;"></span></a>
 
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
     <a class="nav-item active"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
-    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" style="display:none;"></span></a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" data-badge="payouts" style="display:none;"></span></a>
     <div class="nav-divider"></div>
     <div class="nav-section-label">Settings</div>
     <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
@@ -683,21 +683,6 @@
     return localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
   }
 
-  function fetchPayoutBadge(id) {
-    var el = document.getElementById('navPayoutsBadge');
-    if (!el) return;
-    fetch('https://api.dropsub.com/api/artists/' + id + '/stripe-balance', {
-      headers: { 'Authorization': 'Bearer ' + token() }
-    })
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(d) {
-        if (!d || d.available == null) return;
-        el.textContent = '$' + (d.available / 100).toFixed(2);
-        el.style.display = '';
-      })
-      .catch(function() {});
-  }
-
   // ── Date range selector ──────────────────────────────────────
   function setRange(range) {
     currentRange = range;
@@ -720,10 +705,7 @@
       card('Storage Used',        '<i data-lucide="hard-drive"></i>',  fmtBytes(s.total_bytes),                             '',     '', '', 'storageStatCard', '<div id="storageStatTierLine" style="font-size:.68rem;margin-top:3px;"></div>');
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
-    // Sidebar
-    document.getElementById('sidebarRevenue').textContent   = fmtCurrency(s.total_revenue);
-    document.getElementById('sidebarSubs').textContent      = fmtNum(s.active_subscribers);
-    document.getElementById('navSubsBadge').textContent     = fmtNum(s.active_subscribers);
+    // Sidebar stats handled by dropsub-artist-shell.js
   }
 
   function card(label, icon, value, colorClass, delta, deltaClass, cardId, extra) {
@@ -1184,8 +1166,6 @@
         renderFolders(folders);
         renderActivity(activity);
 
-        // Wire sidebar Drops badge to active-only folder count
-        fetchActiveFolderCount();
       })
       .catch(function() {
         renderStats({});
@@ -1227,20 +1207,8 @@
         var avatarUrl = (user.artist && user.artist.avatar_url) || user.avatar_url || '';
         var imgTag = '<img src="' + avatarUrl + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
 
-        if (avatarUrl) {
-          document.getElementById('navAvatar').innerHTML     = imgTag;
-          document.getElementById('sidebarAvatar').innerHTML = imgTag;
-        } else {
-          document.getElementById('navAvatar').textContent     = initials;
-          document.getElementById('sidebarAvatar').textContent = initials;
-        }
-        if (name)  {
-          document.getElementById('dropdownName').textContent = name;
-          document.getElementById('sidebarName').textContent  = name;
-        }
+        if (name)  document.getElementById('dropdownName').textContent = name;
         if (email) document.getElementById('dropdownEmail').textContent = email;
-        if (role)  document.getElementById('sidebarRole').textContent =
-          role.charAt(0).toUpperCase() + role.slice(1);
 
         // Admin nav links (visible to admins only)
         if (user.is_admin) {
@@ -1272,22 +1240,9 @@
         if (window._artistId) {
           loadAnalytics(currentRange);
           loadStorageTier();
-          fetchPayoutBadge(window._artistId);
         }
       })
       .catch(function() {});
-  }
-
-  function fetchActiveFolderCount() {
-    var id  = window._artistId || window._currentArtistId; if (!id) return;
-    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
-    fetch('https://api.dropsub.com/api/artists/' + id + '/folders', {
-      headers: { 'Authorization': 'Bearer ' + tok }
-    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d) return;
-      var el = document.getElementById('navFoldersBadge');
-      if (el) el.textContent = (Array.isArray(d) ? d.length : (d.total || 0)).toLocaleString();
-    }).catch(function(){});
   }
 
   // ── Init ─────────────────────────────────────────────────────
@@ -1303,5 +1258,7 @@
   }
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script src="dropsub-artist-shell.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function() { DropSubShell.init(); });</script>
 </body>
 </html>
