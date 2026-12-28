@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DropSub | Drops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --black:     #0E0E0E;
+      --emerald:   #50C878;
+      --gray:      #DFDDDA;
+      --cream:     #F0EEE9;
+      --dark-gray: #2B2B2B;
+      --muted:     #5A5651;
+      --bg-sidebar:  #F0EEE9;
+      --accent-gold: #0E0E0E;
+      --success:     #1F7A4A;
+      --error:       #ff4f6a;
+    }
+
+    html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ── TOP NAV ─────────────────────────────────── */
+    .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
+    .topnav-left { display: flex; align-items: center; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem; text-decoration: none; color: #FFFFFF; }
+    .nav-tabs { display: flex; gap: 2px; }
+    .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .8rem; font-weight: 500; color: #FFFFFF; cursor: pointer; transition: all .15s; text-decoration: none; }
+    .nav-tab:hover { background: rgba(255,255,255,.12); color: #50C878; }
+    .nav-tab.active { background: #FFFFFF; color: #0E0E0E; }
+    .topnav-right { display: flex; align-items: center; gap: 10px; }
+    .notif-btn { display: flex; align-items: center; justify-content: center; font-size: .85rem; cursor: pointer; position: relative; color: #FFFFFF; }
+    .notif-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; background: #ff4f6a; border-radius: 50%; border: 1px solid #0E0E0E; }
+    .user-menu-wrap { position: relative; }
+    .user-avatar { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2B2B2B; background: #2B2B2B; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 700; cursor: pointer; color: #FFFFFF; }
+    .user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; min-width: 200px; box-shadow: 0 12px 40px rgba(0,0,0,.5); z-index: 100; overflow: hidden; animation: dropdownIn .15s cubic-bezier(.22,1,.36,1); }
+    .user-dropdown.open { display: block; }
+    @keyframes dropdownIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+    .user-dropdown-header { padding: 14px 16px 10px; border-bottom: 1px solid #DFDDDA; }
+    .user-dropdown-name { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
+    .user-dropdown-email { font-size: .72rem; color: #5A5651; margin-top: 2px; }
+    .user-dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: .82rem; color: #5A5651; cursor: pointer; transition: background .12s; }
+    .user-dropdown-item:hover { background: #2B2B2B; color: #fff; }
+    .user-dropdown-item .dd-icon { font-size: .9rem; width: 18px; text-align: center; flex-shrink: 0; }
+    .user-dropdown-divider { height: 1px; background: #DFDDDA; margin: 4px 0; }
+    .user-dropdown-item.signout { color: var(--error); }
+    .user-dropdown-item.signout:hover { background: rgba(255,79,106,.08); }
+
+    /* ── CTA BAR ─────────────────────────────────── */
+    .upload-cta-bar { background: #DFDDDA; border-bottom: 1px solid rgba(43,43,43,0.2); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 12px; }
+    .upload-cta-left { display: flex; align-items: center; gap: 12px; }
+    .upload-cta-icon { width: 36px; height: 36px; border-radius: 10px; background: #0E0E0E; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .upload-cta-text { font-size: .82rem; color: #5A5651; }
+    .upload-cta-text strong { color: #0E0E0E; }
+    .upload-cta-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-cta-ghost { display: flex; align-items: center; gap: 7px; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 20px; padding: 7px 14px; font-size: .78rem; font-weight: 600; color: #5A5651; cursor: pointer; transition: all .15s; text-decoration: none; }
+    .btn-cta-ghost:hover { border-color: #0E0E0E; color: #0E0E0E; }
+    .btn-upload-now { display: flex; align-items: center; gap: 7px; background: #0E0E0E; border: none; border-radius: 20px; padding: 8px 16px; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
+    .btn-upload-now:hover { opacity: .88; }
+
+    /* ── APP SHELL ───────────────────────────────── */
+    .app-shell { flex: 1; display: flex; overflow: hidden; }
+
+    /* ── LEFT NAV ────────────────────────────────── */
+    .left-nav { width: 220px; background: var(--bg-sidebar); border-right: 1px solid #DFDDDA; display: flex; flex-direction: column; padding: 16px 0; flex-shrink: 0; overflow-y: auto; }
+    .left-nav::-webkit-scrollbar { width: 0; }
+    .nav-section-label { font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; padding: 12px 16px 6px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; cursor: pointer; transition: all .15s; font-size: .83rem; font-weight: 500; color: #5A5651; margin: 1px 8px; border-radius: 8px; text-decoration: none; }
+    .nav-item:hover { background: #2B2B2B; color: #fff; }
+    .nav-item.active { background: #DFDDDA; color: #0E0E0E; }
+    .nav-item.active .nav-icon { color: #0E0E0E; }
+    .nav-icon { font-size: .95rem; width: 18px; text-align: center; flex-shrink: 0; }
+    .nav-badge { margin-left: auto; background: #0E0E0E; color: #fff; font-size: .6rem; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+    .nav-badge.gold { background: var(--accent-gold); color: #F0EEE9; }
+    .nav-divider { height: 1px; background: #DFDDDA; margin: 8px 16px; }
+    .artist-mini { margin: 0 8px 8px; padding: 12px; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 10px; }
+    .artist-mini-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .artist-mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: #DFDDDA; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; border: 2px solid #0E0E0E; flex-shrink: 0; }
+    .artist-mini-name { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
+    .artist-mini-role { font-size: .68rem; color: #5A5651; }
+    .artist-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-stat { text-align: center; }
+    .mini-stat-val { font-size: .85rem; font-weight: 700; color: #0E0E0E; }
+    .mini-stat-val.gold { color: #0E0E0E; }
+    .mini-stat-label { font-size: .6rem; color: #5A5651; }
+
+    /* ── MAIN ────────────────────────────────────── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .content-scroll { flex: 1; overflow-y: auto; padding: 20px; }
+    .content-scroll::-webkit-scrollbar { width: 6px; }
+    .content-scroll::-webkit-scrollbar-track { background: transparent; }
+    .content-scroll::-webkit-scrollbar-thumb { background: #DFDDDA; border-radius: 3px; }
+
+    /* ── PAGE HEADER ─────────────────────────────── */
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .page-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .page-sub { font-size: .78rem; color: #5A5651; margin-top: 3px; }
+
+    /* ── TOTAL CARD ──────────────────────────────── */
+    .total-card { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .total-card-icon { width: 40px; height: 40px; border-radius: 10px; background: #0E0E0E; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+    .total-card-label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5A5651; }
+    .total-card-val { font-size: 1.6rem; font-weight: 700; color: #0E0E0E; line-height: 1; margin-top: 2px; }
+
+    /* ── TOOLBAR ─────────────────────────────────── */
+    .sub-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 200px; position: relative; }
+    .search-wrap input { width: 100%; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 8px; padding: 8px 12px 8px 34px; font-size: .82rem; color: #0E0E0E; outline: none; transition: border-color .15s; }
+    .search-wrap input::placeholder { color: #5A5651; }
+    .search-wrap input:focus { border-color: #0E0E0E; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #5A5651; pointer-events: none; display: flex; }
+    .filter-select { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 8px; padding: 8px 12px; font-size: .82rem; color: #0E0E0E; outline: none; cursor: pointer; transition: border-color .15s; }
+    .filter-select:focus { border-color: #0E0E0E; }
+
+    /* ── PANEL ───────────────────────────────────── */
+    .panel { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; overflow: hidden; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(43,43,43,.2); }
+    .panel-title { font-size: .88rem; font-weight: 700; color: #0E0E0E; }
+
+    /* ── SUBSCRIBER TABLE ────────────────────────── */
+    .sub-table { width: 100%; border-collapse: collapse; }
+    .sub-table th { padding: 9px 16px; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid rgba(43,43,43,.2); }
+    .sub-table td { padding: 11px 16px; font-size: .81rem; vertical-align: middle; border-bottom: 1px solid rgba(43,43,43,.15); }
+    .sub-table tbody tr { transition: background .12s; }
+    .sub-table tbody tr:hover { background: #F0EEE9; }
+    .sub-table tbody tr:last-child td { border-bottom: none; }
+
+    .sub-ident { display: flex; align-items: center; gap: 10px; }
+    .sub-avatar { width: 32px; height: 32px; border-radius: 50%; background: #2B2B2B; display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 700; color: #fff; flex-shrink: 0; overflow: hidden; }
+    .sub-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .sub-name { font-weight: 600; color: #0E0E0E; font-size: .82rem; }
+    .sub-username { font-size: .68rem; color: #5A5651; }
+
+    /* ── ACCESS BADGES ───────────────────────────── */
+    .access-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .05em; }
+    .access-badge.sub     { background: #0E0E0E; color: #FFFFFF; }
+    .access-badge.free    { background: #50C878; color: #0E0E0E; }
+    .access-badge.premium { background: #50C878; color: #0E0E0E; }
+
+    /* ── STATUS PILLS ────────────────────────────── */
+    .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+    .status-pill.active   { background: rgba(80,200,120,0.18); border: 1.5px solid #1F7A4A; color: #14532D; }
+    .status-pill.cancelled { background: #DFDDDA; border: 1.5px dashed #5A5651; color: #5A5651; }
+    .status-pill.past-due { background: rgba(255,79,106,.12); border: 1.5px solid #ff4f6a; color: #cc2a3c; }
+    .status-pill.expired  { background: #DFDDDA; border: 1.5px dashed #5A5651; color: #5A5651; }
+
+    /* ── LOAD MORE ───────────────────────────────── */
+    .load-more-wrap { padding: 16px; text-align: center; }
+    .load-more-btn { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 8px; padding: 9px 24px; font-size: .82rem; font-weight: 600; color: #5A5651; cursor: pointer; transition: all .15s; font-family: inherit; }
+    .load-more-btn:hover { border-color: #0E0E0E; color: #0E0E0E; }
+
+    /* ── EMPTY STATE ─────────────────────────────── */
+    .empty-state { padding: 56px 32px; text-align: center; }
+    .empty-icon { width: 56px; height: 56px; background: #DFDDDA; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #5A5651; }
+    .empty-title { font-size: .95rem; font-weight: 700; color: #0E0E0E; margin-bottom: 6px; }
+    .empty-sub { font-size: .8rem; color: #5A5651; line-height: 1.6; margin-bottom: 20px; max-width: 320px; margin-left: auto; margin-right: auto; }
+    .empty-link { display: inline-flex; align-items: center; gap: 7px; background: #0E0E0E; border: none; border-radius: 20px; padding: 9px 20px; font-size: .82rem; font-weight: 700; color: #fff; cursor: pointer; text-decoration: none; transition: opacity .15s; font-family: inherit; }
+    .empty-link:hover { opacity: .88; }
+
+    /* ── SKELETON ────────────────────────────────── */
+    .skel-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(43,43,43,.15); }
+    .skel-circle { width: 32px; height: 32px; border-radius: 50%; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; flex-shrink: 0; }
+    .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .skel-line-a { height: 10px; border-radius: 3px; width: 60%; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; }
+    .skel-line-b { height: 8px; border-radius: 3px; width: 35%; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; animation-delay: .1s; }
+    .skel-pill { height: 20px; width: 72px; border-radius: 20px; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; }
+    @keyframes shimmer { 0%,100% { opacity:.4; } 50% { opacity:.9; } }
+
+    /* ── TOAST ───────────────────────────────────── */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #2B2B2B; border-radius: 24px; padding: 9px 18px; font-size: .81rem; color: #FFFFFF; font-weight: 500; opacity: 0; transition: all .25s; z-index: 400; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── MOBILE NAV TOGGLE ───────────────────────── */
+    .mob-nav-toggle { display: none; background: none; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+
+    @media (max-width: 768px) {
+      html, body { height: auto; overflow: auto; }
+      .topnav { padding: 0 12px; }
+      .nav-tabs { display: none; }
+      .mob-nav-toggle { display: flex; }
+      .upload-cta-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 14px; }
+      .upload-cta-right { width: 100%; display: flex; gap: 8px; }
+      .btn-cta-ghost, .btn-upload-now { flex: 1; justify-content: center; min-height: 44px; }
+      .app-shell { flex-direction: column; overflow: visible; height: auto; }
+      .left-nav { position: fixed; top: 0; left: -240px; height: 100vh; width: 240px; z-index: 200; transition: left .25s ease; overflow-y: auto; }
+      .left-nav.mob-open { left: 0; }
+      .mob-nav-overlay { display: none; position: fixed; inset: 0; z-index: 199; background: rgba(0,0,0,.5); }
+      .mob-nav-overlay.open { display: block; }
+      .main { flex: 1; overflow: visible; }
+      .content-scroll { overflow: visible; padding: 14px; }
+      .sub-toolbar { flex-direction: column; align-items: stretch; }
+      .search-wrap { min-width: unset; }
+    }
+    /* ── DROPS PAGE HEADER ──────────────────────────── */
+    .drops-page-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+    .drops-page-title-wrap { display:flex; align-items:center; gap:10px; }
+    .drops-page-title { font-size:1.4rem; font-weight:800; color:#0E0E0E; letter-spacing:-.02em; }
+    .drops-count-badge { font-size:.7rem; font-weight:700; color:#FFFFFF; background:#0E0E0E; padding:2px 9px; border-radius:10px; }
+    .drops-page-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+    /* ── PANEL ──────────────────────────────────────── */
+    .panel { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:12px; overflow:hidden; }
+
+    /* ── DROPS VIEW TABS ────────────────────────────── */
+    .drops-top-row { display:flex; align-items:center; padding:10px 16px 0; }
+    .drops-view-tabs { display:flex; gap:2px; }
+    .dvt-tab { padding:4px 13px; border-radius:6px; font-size:.78rem; font-weight:600; color:#5A5651; cursor:pointer; transition:all .15s; border:none; background:none; font-family:inherit; }
+    .dvt-tab:hover { color:#fff; background:#2B2B2B; }
+    .dvt-tab.active { background:#DFDDDA; color:#0E0E0E; border:1px solid #DFDDDA; }
+
+    /* ── CONTROLS ROW ───────────────────────────────── */
+    .drops-controls { display:flex; align-items:center; gap:8px; padding:10px 16px 12px; border-bottom:1px solid #DFDDDA; flex-wrap:wrap; }
+    .search-wrap { position:relative; }
+    .search-wrap input[type=search] { background:#F0EEE9; border:1.5px solid #5A5651; border-radius:8px; color:#0E0E0E; font-family:inherit; font-size:.82rem; padding:7px 10px 7px 30px; outline:none; width:200px; transition:border-color .15s; }
+    .search-wrap input[type=search]:focus { border-color:#0E0E0E; outline:3px solid #50C878; outline-offset:1px; }
+    .search-wrap input[type=search]::-webkit-search-cancel-button { display:none; }
+    .search-icon-abs { position:absolute; left:9px; top:50%; transform:translateY(-50%); color:#5A5651; pointer-events:none; width:14px; height:14px; }
+    .drops-filter-select { background:#F0EEE9; border:1.5px solid #5A5651; border-radius:8px; color:#0E0E0E; font-family:inherit; font-size:.82rem; padding:7px 28px 7px 10px; outline:none; cursor:pointer; transition:border-color .15s; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E0E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; background-color:#F0EEE9; }
+    .drops-filter-select:focus { border-color:#0E0E0E; outline:3px solid #50C878; outline-offset:1px; }
+    .drops-filter-select option { background:#F0EEE9; color:#0E0E0E; }
+
+    /* ── PAGINATION ROW ─────────────────────────────── */
+    .pagination-row { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-top:1px solid #DFDDDA; gap:10px; flex-wrap:wrap; }
+    .pagination-info { font-size:.75rem; color:#5A5651; }
+    .pagination-controls { display:flex; align-items:center; gap:2px; }
+    .page-btn { padding:5px 11px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:6px; font-size:.78rem; font-weight:600; cursor:pointer; color:#5A5651; font-family:inherit; transition:all .15s; }
+    .page-btn:hover:not(:disabled) { background:#2B2B2B; color:#fff; border-color:#2B2B2B; }
+    .page-btn:disabled { opacity:.4; cursor:default; }
+    .page-num-btn { padding:5px 9px; background:none; border:1px solid transparent; border-radius:6px; font-size:.78rem; font-weight:600; cursor:pointer; color:#5A5651; font-family:inherit; transition:all .15s; }
+    .page-num-btn.active { background:#0E0E0E; color:#fff; border-color:#0E0E0E; }
+    .page-num-btn:hover:not(.active) { background:#DFDDDA; color:#0E0E0E; }
+    .page-size-select { background:#F0EEE9; border:1px solid #DFDDDA; border-radius:6px; font-size:.78rem; color:#0E0E0E; padding:5px 8px; font-family:inherit; cursor:pointer; outline:none; }
+
+    /* ── BULK BAR ───────────────────────────────────── */
+    .bulk-bar { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0E0E0E; color:#fff; border-radius:12px; padding:10px 18px; display:none; align-items:center; gap:12px; z-index:150; box-shadow:0 8px 32px rgba(0,0,0,.35); font-size:.82rem; white-space:nowrap; }
+    .bulk-bar.show { display:flex; }
+    .bulk-count { font-weight:700; }
+    .bulk-action-btn { padding:6px 14px; background:#2B2B2B; border:1px solid #5A5651; border-radius:6px; color:#fff; font-family:inherit; font-size:.78rem; font-weight:600; cursor:pointer; transition:all .15s; }
+    .bulk-action-btn:hover { background:#DFDDDA; color:#0E0E0E; border-color:#DFDDDA; }
+    .bulk-action-btn.danger { border-color:rgba(239,68,68,.5); color:#f87171; }
+    .bulk-action-btn.danger:hover { background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.5); color:#ef4444; }
+    .bulk-cancel { background:none; border:none; color:#5A5651; font-family:inherit; font-size:.78rem; cursor:pointer; padding:4px 8px; transition:color .15s; }
+    .bulk-cancel:hover { color:#fff; }
+
+    /* ── PAGE ACTIONS BUTTONS ───────────────────────── */
+    .dtb-btn { display:flex; align-items:center; gap:6px; padding:6px 14px; border-radius:7px; background:#DFDDDA; border:1px solid #DFDDDA; color:#5A5651; font-size:.78rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; letter-spacing:.04em; }
+    .dtb-btn:hover { background:#2B2B2B; border-color:#0E0E0E; color:#fff; }
+    .panel-btn { display:flex; align-items:center; gap:5px; background:#0E0E0E; border:1px solid #2B2B2B; border-radius:6px; padding:5px 10px; font-size:.73rem; font-weight:600; color:#FFFFFF; cursor:pointer; transition:all .15s; font-family:inherit; }
+    .panel-btn.primary { background:#0E0E0E; border-color:transparent; color:#fff; padding:7px 16px; font-size:.8rem; }
+    .panel-btn.primary:hover { opacity:.85; }
+
+    /* ── FOLDER TABLE ───────────────────────────────── */
+    .table-scroll { overflow-x:auto; }
+    .folder-table { width:100%; border-collapse:collapse; table-layout:fixed; min-width:860px; }
+    .folder-table th { padding:9px 14px; text-align:left; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#5A5651; border-bottom:1px solid #DFDDDA; background:#DFDDDA; }
+    .folder-table td { padding:10px 14px; font-size:.81rem; vertical-align:middle; border-bottom:1px solid rgba(43,43,43,.35); }
+    .folder-table tbody tr { cursor:pointer; transition:background .12s; }
+    .folder-table tbody tr:hover { background:#F0EEE9; }
+    .folder-table tbody tr.row-selected { background:rgba(80,200,120,.08); }
+    .folder-table input[type=checkbox] { width:15px; height:15px; cursor:pointer; accent-color:#0E0E0E; }
+    .folder-name-cell { display:flex; align-items:center; gap:10px; }
+    .folder-icon { font-size:1.1rem; flex-shrink:0; }
+    .folder-name { font-weight:600; color:#0E0E0E; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px; }
+    .folder-meta { font-size:.68rem; color:#5A5651; }
+    .access-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:20px; font-size:.65rem; font-weight:700; letter-spacing:.05em; }
+    .access-badge.sub { background:#0E0E0E; color:#FFFFFF; }
+    .access-badge.free { background:#50C878; color:#0E0E0E; }
+    .access-badge.premium { background:#50C878; color:#0E0E0E; }
+    .collab-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:20px; background:rgba(80,200,120,.35); border:1px solid #0E0E0E; color:#0E0E0E; font-size:.62rem; font-weight:700; letter-spacing:.06em; pointer-events:none; flex-shrink:0; }
+    .privacy-toggle-btn { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:20px; font-size:.65rem; font-weight:700; border:1px solid; cursor:pointer; transition:all .18s; white-space:nowrap; font-family:inherit; letter-spacing:.04em; }
+    .privacy-toggle-btn.pub { background:rgba(80,200,120,.18); border:1.5px solid #1F7A4A; color:#14532D; }
+    .privacy-toggle-btn.pub:hover { background:rgba(80,200,120,.28); }
+    .privacy-toggle-btn.priv { background:transparent; border:1.5px solid #0E0E0E; color:#0E0E0E; }
+    .privacy-toggle-btn.priv:hover { background:rgba(14,14,14,.08); }
+    .fol-btn { width:26px; height:26px; border-radius:6px; background:#0E0E0E; border:1px solid #2B2B2B; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:.72rem; cursor:pointer; transition:all .15s; }
+    .fol-btn:hover { background:#2B2B2B; }
+    .share-link-btn { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:none; padding:0; color:#2B2B2B; cursor:pointer; border-radius:8px; transition:background .15s,color .15s; flex-shrink:0; }
+    .share-link-btn:hover { background:rgba(14,14,14,.08); color:#0E0E0E; }
+    .revenue-cell { font-size:.82rem; font-weight:700; color:#0E0E0E; }
+    .subs-cell { font-size:.82rem; color:#5A5651; }
+
+    /* ── MORE MENU ──────────────────────────────────── */
+    .more-menu { position:fixed; z-index:220; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:10px; padding:4px; min-width:190px; box-shadow:0 8px 32px rgba(0,0,0,.45); display:none; }
+    .more-menu.open { display:block; animation:dropdownIn .15s cubic-bezier(.22,1,.36,1); }
+    .more-menu-item { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:7px; font-size:.82rem; color:#5A5651; cursor:pointer; transition:background .1s; }
+    .more-menu-item:hover { background:#2B2B2B; color:#fff; }
+    .more-menu-item.danger { color:#f87171; }
+    .more-menu-item.danger:hover { background:rgba(239,68,68,.1); color:#ef4444; }
+    .more-menu-sep { height:1px; background:#DFDDDA; margin:4px 0; }
+
+    /* ── CONFIRM DIALOG ─────────────────────────────── */
+    .confirm-overlay { display:none; position:fixed; inset:0; z-index:250; background:rgba(14,14,14,.85); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px; }
+    .confirm-overlay.open { display:flex; }
+    .confirm-dialog { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:16px; padding:28px 28px 22px; max-width:400px; width:100%; box-shadow:0 32px 80px rgba(0,0,0,.5); animation:modalIn .3s cubic-bezier(.22,1,.36,1); }
+    .confirm-icon { font-size:2rem; margin-bottom:12px; }
+    .confirm-title { font-size:1rem; font-weight:700; margin-bottom:8px; }
+    .confirm-desc { font-size:.83rem; color:#5A5651; margin-bottom:22px; line-height:1.6; }
+    .confirm-actions { display:flex; gap:10px; justify-content:flex-end; }
+    .confirm-btn { padding:8px 18px; border-radius:8px; font-family:inherit; font-size:.83rem; font-weight:600; cursor:pointer; transition:all .15s; border:none; }
+    .confirm-btn.cancel { background:#DFDDDA; border:1px solid #DFDDDA; color:#5A5651; }
+    .confirm-btn.cancel:hover { color:#0E0E0E; }
+    .confirm-btn.danger { background:#ef4444; color:#fff; }
+    .confirm-btn.danger:hover { background:#dc2626; }
+
+    /* ── SKELETON ROWS ──────────────────────────────── */
+    .skel-cell { display:inline-block; background:#2B2B2B; border-radius:4px; opacity:.18; animation:skelPulse 1.4s ease-in-out infinite; }
+    @keyframes skelPulse { 0%,100% { opacity:.18; } 50% { opacity:.08; } }
+
+    /* ── RESPONSIVE COLUMN HIDING ───────────────────── */
+    @media (max-width:1400px) { .folder-table th:nth-child(4), .folder-table td:nth-child(4) { display:none; } }
+    @media (max-width:1100px) { .folder-table th:nth-child(5), .folder-table td:nth-child(5) { display:none; } }
+
+    /* ── DRAG REORDER ───────────────────────────────── */
+    .folder-table tbody tr.drag-over { outline:2px solid #50C878; }
+    .drag-handle { cursor:grab; color:#5A5651; padding:0 4px; }
+
+    /* ── MODAL SHARED ───────────────────────────────── */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:500; align-items:center; justify-content:center; }
+    .modal-box { background:#F0EEE9; border-radius:16px; padding:28px; max-width:420px; width:92%; box-shadow:0 12px 40px rgba(0,0,0,.3); }
+    .form-label { display:block; font-size:.74rem; font-weight:700; color:#5A5651; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4px; }
+    .form-input { display:block; width:100%; box-sizing:border-box; background:#fff; border:1.5px solid #DFDDDA; border-radius:8px; padding:9px 12px; font-size:.88rem; color:#0E0E0E; font-family:inherit; outline:none; transition:border-color .15s; }
+    .form-input:focus { border-color:#0E0E0E; }
+    .tier-opt { padding:6px 14px; border-radius:7px; background:#DFDDDA; border:1.5px solid #DFDDDA; color:#5A5651; font-size:.78rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all .15s; }
+    .tier-opt.active { background:#0E0E0E; color:#fff; border-color:#0E0E0E; }
+    .tier-opt:hover:not(.active) { border-color:#0E0E0E; color:#0E0E0E; }
+
+    /* ── MORE MENU INLINE STYLES ────────────────────── */
+    .more-menu button { display:block; width:100%; padding:8px 14px; background:none; border:none; text-align:left; font-size:.83rem; color:#0E0E0E; cursor:pointer; font-family:inherit; border-radius:6px; transition:background .12s; }
+    .more-menu button:hover { background:#DFDDDA; }
+    .more-menu button.danger { color:#dc2626; }
+    .more-menu button.danger:hover { background:rgba(220,38,38,.08); }
+
+    /* ── MODERATORS ─────────────────────────────────── */
+    .mod-row { display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-bottom:1px solid #DFDDDA; font-size:.83rem; color:#0E0E0E; }
+    .mod-remove-btn { padding:4px 10px; border-radius:6px; border:1px solid #DFDDDA; background:#DFDDDA; color:#5A5651; font-size:.74rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; }
+    .mod-remove-btn:hover { background:#0E0E0E; color:#fff; border-color:#0E0E0E; }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .drops-controls { flex-direction:column; align-items:stretch; }
+      .search-wrap, .search-wrap input[type=search] { width:100%; }
+      .drops-filter-select { width:100%; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<script src="dropsub-auth.js"></script>
+<script src="dropsub-notifications.js"></script>
+<script>
+  (function() {
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    if (!token) { window.location.replace('dropsub-login.html'); }
+  })();
+</script>
+
+<div class="mob-nav-overlay" id="dropsMobOverlay" onclick="closeMobNav()"></div>
+
+<!-- ── TOP NAV ──────────────────────────────────── -->
+<div class="topnav">
+  <div class="topnav-left">
+    <button class="mob-nav-toggle" onclick="toggleMobNav()" aria-label="Menu">&#9776;</button>
+    <a class="logo" href="dropsub-landing.html">
+      <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;">
+        <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;">
+      </span>
+    </a>
+    <div class="nav-tabs">
+      <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>
+      <a class="nav-tab" href="dropsub-discover.html">Discover</a>
+      <a class="nav-tab active" href="dropsub-artist-dashboard.html">Dashboard</a>
+    </div>
+  </div>
+  <div class="topnav-right">
+    <div class="notif-btn"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
+    <div class="user-menu-wrap">
+      <div class="user-avatar" id="navAvatar" onclick="toggleUserMenu(event)">RF</div>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="user-dropdown-header">
+          <div class="user-dropdown-name" id="dropdownName">Loading...</div>
+          <div class="user-dropdown-email" id="dropdownEmail"></div>
+        </div>
+        <div class="user-dropdown-item" onclick="window.location.href='dropsub-artist-profile.html';closeUserMenu()"><span class="dd-icon"><i data-lucide="mic"></i></span>Artist Profile</div>
+        <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html';closeUserMenu()"><span class="dd-icon"><i data-lucide="settings"></i></span>Settings</div>
+        <div class="user-dropdown-divider"></div>
+        <div class="user-dropdown-item signout" onclick="signOut()"><span class="dd-icon"><i data-lucide="log-out"></i></span>Sign out</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── APP SHELL ──────────────────────────────────── -->
+<div class="app-shell">
+
+  <!-- ── LEFT NAV ──────────────────────────────────── -->
+  <div class="left-nav" id="leftNav">
+    <div class="artist-mini">
+      <div class="artist-mini-top">
+        <div class="artist-mini-avatar" id="sidebarAvatar">RF</div>
+        <div>
+          <div class="artist-mini-name" id="sidebarName">Loading...</div>
+          <div class="artist-mini-role" id="sidebarRole">Artist</div>
+        </div>
+      </div>
+      <div class="artist-mini-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val gold" id="sidebarRevenue">N/A</div>
+          <div class="mini-stat-label">This month</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="sidebarSubs">N/A</div>
+          <div class="mini-stat-label">Subscribers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Manage</div>
+    <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
+    <a class="nav-item active" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
+    <a class="nav-item" href="dropsub-artist-dashboard.html#upload"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
+    <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">N/A</span></a>
+
+    <div class="nav-divider"></div>
+    <div class="nav-section-label">Revenue</div>
+    <a class="nav-item" href="dropsub-artist-analytics.html"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge">N/A</span></a>
+    <div class="nav-divider"></div>
+    <div class="nav-section-label">Settings</div>
+    <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
+    <a class="nav-item" href="dropsub-team-access.html"><span class="nav-icon"><i data-lucide="user-plus"></i></span>Team Access</a>
+    <a class="nav-item" href="dropsub-account-settings.html"><span class="nav-icon"><i data-lucide="settings"></i></span>Settings</a>
+
+    <div class="nav-divider"></div>
+    <a class="nav-item" onclick="signOut()"><span class="nav-icon"><i data-lucide="log-out"></i></span>Sign out</a>
+  </div>
+
+  <!-- ── MAIN ──────────────────────────────────────── -->
+  <div class="main">
+    <div class="content-scroll">
+
+      <!-- Page header -->
+      <div class="drops-page-header">
+        <div class="drops-page-title-wrap">
+          <span class="drops-page-title">Drops</span>
+          <span class="drops-count-badge" id="dropsFolderCount">0 folders</span>
+        </div>
+        <div class="drops-page-actions">
+          <button class="dtb-btn" onclick="openUploadModal()"><i data-lucide="upload"></i> Upload</button>
+          <button class="dtb-btn" onclick="openCreateModal()"><i data-lucide="folder-plus"></i> Create</button>
+          <button class="dtb-btn" id="organizeBtn" onclick="toggleOrganizeMode()"><i data-lucide="grip-vertical"></i> Organize</button>
+          <button class="dtb-btn" id="organizeDoneBtn" style="display:none" onclick="toggleOrganizeMode()"><i data-lucide="check"></i> Done</button>
+          <button class="panel-btn primary" id="newDropBtn" onclick="openCreateModal()">+ New Drop</button>
+        </div>
+      </div>
+
+      <!-- Main panel -->
+      <div class="panel" id="dropsPanel">
+        <!-- Active / Archived tabs -->
+        <div class="drops-top-row">
+          <div class="drops-view-tabs">
+            <button class="dvt-tab active" id="dvtActive" onclick="setDropsView('active')">Active</button>
+            <button class="dvt-tab" id="dvtArchived" onclick="setDropsView('archived')">Archived</button>
+          </div>
+        </div>
+
+        <!-- Filters row -->
+        <div class="drops-controls">
+          <div class="search-wrap">
+            <svg class="search-icon-abs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" placeholder="Search folders..." oninput="debouncedFilter()">
+          </div>
+          <select class="drops-filter-select" id="accessFilter" onchange="applyFilters()">
+            <option value="">All access</option>
+            <option value="free">Free</option>
+            <option value="sub">Subscription</option>
+            <option value="premium">Premium</option>
+          </select>
+          <select class="drops-filter-select" id="statusFilter" onchange="applyFilters()">
+            <option value="">All status</option>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+          </select>
+          <select class="drops-filter-select" id="collabFilter" onchange="applyFilters()">
+            <option value="">All types</option>
+            <option value="collab">Collab</option>
+          </select>
+          <select class="drops-filter-select" id="sortControl" onchange="applyFilters()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name_asc">Name A-Z</option>
+            <option value="name_desc">Name Z-A</option>
+            <option value="revenue">Most revenue</option>
+            <option value="subscribers">Most subscribers</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="table-scroll">
+          <table class="folder-table">
+            <colgroup>
+              <col style="width:36px">
+              <col>
+              <col style="width:140px">
+              <col style="width:110px">
+              <col style="width:120px">
+              <col style="width:100px">
+              <col style="width:120px">
+              <col style="width:110px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th style="padding:9px 8px;"><input type="checkbox" id="selectAllCb" onchange="toggleSelectAll(this)"></th>
+                <th>Folder</th>
+                <th>Access</th>
+                <th>Revenue</th>
+                <th>Subscribers</th>
+                <th>Added</th>
+                <th>Status</th>
+                <th style="text-align:right;padding-right:16px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="folderTableBody"></tbody>
+          </table>
+        </div>
+
+      <!--PAGER-->
+        <!-- Pagination -->
+        <div class="pagination-row" id="paginationRow" style="display:none;">
+          <span class="pagination-info" id="paginationInfo"></span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="prevPageBtn" onclick="goPage(-1)">Prev</button>
+            <span id="pageNums"></span>
+            <button class="page-btn" id="nextPageBtn" onclick="goPage(1)">Next</button>
+          </div>
+          <select class="page-size-select" id="pageSizeSelect" onchange="changePageSize(+this.value)">
+            <option value="25">25 per page</option>
+            <option value="50">50 per page</option>
+            <option value="100">100 per page</option>
+          </select>
+        </div>
+
+      </div><!-- /panel -->
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Bulk bar ───────────────────────────────────────────────── -->
+<div class="bulk-bar" id="bulkBar">
+  <span id="bulkCount">0 selected</span>
+  <button class="dtb-btn" onclick="bulkArchive()">Archive</button>
+  <button class="dtb-btn danger" onclick="bulkDeletePrompt()">Delete</button>
+  <button class="dtb-btn" onclick="clearSelection();_renderPage();updateBulkBar()">Cancel</button>
+</div>
+
+<!-- ── More menu ─────────────────────────────────────────────── -->
+<div class="more-menu" id="moreMenu" style="display:none;position:absolute;z-index:300;background:#F0EEE9;border:1.5px solid #DFDDDA;border-radius:10px;min-width:160px;padding:6px 0;box-shadow:0 8px 24px rgba(0,0,0,.18);"></div>
+
+<!-- ── Confirm dialog ────────────────────────────────────────── -->
+<div class="confirm-overlay" id="confirmDialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:center;justify-content:center;">
+  <div style="background:#F0EEE9;border-radius:14px;padding:28px 28px 20px;max-width:380px;width:90%;box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <p id="confirmMsg" style="color:#0E0E0E;font-size:.95rem;margin:0 0 20px;line-height:1.5;"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="dtb-btn" onclick="closeConfirm()">Cancel</button>
+      <button class="dtb-btn danger" onclick="doDeleteFolder()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Create modal ──────────────────────────────────────────── -->
+<div class="modal-overlay" id="createModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;">
+  <div class="modal-box" style="background:#F0EEE9;border-radius:16px;padding:28px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <span style="font-weight:800;font-size:1.05rem;color:#0E0E0E;">New Drop</span>
+      <button onclick="closeCreateModal()" style="background:none;border:none;cursor:pointer;color:#5A5651;font-size:1.3rem;line-height:1;">&times;</button>
+    </div>
+    <label class="form-label">Name</label>
+    <input id="newFolderName" type="text" class="form-input" placeholder="Drop name" maxlength="80" style="margin-bottom:12px;">
+    <label class="form-label">Description (optional)</label>
+    <textarea id="newFolderDesc" class="form-input" placeholder="Short description" rows="2" style="resize:none;margin-bottom:14px;"></textarea>
+    <label class="form-label" style="margin-bottom:6px;">Access</label>
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+      <button class="tier-opt active" data-tier="free" onclick="selectCreateTier('free')">Free</button>
+      <button class="tier-opt" data-tier="subscription" onclick="selectCreateTier('subscription')">Subscription</button>
+      <button class="tier-opt" data-tier="premium" onclick="selectCreateTier('premium')">Premium</button>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="dtb-btn" onclick="closeCreateModal()">Cancel</button>
+      <button class="panel-btn primary" onclick="submitCreateFolder()">Create Drop</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Edit modal ────────────────────────────────────────────── -->
+<div class="modal-overlay" id="editFolderModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;">
+  <div class="modal-box" style="background:#F0EEE9;border-radius:16px;padding:28px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <span style="font-weight:800;font-size:1.05rem;color:#0E0E0E;">Edit Drop</span>
+      <button onclick="closeEditModal()" style="background:none;border:none;cursor:pointer;color:#5A5651;font-size:1.3rem;line-height:1;">&times;</button>
+    </div>
+    <label class="form-label">Name</label>
+    <input id="editFolderName" type="text" class="form-input" placeholder="Drop name" maxlength="80" style="margin-bottom:12px;">
+    <label class="form-label">Description (optional)</label>
+    <textarea id="editFolderDesc" class="form-input" placeholder="Short description" rows="2" style="resize:none;margin-bottom:14px;"></textarea>
+    <label class="form-label" style="margin-bottom:6px;">Access</label>
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+      <button class="tier-opt active" data-tier="free" onclick="selectEditTier('free')">Free</button>
+      <button class="tier-opt" data-tier="subscription" onclick="selectEditTier('subscription')">Subscription</button>
+      <button class="tier-opt" data-tier="premium" onclick="selectEditTier('premium')">Premium</button>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="dtb-btn" onclick="closeEditModal()">Cancel</button>
+      <button class="panel-btn primary" onclick="saveEditFolder()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Moderators modal ───────────────────────────────────────── -->
+<div class="modal-overlay" id="moderatorsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;">
+  <div class="modal-box" style="background:#F0EEE9;border-radius:16px;padding:28px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <span style="font-weight:800;font-size:1.05rem;color:#0E0E0E;">Moderators</span>
+      <button onclick="closeModeratorsModal()" style="background:none;border:none;cursor:pointer;color:#5A5651;font-size:1.3rem;line-height:1;">&times;</button>
+    </div>
+    <div id="moderatorsList" style="margin-bottom:16px;min-height:40px;"></div>
+    <div style="display:flex;gap:8px;">
+      <input id="modEmailInput" type="email" class="form-input" placeholder="Email address" style="flex:1;">
+      <button class="panel-btn primary" onclick="addModerator()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Collab modal ───────────────────────────────────────────── -->
+<div class="modal-overlay" id="collabModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;">
+  <div class="modal-box" style="background:#F0EEE9;border-radius:16px;padding:28px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.3);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <span style="font-weight:800;font-size:1.05rem;color:#0E0E0E;">Collab: <span id="collabFolderTitle"></span></span>
+      <button onclick="closeCollabModal()" style="background:none;border:none;cursor:pointer;color:#5A5651;font-size:1.3rem;line-height:1;">&times;</button>
+    </div>
+    <p style="color:#5A5651;font-size:.88rem;line-height:1.55;">Collab settings let you invite other artists to co-own this drop. Coming soon.</p>
+    <div style="display:flex;justify-content:flex-end;margin-top:20px;">
+      <button class="dtb-btn" onclick="closeCollabModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+  // ── State ───────────────────────────────────────────────────────
+  var _currentFolders  = [];
+  var _filteredFolders = [];
+  var _dropsView   = 'active';
+  var _currentPage = 1;
+  var _pageSize    = 25;
+  var _selectedIdxs = [];
+  var _searchTimer  = null;
+  var _moreMenuIdx  = null;
+  var _editFolderIdx = -1;
+  var _modFolderIdx  = -1;
+  var _organizeMode  = false;
+  var _dragSrcIdx    = null;
+  var _selectedCreateTier = 'sub';
+  var _editTier      = 'subscription';
+  var _selectedFiles = [];
+  var _uploadIsPublic = true;
+  var _editCoverUrl  = null;
+  var _editCoverChanged = false;
+  var _qrUrl = 'https://www.dropsub.com/dropsub-upload.html';
+  var _qrDefs = [
+    { id: 'qrcode-phone', size: 160 },
+    { id: 'qrcode-modal', size: 180 }
+  ];
+
+  function token() {
+    return localStorage.getItem('access_token') || sessionStorage.getItem('access_token') || '';
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove('show'); }, 2400);
+  }
+
+  function toggleUserMenu(e) {
+    e.stopPropagation();
+    document.getElementById('userDropdown').classList.toggle('open');
+  }
+  function closeUserMenu() {
+    document.getElementById('userDropdown').classList.remove('open');
+  }
+  document.addEventListener('click', function(ev) {
+    if (!ev.target.closest('.user-menu-wrap')) closeUserMenu();
+  });
+
+  function toggleMobNav() {
+    document.getElementById('leftNav').classList.toggle('mob-open');
+    document.getElementById('dropsMobOverlay').classList.toggle('open');
+  }
+  function closeMobNav() {
+    document.getElementById('leftNav').classList.remove('mob-open');
+    document.getElementById('dropsMobOverlay').classList.remove('open');
+  }
+
+  // ── User profile + role guard ─────────────────────────────────
+  function fetchUserProfile() {
+    var cached = sessionStorage.getItem('ds_profile');
+    if (cached) { try { applyProfile(JSON.parse(cached)); } catch(e) {} }
+    fetch('https://api.dropsub.com/api/auth/me', {
+      headers: { 'Authorization': 'Bearer ' + token() }
+    })
+      .then(function(res) {
+        if (res.status === 401) {
+          localStorage.removeItem('access_token'); sessionStorage.removeItem('access_token');
+          window.location.replace('dropsub-login.html'); return null;
+        }
+        return res.json();
+      })
+      .then(function(resp) {
+        if (!resp) return;
+        var user = resp.user || resp;
+        if (user.role === 'fan') { window.location.replace('dropsub-fan-dashboard.html'); return; }
+        sessionStorage.setItem('ds_profile', JSON.stringify(user));
+        applyProfile(user);
+      })
+      .catch(function() {});
+  }
+
+  function applyProfile(user) {
+    var name     = user.full_name || user.name || user.username || '';
+    var email    = user.email || '';
+    var role     = user.role  || '';
+    var artistId = (user.artist && user.artist.id) || user.artist_id || null;
+    var avatarUrl = (user.artist && user.artist.avatar_url) || user.avatar_url || '';
+    var initials = name.split(' ').filter(Boolean).map(function(w) { return w[0]; }).join('').toUpperCase().slice(0,2) || '?';
+    var imgTag = '<img src="' + avatarUrl + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="">';
+
+    if (avatarUrl) {
+      document.getElementById('navAvatar').innerHTML     = imgTag;
+      document.getElementById('sidebarAvatar').innerHTML = imgTag;
+    } else {
+      document.getElementById('navAvatar').textContent     = initials;
+      document.getElementById('sidebarAvatar').textContent = initials;
+    }
+    if (name)  { document.getElementById('dropdownName').textContent = name; document.getElementById('sidebarName').textContent = name; }
+    if (email) document.getElementById('dropdownEmail').textContent = email;
+    if (role)  document.getElementById('sidebarRole').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+
+    if (user.is_admin) {
+      var leftNav = document.getElementById('leftNav');
+      if (leftNav && !document.getElementById('adminLeftNavLink')) {
+        var al = document.createElement('a');
+        al.className = 'nav-item'; al.id = 'adminLeftNavLink'; al.href = 'dropsub-admin.html';
+        al.innerHTML = '<span class="nav-icon"><i data-lucide="shield"></i></span>Admin';
+        leftNav.appendChild(al);
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    window._currentArtistId = artistId;
+    if (artistId) {
+      initQRCodes();
+      var sideRevEl = document.getElementById('sidebarRevenue');
+      var sideSubsEl = document.getElementById('sidebarSubs');
+      fetch('https://api.dropsub.com/api/artists/' + artistId + '/dashboard', {
+        headers: { 'Authorization': 'Bearer ' + token() }
+      })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          if (!d) return;
+          if (sideSubsEl && d.stats) sideSubsEl.textContent = (d.stats.subscribers || 0).toLocaleString();
+          if (sideRevEl && d.stats && d.stats.revenue_cents != null) {
+            sideRevEl.textContent = '$' + (d.stats.revenue_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          }
+          if (d.folders) {
+            var nb = document.getElementById('navFoldersBadge');
+            if (nb) nb.textContent = d.folders.length;
+          }
+        })
+        .catch(function() {});
+    }
+  }
+
+  // ── QR codes ───────────────────────────────────────────────────
+  function initQRCodes() {
+    if (!window._currentArtistId) return;
+    fetch('https://api.dropsub.com/api/artists/' + encodeURIComponent(window._currentArtistId) + '/upload-token', {
+      method: 'POST', headers: { 'Authorization': 'Bearer ' + token() }
+    })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data || !data.upload_token) return;
+        _qrUrl = 'https://www.dropsub.com/dropsub-upload.html?artist_id=' + encodeURIComponent(window._currentArtistId)
+               + '&upload_token=' + encodeURIComponent(data.upload_token);
+        var urlEl = document.getElementById('qrModalUrl');
+        if (urlEl) urlEl.textContent = 'dropsub.com/dropsub-upload.html';
+        _qrDefs.forEach(function(q) {
+          var el = document.getElementById(q.id);
+          if (!el) return;
+          el.innerHTML = '';
+          new QRCode(el, { text: _qrUrl, width: q.size, height: q.size, colorDark: '#000000', colorLight: '#ffffff' });
+        });
+      })
+      .catch(function() {});
+  }
+  function openQRModal()  { document.getElementById('qrModal').classList.add('open'); }
+  function closeQRModal() { document.getElementById('qrModal').classList.remove('open'); }
+  function copyLink() {
+    if (navigator.clipboard) navigator.clipboard.writeText(_qrUrl).catch(function() {});
+    showToast('Upload link copied!');
+  }
+
+  // ── Fetch folders ──────────────────────────────────────────────
+  function fetchArtistFolders() {
+    var tbody = document.getElementById('folderTableBody');
+    var skel = [1,2,3,4,5].map(function() {
+      return '<tr><td></td>'
+        + '<td><span class="skel-cell" style="width:55%;height:13px;"></span><br><span class="skel-cell" style="width:30%;height:10px;margin-top:4px;"></span></td>'
+        + '<td><span class="skel-cell" style="width:90px;height:20px;border-radius:20px;"></span></td>'
+        + '<td><span class="skel-cell" style="width:50px;height:13px;"></span></td>'
+        + '<td><span class="skel-cell" style="width:40px;height:13px;"></span></td>'
+        + '<td><span class="skel-cell" style="width:50px;height:13px;"></span></td>'
+        + '<td><span class="skel-cell" style="width:60px;height:20px;border-radius:12px;"></span></td>'
+        + '<td></td></tr>';
+    }).join('');
+    tbody.innerHTML = skel;
+    if (!window._currentArtistId) { setTimeout(fetchArtistFolders, 800); return; }
+    var url = 'https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders'
+            + (_dropsView === 'archived' ? '?archived=true' : '');
+    fetch(url, { headers: { 'Authorization': 'Bearer ' + token() } })
+      .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data) { renderFolders(data.folders || []); })
+      .catch(function() { renderFolders([]); });
+  }
+
+  function renderFolders(folders) {
+    _currentFolders = folders;
+    var ce = document.getElementById('dropsFolderCount');
+    if (ce) ce.textContent = folders.length + ' folder' + (folders.length !== 1 ? 's' : '');
+    var nb = document.getElementById('navFoldersBadge');
+    if (nb) nb.textContent = folders.length;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    var q      = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    var access = document.getElementById('accessFilter').value;
+    var status = document.getElementById('statusFilter').value;
+    var collab = document.getElementById('collabFilter').value;
+    var sort   = document.getElementById('sortControl').value;
+
+    _filteredFolders = _currentFolders.map(function(f, i) {
+      return Object.assign({}, f, { _origIdx: i });
+    }).filter(function(f) {
+      var t = f.access_type || f.type || 'sub';
+      if (q && !(f.name || '').toLowerCase().includes(q)) return false;
+      if (access === 'free'    && t !== 'free') return false;
+      if (access === 'sub'     && t !== 'sub' && t !== 'subscription') return false;
+      if (access === 'premium' && t !== 'premium') return false;
+      if (status === 'public'  && f.is_public === false) return false;
+      if (status === 'private' && f.is_public !== false) return false;
+      if (collab === 'collab'  && !f.is_collab) return false;
+      return true;
+    });
+
+    _filteredFolders.sort(function(a, b) {
+      if (sort === 'oldest')      return new Date(a.created_at) - new Date(b.created_at);
+      if (sort === 'name_asc')    return (a.name || '').localeCompare(b.name || '');
+      if (sort === 'name_desc')   return (b.name || '').localeCompare(a.name || '');
+      if (sort === 'revenue')     return (b.revenue_cents || 0) - (a.revenue_cents || 0);
+      if (sort === 'subscribers') return (b.subs || 0) - (a.subs || 0);
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    _currentPage = 1;
+    clearSelection();
+    _renderPage();
+    renderPagination();
+    writeUrlState();
+  }
+
+  function debouncedFilter() {
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(applyFilters, 300);
+  }
+
+  function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('accessFilter').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('collabFilter').value = '';
+    document.getElementById('sortControl').value = 'newest';
+    applyFilters();
+  }
+
+  function _renderPage() {
+    var tbody = document.getElementById('folderTableBody');
+    if (!_filteredFolders.length) {
+      var hasF = document.getElementById('searchInput').value.trim()
+        || document.getElementById('accessFilter').value
+        || document.getElementById('statusFilter').value
+        || document.getElementById('collabFilter').value;
+      if (hasF) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2.5rem;color:#5A5651;">'
+          + 'No folders match your filters. <button onclick="clearFilters()" style="background:none;border:none;color:#0E0E0E;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline;">Clear filters</button></td></tr>';
+      } else {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:3rem;color:#5A5651;">'
+          + '<div style="margin-bottom:12px;font-size:1rem;font-weight:600;">No drops yet</div>'
+          + '<button onclick="openCreateModal()" style="background:#0E0E0E;border:none;color:#fff;font-family:inherit;font-size:.83rem;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer;">+ New Drop</button></td></tr>';
+      }
+      return;
+    }
+    var start = (_currentPage - 1) * _pageSize;
+    var page  = _filteredFolders.slice(start, start + _pageSize);
+    tbody.innerHTML = page.map(function(f) {
+      var idx  = f._origIdx;
+      var type = f.access_type || f.type || 'sub';
+      var fc   = f.file_count || f.files || 0;
+      var meta = (fc === 1 ? '1 file' : fc.toLocaleString() + ' files') + (f.size ? ' \xB7 ' + f.size : '');
+      var icon = type === 'premium' ? '<i data-lucide="star"></i>' : '<i data-lucide="folder"></i>';
+      var badge = type === 'free'
+        ? '<span class="access-badge free">FREE</span>'
+        : type === 'premium'
+        ? '<span class="access-badge premium"><i data-lucide="star"></i> PREMIUM</span>'
+        : '<span class="access-badge sub">SUBSCRIPTION</span>';
+      var rawRev = f.revenue_cents != null ? f.revenue_cents / 100 : (typeof f.revenue === 'number' ? f.revenue : 0);
+      var rev  = '$' + rawRev.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var subs = (f.subs != null ? f.subs : 0).toLocaleString();
+      var d    = f.created_at ? new Date(f.created_at) : null;
+      var date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '-';
+      var pub  = f.is_public !== false;
+      var sel  = _selectedIdxs.indexOf(idx) !== -1;
+      var pubBtn = pub
+        ? '<button class="privacy-toggle-btn pub" onclick="event.stopPropagation();toggleFolderPrivacy(' + idx + ')">Public</button>'
+        : '<button class="privacy-toggle-btn priv" onclick="event.stopPropagation();toggleFolderPrivacy(' + idx + ')">Private</button>';
+      var drag = _organizeMode
+        ? 'draggable="true" ondragstart="startFolderDrag(' + idx + ',this)" ondragover="overFolderDrag(' + idx + ',event,this)" ondragleave="leaveFolderDrag(this)" ondrop="dropFolderDrag(' + idx + ',event)" ondragend="endFolderDrag()"'
+        : 'onclick="window.location.href=\'dropsub-content-viewer.html?folder_id=' + f.id + '&artist_id=' + f.artist_id + '\'"';
+      return '<tr id="fr-' + idx + '" class="' + (sel ? 'row-selected' : '') + '" ' + drag + '>'
+        + '<td onclick="event.stopPropagation()" style="padding:10px 8px;"><input type="checkbox" class="row-cb" ' + (sel ? 'checked' : '') + ' onchange="toggleSelectRow(' + idx + ',this)"></td>'
+        + '<td><div class="folder-name-cell"><span class="folder-icon">' + icon + '</span><div>'
+        + '<div class="folder-name">' + (f.name || '') + '</div>'
+        + '<div class="folder-meta">' + meta + '</div></div>'
+        + (f.is_collab ? '<span class="collab-badge">COLLAB</span>' : '') + '</div></td>'
+        + '<td>' + badge + '</td>'
+        + '<td class="revenue-cell">' + rev + '</td>'
+        + '<td class="subs-cell">' + subs + '</td>'
+        + '<td style="font-size:.75rem;color:#5A5651;white-space:nowrap;">' + date + '</td>'
+        + '<td onclick="event.stopPropagation()">' + pubBtn + '</td>'
+        + '<td style="text-align:right;padding-right:12px;" onclick="event.stopPropagation()"><div style="display:inline-flex;align-items:center;gap:4px;">'
+        + '<button class="share-link-btn" onclick="shareFolderLink(\'' + f.id + '\')" aria-label="Copy link"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>'
+        + '<div class="fol-btn" onclick="openMoreMenu(' + idx + ',this)" title="More"><i data-lucide="more-horizontal"></i></div>'
+        + '</div></td></tr>';
+    }).join('');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    var allCb = document.getElementById('selectAllCb');
+    if (allCb) {
+      var allSel = page.length > 0 && page.every(function(f) { return _selectedIdxs.indexOf(f._origIdx) !== -1; });
+      var someSel = page.some(function(f) { return _selectedIdxs.indexOf(f._origIdx) !== -1; });
+      allCb.checked = allSel;
+      allCb.indeterminate = someSel && !allSel;
+    }
+  }
+
+  // ── Pagination ─────────────────────────────────────────────────
+  function renderPagination() {
+    var total = _filteredFolders.length;
+    var totalPages = Math.max(1, Math.ceil(total / _pageSize));
+    if (_currentPage > totalPages) _currentPage = totalPages;
+    var start = (_currentPage - 1) * _pageSize + 1;
+    var end   = Math.min(_currentPage * _pageSize, total);
+    var row   = document.getElementById('paginationRow');
+    if (!row) return;
+    row.style.display = total === 0 ? 'none' : '';
+    var info = document.getElementById('paginationInfo');
+    if (info) info.textContent = total > 0 ? start + '–' + end + ' of ' + total.toLocaleString() : '';
+    var prev = document.getElementById('prevPageBtn');
+    var next = document.getElementById('nextPageBtn');
+    if (prev) prev.disabled = _currentPage <= 1;
+    if (next) next.disabled = _currentPage >= totalPages;
+    var nums = document.getElementById('pageNums');
+    if (!nums) return;
+    var pages = [];
+    if (totalPages <= 7) { for (var i = 1; i <= totalPages; i++) pages.push(i); }
+    else {
+      pages = [1];
+      var lo = Math.max(2, _currentPage - 1), hi = Math.min(totalPages - 1, _currentPage + 1);
+      if (lo > 2) pages.push('…');
+      for (var p = lo; p <= hi; p++) pages.push(p);
+      if (hi < totalPages - 1) pages.push('…');
+      pages.push(totalPages);
+    }
+    nums.innerHTML = pages.map(function(p) {
+      if (p === '…') return '<span style="padding:0 4px;color:#5A5651;">…</span>';
+      return '<button class="page-num-btn' + (p === _currentPage ? ' active' : '') + '" onclick="setPage(' + p + ')">' + p + '</button>';
+    }).join('');
+  }
+
+  function goPage(delta) {
+    var total = Math.max(1, Math.ceil(_filteredFolders.length / _pageSize));
+    _currentPage = Math.max(1, Math.min(total, _currentPage + delta));
+    _renderPage(); renderPagination(); writeUrlState();
+    document.getElementById('dropsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function setPage(n) {
+    _currentPage = n;
+    _renderPage(); renderPagination(); writeUrlState();
+    document.getElementById('dropsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function changePageSize(size) {
+    _pageSize = size; _currentPage = 1;
+    _renderPage(); renderPagination(); writeUrlState();
+  }
+
+  // ── URL state ──────────────────────────────────────────────────
+  function readUrlState() {
+    var params = new URLSearchParams(window.location.search);
+    _dropsView = params.get('archived') === 'true' ? 'archived' : 'active';
+    var dvtA = document.getElementById('dvtActive');
+    var dvtB = document.getElementById('dvtArchived');
+    var ndb  = document.getElementById('newDropBtn');
+    if (dvtA) dvtA.classList.toggle('active', _dropsView === 'active');
+    if (dvtB) dvtB.classList.toggle('active', _dropsView === 'archived');
+    if (ndb)  ndb.style.display = _dropsView === 'archived' ? 'none' : '';
+    var si = document.getElementById('searchInput');  if (si) si.value = params.get('q') || '';
+    var af = document.getElementById('accessFilter');  if (af) af.value = params.get('access') || '';
+    var sf = document.getElementById('statusFilter');  if (sf) sf.value = params.get('status') || '';
+    var cf = document.getElementById('collabFilter');  if (cf) cf.value = params.get('collab') || '';
+    var sc = document.getElementById('sortControl');   if (sc) sc.value = params.get('sort') || 'newest';
+    _currentPage = parseInt(params.get('page') || '1', 10) || 1;
+    var per = parseInt(params.get('per') || '25', 10);
+    if ([25,50,100].indexOf(per) !== -1) {
+      _pageSize = per;
+      var ps = document.getElementById('pageSizeSelect'); if (ps) ps.value = String(per);
+    }
+  }
+
+  function writeUrlState() {
+    var p = new URLSearchParams();
+    if (_dropsView === 'archived') p.set('archived', 'true');
+    var q  = document.getElementById('searchInput').value.trim();   if (q) p.set('q', q);
+    var ac = document.getElementById('accessFilter').value;          if (ac) p.set('access', ac);
+    var st = document.getElementById('statusFilter').value;          if (st) p.set('status', st);
+    var co = document.getElementById('collabFilter').value;          if (co) p.set('collab', co);
+    var so = document.getElementById('sortControl').value;           if (so && so !== 'newest') p.set('sort', so);
+    if (_currentPage > 1) p.set('page', String(_currentPage));
+    if (_pageSize !== 25) p.set('per', String(_pageSize));
+    history.replaceState(null, '', window.location.pathname + (p.toString() ? '?' + p.toString() : ''));
+  }
+
+  // ── Bulk selection ─────────────────────────────────────────────
+  function toggleSelectAll(cb) {
+    var start = (_currentPage - 1) * _pageSize;
+    var page  = _filteredFolders.slice(start, start + _pageSize);
+    page.forEach(function(f) {
+      var i = _selectedIdxs.indexOf(f._origIdx);
+      if (cb.checked && i === -1) _selectedIdxs.push(f._origIdx);
+      else if (!cb.checked && i !== -1) _selectedIdxs.splice(i, 1);
+    });
+    _renderPage(); updateBulkBar();
+  }
+  function toggleSelectRow(idx, cb) {
+    var i = _selectedIdxs.indexOf(idx);
+    if (cb.checked && i === -1) _selectedIdxs.push(idx);
+    else if (!cb.checked && i !== -1) _selectedIdxs.splice(i, 1);
+    var row = document.getElementById('fr-' + idx);
+    if (row) row.classList.toggle('row-selected', cb.checked);
+    updateBulkBar();
+    var start = (_currentPage - 1) * _pageSize;
+    var page  = _filteredFolders.slice(start, start + _pageSize);
+    var allCb = document.getElementById('selectAllCb');
+    if (allCb) {
+      var allS = page.every(function(f) { return _selectedIdxs.indexOf(f._origIdx) !== -1; });
+      var someS = page.some(function(f) { return _selectedIdxs.indexOf(f._origIdx) !== -1; });
+      allCb.checked = allS; allCb.indeterminate = someS && !allS;
+    }
+  }
+  function clearSelection() { _selectedIdxs = []; updateBulkBar(); }
+  function updateBulkBar() {
+    var bar = document.getElementById('bulkBar');
+    var cnt = document.getElementById('bulkCount');
+    var n = _selectedIdxs.length;
+    if (bar) bar.classList.toggle('show', n > 0);
+    if (cnt) cnt.textContent = n + ' selected';
+  }
+
+  function setDropsView(view) {
+    _dropsView = view;
+    var dvtA = document.getElementById('dvtActive');
+    var dvtB = document.getElementById('dvtArchived');
+    var ndb  = document.getElementById('newDropBtn');
+    if (dvtA) dvtA.classList.toggle('active', view === 'active');
+    if (dvtB) dvtB.classList.toggle('active', view === 'archived');
+    if (ndb)  ndb.style.display = view === 'active' ? '' : 'none';
+    _currentPage = 1; clearSelection(); fetchArtistFolders();
+  }
+
+  // ── Folder actions ─────────────────────────────────────────────
+  function toggleFolderPrivacy(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    var newPub = !f.is_public;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ is_public: newPub })
+    }).then(function(r) { return r.json(); }).then(function() {
+      _currentFolders[idx].is_public = newPub; applyFilters();
+    }).catch(function() { showToast('Could not update visibility'); });
+  }
+
+  function toggleFolderPin(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    var newPin = !f.pinned;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ pinned: newPin })
+    }).then(function(r) { return r.json(); }).then(function() {
+      _currentFolders[idx].pinned = newPin; applyFilters(); closeMoreMenu();
+    }).catch(function() { showToast('Could not update pin'); });
+  }
+
+  function shareFolderLink(id) {
+    var url = 'https://dropsub.com/drops/' + id;
+    navigator.clipboard.writeText(url).then(function() { showToast('Link copied!'); }).catch(function() { showToast('Copy failed'); });
+  }
+
+  // ── More menu ──────────────────────────────────────────────────
+  function openMoreMenu(idx, el) {
+    closeMoreMenu();
+    _moreMenuIdx = idx;
+    var f = _currentFolders[idx];
+    var menu = document.getElementById('moreMenu');
+    if (!menu || !f) return;
+    var pinLabel = f.pinned ? 'Unpin' : 'Pin to top';
+    var archLabel = _dropsView === 'archived' ? 'Restore' : 'Archive';
+    var archFn   = _dropsView === 'archived' ? 'restoreFolder(' + idx + ')' : 'archiveFolder(' + idx + ')';
+    menu.innerHTML = '<button onclick="openEditModal(' + idx + ');closeMoreMenu()">Edit</button>' +
+      '<button onclick="toggleFolderPin(' + idx + ')">' + pinLabel + '</button>' +
+      '<button onclick="openModeratorsModal(' + idx + ')">Moderators</button>' +
+      '<button onclick="openCollabModal(' + idx + ')">Collab</button>' +
+      '<button onclick="' + archFn + ';closeMoreMenu()">' + archLabel + '</button>' +
+      '<button class="danger" onclick="openDeleteConfirm(' + idx + ');closeMoreMenu()">Delete</button>';
+    var rect = el.getBoundingClientRect();
+    menu.style.top  = (rect.bottom + window.scrollY + 4) + 'px';
+    menu.style.left = (rect.right  + window.scrollX - 160) + 'px';
+    menu.style.display = 'block';
+    setTimeout(function() { document.addEventListener('click', _moreMenuOutside, true); }, 0);
+  }
+  function _moreMenuOutside(e) {
+    var menu = document.getElementById('moreMenu');
+    if (menu && !menu.contains(e.target)) closeMoreMenu();
+  }
+  function closeMoreMenu() {
+    var menu = document.getElementById('moreMenu');
+    if (menu) menu.style.display = 'none';
+    document.removeEventListener('click', _moreMenuOutside, true);
+    _moreMenuIdx = null;
+  }
+
+  // ── Archive / Restore / Delete ─────────────────────────────────
+  function archiveFolder(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/archive', {
+      method: 'POST', headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function() {
+      _currentFolders.splice(idx, 1); applyFilters(); showToast('Drop archived');
+    }).catch(function() { showToast('Could not archive drop'); });
+  }
+  function restoreFolder(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/restore', {
+      method: 'POST', headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function() {
+      _currentFolders.splice(idx, 1); applyFilters(); showToast('Drop restored');
+    }).catch(function() { showToast('Could not restore drop'); });
+  }
+  var _deleteIdx = null;
+  function openDeleteConfirm(idx) {
+    _deleteIdx = idx;
+    var f = _currentFolders[idx];
+    var dlg = document.getElementById('confirmDialog'); if (!dlg) return;
+    var msg = dlg.querySelector('#confirmMsg');
+    if (msg) msg.textContent = 'Delete "' + (f ? f.name : 'this drop') + '"? This cannot be undone.';
+    dlg.style.display = 'flex';
+  }
+  function closeConfirm() {
+    var dlg = document.getElementById('confirmDialog'); if (dlg) dlg.style.display = 'none';
+    _deleteIdx = null;
+  }
+
+  // ── Bulk archive / delete ──────────────────────────────────────
+  function bulkArchive() {
+    if (!_selectedIdxs.length) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    var ids = _selectedIdxs.map(function(i) { return _currentFolders[i] && _currentFolders[i].id; }).filter(Boolean);
+    Promise.all(ids.map(function(id) {
+      return fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + id + '/archive', {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + tok }
+      });
+    })).then(function() {
+      _selectedIdxs.slice().sort(function(a,b){return b-a;}).forEach(function(i){ _currentFolders.splice(i,1); });
+      clearSelection(); applyFilters(); showToast('Drops archived');
+    }).catch(function() { showToast('Some drops could not be archived'); });
+  }
+  function bulkDeletePrompt() {
+    if (!_selectedIdxs.length) return;
+    var n = _selectedIdxs.length;
+    var dlg = document.getElementById('confirmDialog'); if (!dlg) return;
+    var msg = dlg.querySelector('#confirmMsg');
+    if (msg) msg.textContent = 'Delete ' + n + ' drop' + (n>1?'s':'') + '? This cannot be undone.';
+    _deleteIdx = 'bulk'; dlg.style.display = 'flex';
+  }
+  function doDeleteFolder() {
+    if (_deleteIdx === 'bulk') {
+      var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+      var ids = _selectedIdxs.map(function(i) { return _currentFolders[i] && _currentFolders[i].id; }).filter(Boolean);
+      closeConfirm();
+      Promise.all(ids.map(function(id) {
+        return fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + id, {
+          method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok }
+        });
+      })).then(function() {
+        _selectedIdxs.slice().sort(function(a,b){return b-a;}).forEach(function(i){ _currentFolders.splice(i,1); });
+        clearSelection(); applyFilters(); showToast('Drops deleted');
+      }).catch(function() { showToast('Some drops could not be deleted'); });
+      return;
+    }
+    var idx = _deleteIdx; if (idx === null) return;
+    var f = _currentFolders[idx]; if (!f) { closeConfirm(); return; }
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    closeConfirm();
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
+      method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) { if (!r.ok) throw new Error(); }).then(function() {
+      _currentFolders.splice(idx, 1); applyFilters(); showToast('Drop deleted');
+    }).catch(function() { showToast('Could not delete drop'); });
+  }
+
+  // ── Upload (delegates to upload page) ─────────────────────────
+  function openUploadModal() {
+    window.location.href = 'dropsub-upload.html' + (window._currentArtistId ? '?artist_id=' + encodeURIComponent(window._currentArtistId) : '');
+  }
+
+  // ── Organize / drag-reorder ────────────────────────────────────
+  var _organizeMode = false, _dragSrcIdx = null;
+  function toggleOrganizeMode() {
+    _organizeMode = !_organizeMode;
+    var ob = document.getElementById('organizeBtn'), od = document.getElementById('organizeDoneBtn');
+    if (ob) ob.style.display = _organizeMode ? 'none' : '';
+    if (od) od.style.display = _organizeMode ? '' : 'none';
+    _renderPage();
+  }
+  function startFolderDrag(e, idx) { _dragSrcIdx = idx; e.dataTransfer.effectAllowed = 'move'; }
+  function overFolderDrag(e, idx) {
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('#folderTableBody tr').forEach(function(r){ r.classList.remove('drag-over'); });
+    var r = document.getElementById('fr-' + idx); if (r) r.classList.add('drag-over');
+  }
+  function leaveFolderDrag(e, idx) {
+    var r = document.getElementById('fr-' + idx); if (r) r.classList.remove('drag-over');
+  }
+  function dropFolderDrag(e, destIdx) {
+    e.preventDefault();
+    if (_dragSrcIdx === null || _dragSrcIdx === destIdx) return;
+    var moved = _currentFolders.splice(_dragSrcIdx, 1)[0];
+    _currentFolders.splice(destIdx, 0, moved);
+    _dragSrcIdx = null;
+    document.querySelectorAll('#folderTableBody tr').forEach(function(r){ r.classList.remove('drag-over'); });
+    applyFilters();
+  }
+  function endFolderDrag() { _dragSrcIdx = null; }
+
+  // ── Create modal ───────────────────────────────────────────────
+  function openCreateModal() {
+    var m = document.getElementById('createModal'); if (!m) return;
+    m.style.display = 'flex';
+    var fi = m.querySelector('#newFolderName'); if (fi) { fi.value = ''; fi.focus(); }
+    var te = m.querySelector('#newFolderDesc'); if (te) te.value = '';
+    selectCreateTier('free');
+  }
+  function closeCreateModal() {
+    var m = document.getElementById('createModal'); if (m) m.style.display = 'none';
+  }
+  var _createTier = 'free';
+  function selectCreateTier(t) {
+    _createTier = t;
+    document.querySelectorAll('#createModal .tier-opt').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.tier === t);
+    });
+  }
+  function submitCreateFolder() {
+    var name = (document.getElementById('newFolderName') || {}).value || '';
+    name = name.trim(); if (!name) { showToast('Enter a folder name'); return; }
+    var desc = (document.getElementById('newFolderDesc') || {}).value || '';
+    var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ name: name, description: desc, access_type: _createTier })
+    }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function() {
+      closeCreateModal(); fetchArtistFolders(); showToast('Drop created');
+    }).catch(function() { showToast('Could not create drop'); });
+  }
+
+  // ── Edit modal ─────────────────────────────────────────────────
+  var _editTier = 'free', _editIdx = null;
+  function openEditModal(idx) {
+    _editIdx = idx; var f = _currentFolders[idx]; if (!f) return;
+    var m = document.getElementById('editFolderModal'); if (!m) return;
+    var en = m.querySelector('#editFolderName'); if (en) en.value = f.name || '';
+    var ed = m.querySelector('#editFolderDesc'); if (ed) ed.value = f.description || '';
+    selectEditTier(f.access_type || 'free');
+    var ci = m.querySelector('#editCoverPreview');
+    if (ci) ci.src = f.cover_image || '';
+    m.style.display = 'flex';
+  }
+  function closeEditModal() {
+    var m = document.getElementById('editFolderModal'); if (m) m.style.display = 'none'; _editIdx = null;
+  }
+  function selectEditTier(t) {
+    _editTier = t;
+    document.querySelectorAll('#editFolderModal .tier-opt').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.tier === t);
+    });
+  }
+  function saveEditFolder() {
+    if (_editIdx === null) return;
+    var f = _currentFolders[_editIdx]; if (!f) return;
+    var name = (document.getElementById('editFolderName') || {}).value || '';
+    name = name.trim(); if (!name) { showToast('Enter a name'); return; }
+    var desc = (document.getElementById('editFolderDesc') || {}).value || '';
+    var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ name: name, description: desc, access_type: _editTier })
+    }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function(updated) {
+      _currentFolders[_editIdx] = Object.assign({}, f, updated);
+      closeEditModal(); applyFilters(); showToast('Saved');
+    }).catch(function() { showToast('Could not save'); });
+  }
+
+  // ── Moderators modal ───────────────────────────────────────────
+  var _modFolderIdx = null;
+  function openModeratorsModal(idx) {
+    _modFolderIdx = idx;
+    var m = document.getElementById('moderatorsModal'); if (!m) return;
+    m.style.display = 'flex'; loadModerators();
+  }
+  function closeModeratorsModal() {
+    var m = document.getElementById('moderatorsModal'); if (m) m.style.display = 'none';
+  }
+  function loadModerators() {
+    var f = _currentFolders[_modFolderIdx]; if (!f) return;
+    var list = document.getElementById('moderatorsList'); if (!list) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    list.innerHTML = '<div style="color:#5A5651;font-size:.85rem;padding:8px 0;">Loading...</div>';
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/moderators', {
+      headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) { return r.json(); }).then(function(mods) {
+      if (!mods.length) { list.innerHTML = '<div style="color:#5A5651;font-size:.85rem;padding:8px 0;">No moderators yet.</div>'; return; }
+      list.innerHTML = mods.map(function(mod) {
+        return '<div class="mod-row"><span>' + (mod.username || mod.email || mod.id) + '</span>' +
+          '<button onclick="removeModerator(\'' + mod.id + '\')" class="mod-remove-btn">Remove</button></div>';
+      }).join('');
+    }).catch(function() { list.innerHTML = '<div style="color:#5A5651;">Could not load.</div>'; });
+  }
+  function addModerator() {
+    var f = _currentFolders[_modFolderIdx]; if (!f) return;
+    var inp = document.getElementById('modEmailInput'); if (!inp) return;
+    var email = inp.value.trim(); if (!email) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/moderators', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ email: email })
+    }).then(function(r) { if (!r.ok) throw new Error(); }).then(function() {
+      inp.value = ''; loadModerators(); showToast('Moderator added');
+    }).catch(function() { showToast('Could not add moderator'); });
+  }
+  function removeModerator(modId) {
+    var f = _currentFolders[_modFolderIdx]; if (!f) return;
+    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/moderators/' + modId, {
+      method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) { if (!r.ok) throw new Error(); }).then(function() {
+      loadModerators(); showToast('Moderator removed');
+    }).catch(function() { showToast('Could not remove moderator'); });
+  }
+
+  // ── Collab modal ───────────────────────────────────────────────
+  var _collabFolderIdx = null;
+  function openCollabModal(idx) {
+    _collabFolderIdx = idx;
+    var m = document.getElementById('collabModal'); if (!m) return;
+    var f = _currentFolders[idx];
+    var ttl = m.querySelector('#collabFolderTitle');
+    if (ttl) ttl.textContent = f ? f.name : 'this drop';
+    m.style.display = 'flex';
+  }
+  function closeCollabModal() {
+    var m = document.getElementById('collabModal'); if (m) m.style.display = 'none';
+  }
+
+  // ── Init ───────────────────────────────────────────────────────
+  readUrlState();
+  fetchUserProfile();
+  fetchArtistFolders();
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+</body>
+</html>

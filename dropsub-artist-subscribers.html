@@ -260,7 +260,7 @@
   </div>
   <div class="upload-cta-right">
     <a class="btn-cta-ghost" href="dropsub-artist-dashboard.html">← Dashboard</a>
-    <a class="btn-upload-now" href="dropsub-artist-dashboard.html"><i data-lucide="folder-open"></i> Manage Drops</a>
+    <a class="btn-upload-now" href="dropsub-artist-drops.html"><i data-lucide="folder-open"></i> Manage Drops</a>
   </div>
 </div>
 
@@ -291,7 +291,7 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
+    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="navFoldersBadge">N/A</span></a>
     <a class="nav-item" href="dropsub-artist-dashboard.html#upload"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
     <a class="nav-item active" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">N/A</span></a>
 
@@ -582,17 +582,17 @@
     var statusPill = '<span class="status-pill ' + statusPillClass + '">' + statusLabel + '</span>';
 
     var d = s.created_at ? new Date(s.created_at) : null;
-    var since = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '—';
+    var since = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '-';
 
     var monthly = s.price_cents != null
       ? '$' + (s.price_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-      : '—';
+      : '-';
 
     return '<td><div class="sub-ident"><div class="sub-avatar">' + avatarHtml + '</div><div>'
       + '<div class="sub-name">' + (s.fan_name || s.fan_username || 'Fan') + '</div>'
       + '<div class="sub-username">' + (s.fan_username ? '@' + s.fan_username : '') + '</div>'
       + '</div></div></td>'
-      + '<td style="font-size:.8rem;color:#0E0E0E;">' + (s.folder_name || '—') + '</td>'
+      + '<td style="font-size:.8rem;color:#0E0E0E;">' + (s.folder_name || '-') + '</td>'
       + '<td>' + accessBadge + '</td>'
       + '<td>' + statusPill + '</td>'
       + '<td style="font-size:.78rem;color:#5A5651;">' + since + '</td>'

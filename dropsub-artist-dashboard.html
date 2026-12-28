@@ -388,61 +388,6 @@
 
     /* ── RIGHT SIDEBAR ────────────────────────── */
 
-    /* Mobile upload card — HERO FEATURE */
-    .mobile-upload-card {
-      background: #0E0E0E;
-      border: 1px solid rgba(43,43,43,0.2);
-      border-radius: 14px; padding: 20px;
-      position: relative; overflow: hidden;
-    }
-    .mobile-upload-card::before {
-      content: '';
-      position: absolute; top: -30px; right: -30px;
-      width: 120px; height: 120px; border-radius: 50%;
-      background: rgba(80,200,120,.08);
-      pointer-events: none;
-    }
-    .mu-label {
-      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
-      letter-spacing: 0.08em; text-transform: uppercase; color: #50C878; margin-bottom: 10px;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .mu-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #50C878; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
-    .mu-title { font-size: .95rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
-    .mu-desc { font-size: .75rem; color: #DFDDDA; line-height: 1.5; margin-bottom: 16px; }
-
-    /* QR code mock */
-    .qr-wrap {
-      background: #fff; border-radius: 10px; padding: 10px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px; cursor: pointer;
-      transition: transform .2s;
-    }
-    .qr-wrap:hover { transform: scale(1.02); }
-    .qr-svg { width: 100%; max-width: 130px; height: auto; display: block; margin: 0 auto; }
-
-    .mu-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-    .mu-step { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: rgba(255,255,255,0.8); }
-    .mu-step-num {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #FFFFFF; border: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: .65rem; font-weight: 700; flex-shrink: 0; color: #0E0E0E;
-    }
-    .mu-copy-link {
-      display: flex; align-items: center;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
-      border-radius: 8px; overflow: hidden;
-    }
-    .mu-link-text { flex: 1; padding: 8px 10px; font-size: .72rem; color: #5A5651; font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .mu-copy-btn {
-      padding: 8px 12px; background: #0E0E0E; border: none;
-      font-family: inherit; font-size: .7rem; font-weight: 700; color: #fff;
-      cursor: pointer; transition: background .15s; flex-shrink: 0;
-    }
-    .mu-copy-btn:hover { background: #0E0E0E; }
-
     /* Recent activity */
     .activity-list { padding: 4px 0; }
     .activity-item {
@@ -1045,7 +990,7 @@
 
     <div class="nav-section-label">Manage</div>
     <a class="nav-item active" href="dropsub-artist-dashboard.html"><span class="nav-icon"><i data-lucide="bar-chart-2"></i></span>Dashboard</a>
-    <a class="nav-item" onclick="document.getElementById('dropsSection').scrollIntoView({behavior:'smooth'});document.getElementById('dropsSection').classList.add('panel-highlight');setTimeout(function(){document.getElementById('dropsSection').classList.remove('panel-highlight');},1200)"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="dropsBadge">0</span></a>
+    <a class="nav-item" href="dropsub-artist-drops.html"><span class="nav-icon"><i data-lucide="folder-open"></i></span>Drops<span class="nav-badge" id="dropsBadge">0</span></a>
     <a class="nav-item" onclick="openUploadModal()"><span class="nav-icon"><i data-lucide="upload"></i></span>Upload Content</a>
     <a class="nav-item" href="dropsub-artist-subscribers.html"><span class="nav-icon"><i data-lucide="users"></i></span>Subscribers<span class="nav-badge" id="navSubsBadge">0</span></a>
 
@@ -1085,7 +1030,7 @@
           <div class="stat-card-value blue" id="statSubsValue">N/A</div>
           <div class="stat-card-delta neutral" id="statSubsDelta">Total active</div>
         </div>
-        <div class="stat-card" onclick="document.getElementById('dropsSection').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">
+        <div class="stat-card" onclick="window.location.href='dropsub-artist-drops.html'" style="cursor:pointer">
           <div class="stat-card-top">
             <div class="stat-card-label">Total Files</div>
             <div class="stat-card-icon"><i data-lucide="folder"></i></div>
@@ -1093,7 +1038,7 @@
           <div class="stat-card-value" id="statFilesValue">N/A</div>
           <div class="stat-card-delta neutral" id="statFilesDelta">Across folders</div>
         </div>
-        <div class="stat-card" onclick="document.getElementById('dropsSection').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">
+        <div class="stat-card" onclick="window.location.href='dropsub-artist-drops.html'" style="cursor:pointer">
           <div class="stat-card-top">
             <div class="stat-card-label">Storage Used</div>
             <div class="stat-card-icon"><i data-lucide="cloud"></i></div>
@@ -1109,44 +1054,29 @@
         <!-- Folders panel -->
         <div class="panel" id="dropsSection">
           <div class="panel-header">
-            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-              <div class="panel-title">
-                <i data-lucide="folder-open"></i> Drops
-                <span id="dropsFolderCount" style="font-size:.7rem;font-weight:700;color:#FFFFFF;background:#0E0E0E;padding:2px 8px;border-radius:10px;">0 folders</span>
-              </div>
-              <div class="drops-view-tabs">
-                <button class="dvt-tab active" id="dvtActive" onclick="setDropsView('active')">Active</button>
-                <button class="dvt-tab" id="dvtArchived" onclick="setDropsView('archived')">Archived</button>
-              </div>
+            <div class="panel-title">
+              <i data-lucide="folder-open"></i> Recent Drops
+              <span id="dropsFolderCount" style="font-size:.7rem;font-weight:700;color:#FFFFFF;background:#0E0E0E;padding:2px 8px;border-radius:10px;">0 folders</span>
             </div>
             <div class="panel-actions">
+              <a class="panel-btn" href="dropsub-artist-drops.html" style="text-decoration:none;">View all drops</a>
               <button class="panel-btn primary" id="newDropBtn" style="padding:7px 16px;font-size:.8rem;" onclick="openCreateModal()">+ New Drop</button>
             </div>
-          </div>
-          <div class="drops-toolbar">
-            <button class="dtb-btn" onclick="openUploadModal()"><span><i data-lucide="upload"></i></span> UPLOAD</button>
-            <button class="dtb-btn" onclick="openCreateModal()"><span><i data-lucide="pencil"></i></span> CREATE</button>
-            <button class="dtb-btn" id="organizeBtn" onclick="toggleOrganizeMode()"><span><i data-lucide="folder"></i></span> ORGANIZE</button>
-            <button class="dtb-btn" id="organizeDoneBtn" style="display:none;background:#0E0E0E;color:#fff;border-color:#0E0E0E;" onclick="toggleOrganizeMode()"><span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></span> DONE</button>
           </div>
           <div class="table-scroll"><table class="folder-table">
             <colgroup>
               <col>
               <col style="width:140px">
-              <col style="width:110px">
               <col style="width:120px">
               <col style="width:110px">
-              <col style="width:120px">
               <col style="width:120px">
             </colgroup>
             <thead>
               <tr>
                 <th>Folder</th>
                 <th>Access</th>
-                <th>Revenue</th>
-                <th>Subscribers</th>
-                <th>Added</th>
                 <th>Status</th>
+                <th>Added</th>
                 <th style="text-align:right;padding-right:16px;">Actions</th>
               </tr>
             </thead>
@@ -1158,26 +1088,6 @@
 
       <!-- Cards row -->
       <div class="cards-row">
-
-          <!-- Mobile upload — HERO FEATURE -->
-          <div class="mobile-upload-card">
-            <div class="mu-label"><div class="mu-label-dot"></div>Mobile Upload</div>
-            <div class="mu-title"><i data-lucide="smartphone"></i> Upload from your phone</div>
-            <div class="mu-desc">Scan this QR code on your phone to instantly upload photos and videos from your camera roll directly to your archive.</div>
-            <div class="qr-wrap" onclick="openQRModal()">
-              <div id="qrcode-sidebar" style="width:130px;height:130px;display:block;margin:0 auto;border-radius:6px;overflow:hidden;"></div>
-            </div>
-            <div class="mu-steps">
-              <div class="mu-step"><div class="mu-step-num">1</div>Open your phone camera</div>
-              <div class="mu-step"><div class="mu-step-num">2</div>Scan the QR code above</div>
-              <div class="mu-step"><div class="mu-step-num">3</div>Select photos or videos</div>
-              <div class="mu-step"><div class="mu-step-num">4</div>Choose folder and tier, done</div>
-            </div>
-            <div class="mu-copy-link">
-              <div class="mu-link-text" id="muLinkText">dropsub.com/dropsub-upload.html</div>
-              <button class="mu-copy-btn" onclick="copyLink()">Copy</button>
-            </div>
-          </div>
 
           <!-- Earnings chart -->
           <div class="panel">
@@ -1578,7 +1488,7 @@
           <div class="cover-tabs">
             <button class="cover-tab active" id="ctabPick" onclick="switchCoverTab('pick')"><i data-lucide="folder"></i> From uploads</button>
             <button class="cover-tab" id="ctabUpload" onclick="switchCoverTab('upload')"><i data-lucide="upload"></i> Upload new</button>
-            <button class="cover-tab" id="ctabClear" onclick="switchCoverTab('clear')">✕ Clear</button>
+            <button class="cover-tab" id="ctabClear" onclick="switchCoverTab('clear')">&times; Clear</button>
           </div>
           <div class="cover-pane active" id="cpanePick">
             <div class="cover-grid" id="editCoverGrid">
@@ -1707,16 +1617,17 @@
 
   function setDropsView(view) {
     _dropsView = view;
-    document.getElementById('dvtActive').classList.toggle('active', view === 'active');
-    document.getElementById('dvtArchived').classList.toggle('active', view === 'archived');
-    document.getElementById('newDropBtn').style.display = view === 'active' ? '' : 'none';
+    var e;
+    if ((e = document.getElementById('dvtActive')))   e.classList.toggle('active', view === 'active');
+    if ((e = document.getElementById('dvtArchived'))) e.classList.toggle('active', view === 'archived');
+    if ((e = document.getElementById('newDropBtn')))  e.style.display = view === 'active' ? '' : 'none';
     fetchArtistFolders();
   }
 
   function fetchArtistFolders() {
     console.log('[fetchArtistFolders] called, _currentArtistId:', window._currentArtistId, 'view:', _dropsView);
     var tbody = document.getElementById('folderTableBody');
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:#5A5651;">Loading folders…</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#5A5651;">Loading folders…</td></tr>';
     if (!window._currentArtistId) {
       console.log('[fetchArtistFolders] no artist ID yet, retrying in 800ms');
       setTimeout(fetchArtistFolders, 800);
@@ -1749,67 +1660,44 @@
     _currentFolders = folders;
     var countEl = document.getElementById('dropsFolderCount');
     if (countEl) countEl.textContent = folders.length + ' folder' + (folders.length !== 1 ? 's' : '');
-    if (_dropsView === 'active') {
-      var badge = document.getElementById('dropsBadge');
-      if (badge) badge.textContent = folders.length;
-    }
-    const tbody = document.getElementById('folderTableBody');
-    if (!folders || !folders.length) {
-      var emptyMsg = _dropsView === 'archived'
-        ? 'No archived folders.'
-        : 'No active drops — click + New Drop to get started.';
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:#5A5651;">' + emptyMsg + '</td></tr>';
+    var badge = document.getElementById('dropsBadge');
+    if (badge) badge.textContent = folders.length;
+    var tbody = document.getElementById('folderTableBody');
+    var display = folders.slice(0, 5);
+    if (!display.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#5A5651;">No drops yet — click + New Drop to get started.</td></tr>';
       return;
     }
-    tbody.innerHTML = folders.map((f, idx) => {
-      // Support both API field names (access_type, file_count, created_at) and legacy demo names (type, files, date)
-      const type = f.access_type || f.type || 'sub';
-      const fileCount = f.file_count || f.files || 0;
-      const dateStr = f.created_at || f.event_date || f.date || null;
-      const icon = f.icon || (type === 'premium' ? '<i data-lucide="star"></i>' : '<i data-lucide="folder"></i>');
-      const rawRev = f.revenue_cents != null ? f.revenue_cents / 100 : (typeof f.revenue === 'number' ? f.revenue : null);
-      const revenue = rawRev != null
-        ? '$' + rawRev.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-        : '$0.00';
-      const subs = f.subs != null ? f.subs : 0;
-      const size = f.size || '—';
-
-      const badge = type === 'sub' || type === 'subscription'
+    tbody.innerHTML = display.map(function(f, idx) {
+      var type = f.access_type || f.type || 'sub';
+      var fileCount = f.file_count || f.files || 0;
+      var dateStr = f.created_at || f.event_date || f.date || null;
+      var icon = type === 'premium' ? '<i data-lucide="star"></i>' : '<i data-lucide="folder"></i>';
+      var accessBadge = type === 'sub' || type === 'subscription'
         ? '<span class="access-badge sub">SUBSCRIPTION</span>'
         : type === 'free'
         ? '<span class="access-badge free">FREE</span>'
         : '<span class="access-badge premium"><i data-lucide="star"></i> PREMIUM</span>';
-      const d = dateStr ? new Date(dateStr) : null;
-      const date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '—';
-      const collabOn = f.is_collab === true;
-      const isPublic = f.is_public !== false;
-      const trDragAttrs = _organizeMode
-        ? `draggable="true" ondragstart="startFolderDrag(${idx},this)" ondragover="overFolderDrag(${idx},event,this)" ondragleave="leaveFolderDrag(this)" ondrop="dropFolderDrag(${idx},event)" ondragend="endFolderDrag()"`
-        : `onclick="console.log('folder clicked, id:', '${f.id}', 'artist_id:', '${f.artist_id}'); window.location.href='dropsub-content-viewer.html?folder_id=${f.id}&artist_id=${f.artist_id}'"`;
-      return `
-        <tr style="cursor:${_organizeMode ? 'grab' : 'pointer'}" ${trDragAttrs}>
-          <td>
-            <div class="folder-name-cell">
-              <span class="folder-icon">${icon}</span>
-              <div>
-                <div class="folder-name">${f.name}</div>
-                <div class="folder-meta">${fileCount.toLocaleString()} files · ${size}</div>
-              </div>
-              ${collabOn ? '<span class="collab-badge">COLLAB</span>' : ''}
-            </div>
-          </td>
-          <td>${badge}</td>
-          <td class="revenue-cell">${revenue}</td>
-          <td class="subs-cell">${typeof subs === 'number' ? subs.toLocaleString() : subs}</td>
-          <td style="font-size:.75rem;color:#5A5651;white-space:nowrap;">${date}</td>
-          <td><button class="privacy-toggle-btn ${isPublic ? 'pub' : 'priv'}" onclick="event.stopPropagation();toggleFolderPrivacy(${idx})" title="${isPublic ? 'Public — click to make private' : 'Private — click to make public'}">${isPublic ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Public' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private'}</button></td>
-          <td style="text-align:right;padding-right:16px;padding-left:8px;">
-            <div style="display:inline-flex;align-items:center;gap:6px;">
-              <button class="share-link-btn" type="button" aria-label="Share link" onclick="event.stopPropagation();shareFolderLink('${f.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
-              <div class="fol-btn" onclick="event.stopPropagation();openMoreMenu(${idx},this)" title="More options"><i data-lucide="more-horizontal"></i></div>
-            </div>
-          </td>
-        </tr>`;
+      var d = dateStr ? new Date(dateStr) : null;
+      var date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '—';
+      var collabOn = f.is_collab === true;
+      var isPublic = f.is_public !== false;
+      var size = f.size || '';
+      var meta = fileCount === 1 ? '1 file' : fileCount.toLocaleString() + ' files';
+      if (size) meta += ' \xB7 ' + size;
+      return '<tr style="cursor:pointer" onclick="window.location.href=\'dropsub-content-viewer.html?folder_id=' + f.id + '&artist_id=' + f.artist_id + '\'">'
+        + '<td><div class="folder-name-cell"><span class="folder-icon">' + icon + '</span><div>'
+        + '<div class="folder-name">' + f.name + '</div>'
+        + '<div class="folder-meta">' + meta + '</div></div>'
+        + (collabOn ? '<span class="collab-badge">COLLAB</span>' : '')
+        + '</div></td>'
+        + '<td>' + accessBadge + '</td>'
+        + '<td><button class="privacy-toggle-btn ' + (isPublic ? 'pub' : 'priv') + '" onclick="event.stopPropagation();toggleFolderPrivacy(' + idx + ')" title="' + (isPublic ? 'Public' : 'Private') + '">' + (isPublic ? 'Public' : 'Private') + '</button></td>'
+        + '<td style="font-size:.75rem;color:#5A5651;white-space:nowrap;">' + date + '</td>'
+        + '<td style="text-align:right;padding-right:16px;padding-left:8px;"><div style="display:inline-flex;align-items:center;gap:6px;">'
+        + '<button class="share-link-btn" type="button" aria-label="Share link" onclick="event.stopPropagation();shareFolderLink(\'' + f.id + '\')"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>'
+        + '<div class="fol-btn" onclick="event.stopPropagation();openMoreMenu(' + idx + ',this)" title="More options"><i data-lucide="more-horizontal"></i></div>'
+        + '</div></td></tr>';
     }).join('');
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
@@ -2904,8 +2792,6 @@
              + '?artist_id='   + encodeURIComponent(window._currentArtistId)
              + '&upload_token=' + encodeURIComponent(data.upload_token);
       var displayUrl = 'dropsub.com/dropsub-upload.html';
-      var muLinkText = document.getElementById('muLinkText');
-      if (muLinkText) muLinkText.textContent = displayUrl;
       var qrModalUrl = document.getElementById('qrModalUrl');
       if (qrModalUrl) qrModalUrl.textContent = displayUrl;
       _qrDefs.forEach(function(q) {
@@ -3176,7 +3062,6 @@
   // ── QR codes (declared before init so initQRCodes() can reference them on first applyProfile call)
   var _qrUrl = 'https://www.dropsub.com/dropsub-upload.html';
   var _qrDefs = [
-    { id: 'qrcode-sidebar', size: 130 },
     { id: 'qrcode-phone',   size: 160 },
     { id: 'qrcode-modal',   size: 180 },
   ];
