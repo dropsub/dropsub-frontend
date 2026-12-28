@@ -422,7 +422,7 @@
     <div class="nav-divider"></div>
     <div class="nav-section-label">Revenue</div>
     <a class="nav-item active"><span class="nav-icon"><i data-lucide="trending-up"></i></span>Analytics</a>
-    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge">N/A</span></a>
+    <a class="nav-item" href="dropsub-payout-settings.html"><span class="nav-icon"><i data-lucide="credit-card"></i></span>Payouts<span class="nav-badge gold" id="navPayoutsBadge" style="display:none;"></span></a>
     <div class="nav-divider"></div>
     <div class="nav-section-label">Settings</div>
     <a class="nav-item" href="dropsub-artist-profile.html"><span class="nav-icon"><i data-lucide="mic"></i></span>Artist Profile</a>
@@ -683,6 +683,21 @@
     return localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
   }
 
+  function fetchPayoutBadge(id) {
+    var el = document.getElementById('navPayoutsBadge');
+    if (!el) return;
+    fetch('https://api.dropsub.com/api/artists/' + id + '/stripe-balance', {
+      headers: { 'Authorization': 'Bearer ' + token() }
+    })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) {
+        if (!d || d.available == null) return;
+        el.textContent = '$' + (d.available / 100).toFixed(2);
+        el.style.display = '';
+      })
+      .catch(function() {});
+  }
+
   // ── Date range selector ──────────────────────────────────────
   function setRange(range) {
     currentRange = range;
@@ -709,7 +724,6 @@
     document.getElementById('sidebarRevenue').textContent   = fmtCurrency(s.total_revenue);
     document.getElementById('sidebarSubs').textContent      = fmtNum(s.active_subscribers);
     document.getElementById('navSubsBadge').textContent     = fmtNum(s.active_subscribers);
-    document.getElementById('navPayoutsBadge').textContent  = fmtCurrency(s.total_revenue);
   }
 
   function card(label, icon, value, colorClass, delta, deltaClass, cardId, extra) {
@@ -1258,6 +1272,7 @@
         if (window._artistId) {
           loadAnalytics(currentRange);
           loadStorageTier();
+          fetchPayoutBadge(window._artistId);
         }
       })
       .catch(function() {});
