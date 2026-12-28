@@ -256,18 +256,15 @@
     .panel-actions { display: flex; gap: 8px; }
     .panel-btn {
       display: flex; align-items: center; gap: 5px;
-      background: #0E0E0E; border: 1px solid #2B2B2B;
+      background: #0E0E0E; border: 1px solid #0E0E0E;
       border-radius: 6px; padding: 5px 10px;
-      font-size: .73rem; font-weight: 600; color: #FFFFFF;
+      font-size: .73rem; font-weight: 700; color: #FFFFFF;
       cursor: pointer; transition: all .15s; font-family: inherit;
     }
-    .panel-btn:hover { color: #50C878; border-color: #2B2B2B; }
-    .panel-btn.primary {
-      background: #0E0E0E;
-      border-color: transparent; color: #fff;
-      
-    }
-    .panel-btn.primary:hover { transform: translateY(-1px); }
+    .panel-btn:hover { background: #2B2B2B; border-color: #2B2B2B; color: #FFFFFF; }
+    .panel-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .panel-btn.primary { background: #0E0E0E; border-color: #0E0E0E; color: #FFFFFF; }
+    .panel-btn.primary:hover { background: #2B2B2B; border-color: #2B2B2B; }
 
     /* Drops toolbar inside panel */
     .drops-toolbar {

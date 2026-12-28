@@ -156,10 +156,13 @@
     .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
     .panel-title { font-size: .88rem; font-weight: 700; color: #0E0E0E; display: flex; align-items: center; gap: 8px; }
     .panel-actions { display: flex; gap: 8px; align-items: center; }
-    .panel-btn { display: flex; align-items: center; gap: 5px; background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 6px; padding: 5px 10px; font-size: .73rem; font-weight: 600; color: #5A5651; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
-    .panel-btn:hover { color: #0E0E0E; border-color: #DFDDDA; }
-    .panel-btn.primary { background: #DFDDDA; border-color: #0E0E0E; color: #0E0E0E; }
-    .panel-btn.primary:hover { background: #0E0E0E; }
+    .panel-btn { display: flex; align-items: center; gap: 5px; background: #0E0E0E; border: 1px solid #0E0E0E; border-radius: 6px; padding: 5px 10px; font-size: .73rem; font-weight: 700; color: #FFFFFF; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
+    .panel-btn:hover { background: #2B2B2B; border-color: #2B2B2B; color: #FFFFFF; }
+    .panel-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .panel-btn.primary { background: #0E0E0E; border-color: #0E0E0E; color: #FFFFFF; }
+    .panel-btn.primary:hover { background: #2B2B2B; border-color: #2B2B2B; }
+
+    .acct-id-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; border: 1.5px solid #5A5651; background: transparent; color: #0E0E0E; font-family: 'Courier New', Courier, monospace; font-size: .7rem; font-weight: 600; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; cursor: default; }
 
     /* ── STRIPE CONNECT PANEL ────────────────────── */
     #stripeConnectPanel { margin-bottom: 20px; }
@@ -270,7 +273,7 @@
     .bank-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
     .bank-card-name { font-size: .78rem; font-weight: 700; color: #0E0E0E; }
     .bank-card-type { font-size: .65rem; color: #5A5651; margin-top: 2px; text-transform: capitalize; }
-    .bank-logo { width: 32px; height: 22px; background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 800; color: #5A5651; letter-spacing: .03em; }
+    .bank-logo { width: 32px; height: 22px; background: #0E0E0E; border: 1px solid #0E0E0E; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 800; color: #FFFFFF; letter-spacing: .03em; }
     .bank-number { font-size: 1rem; font-weight: 700; letter-spacing: .2em; color: #5A5651; margin-bottom: 4px; }
     .bank-routing { font-size: .68rem; color: #5A5651; }
     .bank-update-row { display: flex; align-items: center; justify-content: space-between; }
@@ -523,7 +526,7 @@
             </div>
             <div class="connect-status-actions">
               <a class="btn-stripe-sm" id="enabledDashboardBtn" href="https://dashboard.stripe.com" target="_blank" rel="noopener">Stripe Dashboard ↗</a>
-              <span class="panel-btn" id="enabledAccountId" style="cursor:default;"></span>
+              <span class="acct-id-chip" id="enabledAccountId"></span>
             </div>
           </div>
           <div class="connect-divider"></div>

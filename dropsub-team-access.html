@@ -133,10 +133,11 @@
     .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
     .panel-title { font-size: .88rem; font-weight: 700; color: #0E0E0E; display: flex; align-items: center; gap: 8px; }
     .panel-actions { display: flex; gap: 8px; align-items: center; }
-    .panel-btn { display: flex; align-items: center; gap: 5px; background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 6px; padding: 5px 10px; font-size: .73rem; font-weight: 600; color: #5A5651; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
-    .panel-btn:hover { color: #0E0E0E; border-color: #DFDDDA; }
-    .panel-btn.primary { background: #DFDDDA; border-color: #0E0E0E; color: #0E0E0E; }
-    .panel-btn.primary:hover { background: #0E0E0E; }
+    .panel-btn { display: flex; align-items: center; gap: 5px; background: #0E0E0E; border: 1px solid #0E0E0E; border-radius: 6px; padding: 5px 10px; font-size: .73rem; font-weight: 700; color: #FFFFFF; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
+    .panel-btn:hover { background: #2B2B2B; border-color: #2B2B2B; color: #FFFFFF; }
+    .panel-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .panel-btn.primary { background: #0E0E0E; border-color: #0E0E0E; color: #FFFFFF; }
+    .panel-btn.primary:hover { background: #2B2B2B; border-color: #2B2B2B; }
 
     /* ── TEAM TABLE ─────────────────────────────────── */
     .team-table { width: 100%; border-collapse: collapse; }
