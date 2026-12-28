@@ -330,7 +330,58 @@
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: .85rem; color: #5A5651; transition: all .15s;
     }
-    .view-btn.active, .view-btn:hover { background: #0E0E0E; color: #fff; border-color: #0E0E0E; }
+    .view-btn.active { background: #0E0E0E; color: #fff; border-color: #0E0E0E; }
+    .view-btn:hover:not(.active) { background: #2B2B2B; color: #fff; border-color: #2B2B2B; }
+
+    /* Grid view */
+    #dropsGridArea { display: none; padding: 16px; }
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1199px) { .drops-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 899px)  { .drops-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 599px)  { .drops-grid { grid-template-columns: 1fr; } }
+
+    .drop-card {
+      background: #DFDDDA; border: 1px solid #C9C6C0; border-radius: 16px;
+      overflow: hidden; cursor: pointer; position: relative;
+      transition: border-color .15s;
+      outline: none;
+    }
+    .drop-card:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .drop-card:hover { border-color: #0E0E0E; }
+    .drop-card.row-premium-locked { opacity: .8; }
+    .drop-card-cover {
+      width: 100%; aspect-ratio: 1 / 1; background: #F0EEE9;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .drop-card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .drop-card-cover-icon { color: #C9C6C0; }
+    .drop-card-cover-icon svg { width: 40px; height: 40px; }
+    .drop-card-share {
+      position: absolute; top: 6px; right: 6px;
+      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      background: rgba(240,238,233,.85); border-radius: 50%; border: none; cursor: pointer;
+      color: #5A5651; transition: all .15s; padding: 0;
+    }
+    .drop-card-share:hover { background: #0E0E0E; color: #fff; }
+    .drop-card-cb {
+      position: absolute; top: 10px; left: 10px;
+      width: 20px; height: 20px; accent-color: #0E0E0E; cursor: pointer;
+    }
+    .drop-card-body { padding: 12px 14px 14px; }
+    .drop-card-name {
+      font-size: .88rem; font-weight: 700; color: #0E0E0E;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; line-height: 1.3; margin-bottom: 3px;
+    }
+    .drop-card-name.muted { color: #5A5651; }
+    .drop-card-artist { font-size: .72rem; color: #5A5651; margin-bottom: 6px; }
+    .drop-card-meta { font-size: .72rem; color: #5A5651; margin-bottom: 10px; }
+    .drop-card-access { display: flex; align-items: center; }
 
     /* File table */
     .file-area {
@@ -779,8 +830,8 @@
       <div class="toolbar-spacer"></div>
       <div style="font-size:.75rem; color:#5A5651; margin-right:8px;" id="folderCount">6 folders · 847 files</div>
       <div class="toolbar-view-toggle">
-        <div class="view-btn active" title="List view"><i data-lucide="menu"></i></div>
-        <div class="view-btn" onclick="showToast('Grid view coming soon!')">⊞</div>
+        <div class="view-btn active" id="viewBtnList" role="button" aria-pressed="true" title="List view" onclick="setDropsView('list')"><i data-lucide="menu"></i></div>
+        <div class="view-btn" id="viewBtnGrid" role="button" aria-pressed="false" title="Grid view" onclick="setDropsView('grid')"><i data-lucide="grid-2x2"></i></div>
       </div>
     </div>
 
@@ -802,6 +853,11 @@
           <!-- Populated by JS -->
         </tbody>
       </table>
+    </div>
+
+    <!-- Grid View -->
+    <div id="dropsGridArea">
+      <div class="drops-grid" id="dropsGrid"></div>
     </div>
   </main>
 
@@ -1753,7 +1809,8 @@
       var metaDiv = document.createElement('div');
       metaDiv.className   = 'file-date';
       if (isPremLocked) metaDiv.style.color = '#5A5651';
-      metaDiv.textContent = files + ' files · ' + size;
+      var fileLabel = files + (files === 1 ? ' file' : ' files');
+      metaDiv.textContent = size && size !== 'N/A' ? fileLabel + ' · ' + size : fileLabel;
       info.appendChild(metaDiv);
 
       if (isPremLocked && f.description) {
@@ -1815,7 +1872,7 @@
       tr.appendChild(tdBadge);
 
       // ── Date / Size / Files ───────────────────────────────────
-      [date ? formatDate(date) : 'N/A', size, String(files)].forEach(function(val) {
+      [date ? formatDate(date) : '', size && size !== 'N/A' ? size : '', String(files)].forEach(function(val) {
         var td = document.createElement('td');
         td.className = 'date-cell';
         if (isPremLocked) td.style.color = '#5A5651';
@@ -1858,7 +1915,203 @@
       tbody.appendChild(tr);
     });
     if (typeof lucide !== 'undefined') lucide.createIcons();
+    // Store for grid view
+    _currentFolderList = apiFolders;
+    if (_currentView === 'grid') renderGrid(_currentFolderList);
   }
+
+  // ── Grid view ────────────────────────────────────────────────
+  var _currentView = 'list';
+
+  function renderGrid(apiFolders) {
+    var grid = document.getElementById('dropsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    if (!apiFolders || !apiFolders.length) {
+      var empty = document.createElement('div');
+      empty.style.cssText = 'text-align:center;padding:40px 0;color:#5A5651;font-size:.82rem;grid-column:1/-1;';
+      empty.textContent = 'No drops yet. Check back soon.';
+      grid.appendChild(empty);
+      return;
+    }
+
+    // Gather selected IDs from list view to sync checkboxes
+    var selectedIds = {};
+    document.querySelectorAll('#fileTableBody tr').forEach(function(row) {
+      var cb = row.querySelector('input[type="checkbox"]');
+      if (cb && cb.checked) {
+        var rowF = apiFolders[Array.prototype.indexOf.call(row.parentNode.children, row)];
+        if (rowF) selectedIds[rowF.id] = true;
+      }
+    });
+
+    apiFolders.forEach(function(f, idx) {
+      var type      = f.access_type  || 'free';
+      var status    = f.access_status || 'free';
+      var isFree    = type === 'free';
+      var isSub     = type === 'subscription';
+      var isPrem    = type === 'premium';
+      var canAccess = status === 'free' || status === 'subscribed' || status === 'purchased';
+      var isPremLocked = isPrem && !canAccess;
+      var isPremOwned  = isPrem &&  canAccess;
+
+      var price = '';
+      if (isSub  && f.sub_price)       price = '$' + Number(f.sub_price).toFixed(2) + '/mo';
+      else if (isPrem && f.premium_price) price = '$' + Number(f.premium_price).toFixed(2);
+
+      var files = f.file_count || 0;
+      var fileLabel = files + (files === 1 ? ' file' : ' files');
+      var size  = formatBytes(f.size_bytes);
+      var date  = (f.event_date || f.created_at || '').split('T')[0];
+      var dateStr = date ? formatDate(date) : '';
+      var metaLine = size && size !== 'N/A' ? fileLabel + ' · ' + size : fileLabel;
+      if (dateStr) metaLine += ' · ' + dateStr;
+
+      var card = document.createElement('div');
+      card.className = 'drop-card' + (isPremLocked ? ' row-premium-locked' : '') + (isPremOwned ? ' row-premium-purchased' : '');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', f.name);
+
+      // Cover area
+      var coverDiv = document.createElement('div');
+      coverDiv.className = 'drop-card-cover';
+
+      // No cover_url on folder objects — show placeholder icon
+      var iconWrap = document.createElement('div');
+      iconWrap.className = 'drop-card-cover-icon';
+      iconWrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+      coverDiv.appendChild(iconWrap);
+
+      // Checkbox (top-left)
+      var cbEl = document.createElement('input');
+      cbEl.type = 'checkbox'; cbEl.className = 'drop-card-cb';
+      if (isPremLocked) { cbEl.disabled = true; cbEl.style.opacity = '0.3'; }
+      else cbEl.style.accentColor = isPremOwned ? 'var(--accent-gold)' : '#0E0E0E';
+      if (selectedIds[f.id]) cbEl.checked = true;
+      cbEl.addEventListener('click', function(e) { e.stopPropagation(); syncCardCheckbox(f.id, cbEl.checked); });
+      coverDiv.appendChild(cbEl);
+
+      // Share button (top-right, only if accessible)
+      if (canAccess) {
+        var shareBtn = document.createElement('button');
+        shareBtn.type = 'button'; shareBtn.className = 'drop-card-share';
+        shareBtn.setAttribute('aria-label', 'Share link');
+        shareBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>';
+        (function(fid) { shareBtn.addEventListener('click', function(e) { e.stopPropagation(); shareFolderLink(fid); }); })(f.id);
+        coverDiv.appendChild(shareBtn);
+      }
+      card.appendChild(coverDiv);
+
+      // Body
+      var body = document.createElement('div');
+      body.className = 'drop-card-body';
+
+      var nameDiv = document.createElement('div');
+      nameDiv.className = 'drop-card-name' + (isPremLocked ? ' muted' : '');
+      nameDiv.textContent = f.name;
+      body.appendChild(nameDiv);
+
+      if (currentArtist) {
+        var artistDiv = document.createElement('div');
+        artistDiv.className = 'drop-card-artist';
+        artistDiv.textContent = currentArtist;
+        body.appendChild(artistDiv);
+      }
+
+      var metaDiv = document.createElement('div');
+      metaDiv.className = 'drop-card-meta';
+      metaDiv.textContent = metaLine;
+      body.appendChild(metaDiv);
+
+      // Access state
+      var accessDiv = document.createElement('div');
+      accessDiv.className = 'drop-card-access';
+      if (canAccess && !isPremOwned) {
+        var viewBtn = document.createElement('button');
+        viewBtn.style.cssText = 'background:#0E0E0E;border:none;color:#fff;border-radius:16px;padding:5px 12px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;';
+        viewBtn.textContent = 'View Drop';
+        (function(fid) { viewBtn.addEventListener('click', function(e) { e.stopPropagation(); window.location.href = 'dropsub-content-viewer.html?folder_id=' + fid; }); })(f.id);
+        accessDiv.appendChild(viewBtn);
+      } else if (isSub && !canAccess) {
+        var subBadge = document.createElement('button');
+        subBadge.className = 'access-badge subscription';
+        subBadge.style.cssText = 'border:none;cursor:pointer;font-family:inherit;';
+        subBadge.textContent = price ? 'Subscribe · ' + price : 'Subscribe';
+        (function(fid) { subBadge.addEventListener('click', function(e) { e.stopPropagation(); startCheckout('subscribe', fid, subBadge); }); })(f.id);
+        accessDiv.appendChild(subBadge);
+      } else if (isPremOwned) {
+        var ownBadge = document.createElement('span');
+        ownBadge.className = 'purchased-badge';
+        ownBadge.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> PURCHASED';
+        accessDiv.appendChild(ownBadge);
+      } else {
+        var buyBtn = document.createElement('button');
+        buyBtn.className = 'purchase-cta';
+        buyBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Buy ' + price;
+        (function(fid) { buyBtn.addEventListener('click', function(e) { e.stopPropagation(); startCheckout('purchase', fid, buyBtn); }); })(f.id);
+        accessDiv.appendChild(buyBtn);
+      }
+      body.appendChild(accessDiv);
+      card.appendChild(body);
+
+      // Card click — select folder (same as list row click)
+      (function(folder, cardEl, access, sub, prem, pLocked, pOwned, pr, desc) {
+        cardEl.addEventListener('click', function() {
+          if (!access && sub)    handleRowClick('subscription', folder.name, pr, folder.id);
+          if (!access && pLocked) handlePremiumData(folder.name, pr, desc, folder.id);
+        });
+        cardEl.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardEl.click(); }
+        });
+      })(f, card, canAccess, isSub, isPrem, isPremLocked, isPremOwned, price, f.description || '');
+
+      grid.appendChild(card);
+    });
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  function syncCardCheckbox(folderId, checked) {
+    // Sync to list view row
+    var rows = document.querySelectorAll('#fileTableBody tr');
+    _currentFolderList.forEach(function(f, idx) {
+      if (f.id === folderId && rows[idx]) {
+        var cb = rows[idx].querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = checked;
+      }
+    });
+  }
+
+  function setDropsView(view) {
+    _currentView = view;
+    var listArea = document.getElementById('fanDropsArea');
+    var gridArea = document.getElementById('dropsGridArea');
+    var btnList  = document.getElementById('viewBtnList');
+    var btnGrid  = document.getElementById('viewBtnGrid');
+    if (view === 'grid') {
+      listArea.style.display = 'none';
+      gridArea.style.display = 'block';
+      btnList.classList.remove('active'); btnList.setAttribute('aria-pressed', 'false');
+      btnGrid.classList.add('active');    btnGrid.setAttribute('aria-pressed', 'true');
+      renderGrid(_currentFolderList);
+    } else {
+      listArea.style.display = '';
+      gridArea.style.display = 'none';
+      btnList.classList.add('active');    btnList.setAttribute('aria-pressed', 'true');
+      btnGrid.classList.remove('active'); btnGrid.setAttribute('aria-pressed', 'false');
+    }
+    try { localStorage.setItem('dropsub_fan_view', view); } catch(e) {}
+  }
+
+  // Restore saved view preference
+  (function() {
+    try {
+      var saved = localStorage.getItem('dropsub_fan_view');
+      if (saved === 'grid') setDropsView('grid');
+    } catch(e) {}
+  })();
 
   // ── Fan stats widget ─────────────────────────────────────────
   function loadFanStats() {
