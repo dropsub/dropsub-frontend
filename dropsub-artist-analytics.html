@@ -51,6 +51,9 @@
     html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
     .topnav-left { display: flex; align-items: center; gap: 16px; }
@@ -89,7 +92,7 @@
     .btn-cta-ghost { display: flex; align-items: center; gap: 7px; background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 20px; padding: 7px 14px; font-size: .78rem; font-weight: 600; color: #5A5651; cursor: pointer; transition: all .15s; text-decoration: none; }
     .btn-cta-ghost:hover { border-color: #0E0E0E; color: #0E0E0E; }
     .btn-upload-now { display: flex; align-items: center; gap: 7px; background: #0E0E0E; border: none; border-radius: 20px; padding: 8px 16px; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit;  text-decoration: none; }
-    .btn-upload-now:hover { transform: translateY(-1px);  }
+    .btn-upload-now:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px);  }
 
     /* ── APP SHELL ────────────────────────────────── */
     .app-shell { flex: 1; display: flex; overflow: hidden; }

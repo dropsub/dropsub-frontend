@@ -54,6 +54,9 @@
     }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── BACKGROUND ─────────────────────────────── */
     @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(25px,-20px); } }
 
@@ -244,7 +247,7 @@
       transition: all .15s; position: relative; overflow: hidden;
       
     }
-    .btn-pay:hover { transform: translateY(-2px);  }
+    .btn-pay:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-2px);  }
     .btn-pay:active { transform: translateY(0); }
     .btn-pay.loading { pointer-events: none; opacity: .85; }
     .btn-pay-text { transition: opacity .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -393,7 +396,7 @@
       transition: all .15s; text-decoration: none; display: flex;
       align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-success-primary:hover { transform: translateY(-1px); }
+    .btn-success-primary:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px); }
     .btn-success-ghost {
       flex: 1; padding: 12px; border-radius: 10px;
       background: #DFDDDA; border: 1px solid #DFDDDA;

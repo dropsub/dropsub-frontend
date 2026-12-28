@@ -15,34 +15,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-    --black:     #0E0E0E;
-    --emerald:      #50C878;
-    --gray:      #DFDDDA;
-    --cream:     #F0EEE9;
-    --dark-gray: #2B2B2B;
-    --muted:     #5A5651;
-      --bg-deepest:    #F0EEE9;
-      --bg-dark:       #F0EEE9;
-      --bg-panel:      #DFDDDA;
-      --bg-card:       #DFDDDA;
-      --bg-hover:      #DFDDDA;
-      --blue-bright:   #0E0E0E;
-      --blue-mid:      #0E0E0E;
-      --blue-glow:     #0E0E0E;
-      --blue-dim:      #DFDDDA;
-      --accent-gold:   #0E0E0E;
-      --accent-amber:  #5A5651;
-      --text-white:    #ffffff;
-      --text-light:    #5A5651;
-      --text-mid:      #5A5651;
-      --text-dim:      #DFDDDA;
-      --border:        #DFDDDA;
-      --border-bright: #DFDDDA;
-      --radius:        8px;
-      --error:         #ff4f6a;
-      --success:       #1F7A4A;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --black:     #0E0E0E;
+      --emerald:   #50C878;
+      --gray:      #DFDDDA;
+      --cream:     #F0EEE9;
+      --dark-gray: #2B2B2B;
+      --muted:     #5A5651;
+      --radius:    8px;
+      --error:     #ff4f6a;
+      --success:   #1F7A4A;
     }
 
     html, body {
@@ -54,10 +36,13 @@
     }
     button, input, select, textarea { font-family: inherit; }
 
-    /* ── BACKGROUND ────────────────────────────── */
-    @keyframes drift {
-      0%,100% { transform: translate(0,0); }
-      50%      { transform: translate(30px,-25px); }
+    /* ── FOCUS VISIBLE ─────────────────────────── */
+    *:focus-visible {
+      outline: 2px solid #0E0E0E;
+      outline-offset: 2px;
+    }
+    .nav *:focus-visible {
+      outline-color: #FFFFFF;
     }
 
     /* ── NAV ───────────────────────────────────── */
@@ -74,14 +59,9 @@
       font-weight: 800; font-size: 1rem; text-decoration: none;
       color: #FFFFFF;
     }
-    .logo-icon {
-      width: 32px; height: 32px; background: #fff; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .logo-icon svg { width: 20px; height: 20px; }
     .nav-right { font-size: .83rem; color: rgba(255,255,255,0.75); }
     .nav-right a { color: #FFFFFF; text-decoration: none; font-weight: 500; }
-    .nav-right a:hover { color: #50C878; text-decoration: none; }
+    .nav-right a:hover { color: #50C878; }
 
     /* ── PAGE LAYOUT ───────────────────────────── */
     .page {
@@ -118,9 +98,7 @@
       margin: 0 8px;
       transition: background .3s;
     }
-    .step-item.done:not(:last-child)::after {
-      background: #0E0E0E;
-    }
+    .step-item.done:not(:last-child)::after { background: #0E0E0E; }
     .step-circle {
       width: 28px; height: 28px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -130,13 +108,10 @@
       transition: all .3s;
     }
     .step-item.active .step-circle {
-      border-color: #0E0E0E; color: #0E0E0E;
-      background: #DFDDDA;
-      
+      border-color: #0E0E0E; color: #0E0E0E; background: #DFDDDA;
     }
     .step-item.done .step-circle {
-      border-color: #0E0E0E; color: #fff;
-      background: #0E0E0E;
+      border-color: #0E0E0E; color: #fff; background: #0E0E0E;
     }
     .step-label {
       font-size: .72rem; font-weight: 600; color: #5A5651;
@@ -148,9 +123,8 @@
     /* ── CARD ──────────────────────────────────── */
     .card {
       background: #DFDDDA;
-      border: 1px solid #DFDDDA;
+      border: 1px solid #C9C6C0;
       border-radius: 16px; padding: 40px;
-      box-shadow: 0 24px 80px rgba(0,0,0,.45);
     }
 
     .card-header { margin-bottom: 28px; }
@@ -174,16 +148,19 @@
       position: relative; overflow: hidden;
     }
     .type-option:hover {
-      border-color: #DFDDDA;
+      border-color: #2B2B2B;
       background: #2B2B2B;
+      color: #FFFFFF;
     }
+    .type-option:hover .type-name,
+    .type-option:hover .type-desc { color: #FFFFFF; }
     .type-option.selected {
       border-color: #0E0E0E;
       background: rgba(43,43,43,0.08);
     }
     .type-option.selected-gold {
-      border-color: var(--accent-gold);
-      background: rgba(80,200,120,0.35);
+      border-color: #0E0E0E;
+      background: rgba(43,43,43,0.08);
     }
     .type-check {
       position: absolute; top: 10px; right: 10px;
@@ -196,7 +173,7 @@
     .type-check-gold {
       position: absolute; top: 10px; right: 10px;
       width: 18px; height: 18px; border-radius: 50%;
-      background: var(--accent-gold);
+      background: #0E0E0E;
       display: none; align-items: center; justify-content: center;
       font-size: .65rem; color: #F0EEE9;
     }
@@ -210,9 +187,7 @@
 
     /* ── FORM ──────────────────────────────────── */
     .form { display: flex; flex-direction: column; gap: 16px; }
-
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field-label {
       font-size: .78rem; font-weight: 600;
@@ -227,7 +202,6 @@
       color: #5A5651; pointer-events: none;
       display: flex; align-items: center;
     }
-    /* ── FORM CONTROLS ── */
     .field-input {
       width: 100%; padding: 11px 14px 11px 38px;
       background: #F0EEE9; border: 1.5px solid #5A5651;
@@ -239,18 +213,15 @@
     .field-input::placeholder { color: #5A5651; opacity: 1; }
     .field-input:hover { border-color: #0E0E0E; }
     .field-input:focus {
-      border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px;
+      border-color: #0E0E0E; outline: 2px solid #0E0E0E; outline-offset: 1px;
     }
     .field-input:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
     .field-input.error { border-color: var(--error); }
     .field-input.valid { border-color: var(--success); }
-    .field-error {
-      font-size: .72rem; color: var(--error); display: none;
-    }
+    .field-error { font-size: .72rem; color: var(--error); display: none; }
     .field-error.show { display: block; }
     .field-hint { font-size: .72rem; color: #5A5651; }
 
-    /* Select */
     .field-select {
       width: 100%; padding: 11px 14px;
       background: #F0EEE9; border: 1.5px solid #5A5651;
@@ -264,7 +235,7 @@
     }
     .field-select:hover { border-color: #0E0E0E; }
     .field-select:focus {
-      border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px;
+      border-color: #0E0E0E; outline: 2px solid #0E0E0E; outline-offset: 1px;
     }
     .field-select option { background: #F0EEE9; }
 
@@ -275,14 +246,10 @@
       color: #5A5651; cursor: pointer; background: none; border: none;
       padding: 2px; display: flex; align-items: center; transition: color .15s;
     }
-    .pwd-toggle:hover { color: #5A5651; }
-    .pwd-strength {
-      margin-top: 8px; display: none;
-    }
+    .pwd-toggle:hover { color: #0E0E0E; }
+    .pwd-strength { margin-top: 8px; display: none; }
     .pwd-strength.show { display: block; }
-    .pwd-bars {
-      display: flex; gap: 4px; margin-bottom: 5px;
-    }
+    .pwd-bars { display: flex; gap: 4px; margin-bottom: 5px; }
     .pwd-bar {
       flex: 1; height: 3px; border-radius: 2px;
       background: #DFDDDA; transition: background .3s;
@@ -307,9 +274,7 @@
     .terms-text a:hover { text-decoration: underline; }
 
     /* Divider */
-    .divider {
-      display: flex; align-items: center; gap: 12px;
-    }
+    .divider { display: flex; align-items: center; gap: 12px; }
     .divider-line { flex: 1; height: 1px; background: #DFDDDA; }
     .divider-text {
       font-size: .72rem; color: #5A5651; font-weight: 500;
@@ -320,18 +285,17 @@
     .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .social-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: #DFDDDA; border: 1px solid #DFDDDA;
+      background: #DFDDDA; border: 1px solid #C9C6C0;
       border-radius: var(--radius); padding: 10px 16px;
       font-size: .82rem; font-weight: 500; color: #5A5651;
       cursor: pointer; transition: all .15s; font-family: inherit;
     }
     .social-btn:hover {
-      background: #2B2B2B; border-color: #DFDDDA;
-      color: #0E0E0E;
+      background: #2B2B2B; border-color: #2B2B2B; color: #FFFFFF;
     }
     .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* Submit button */
+    /* Primary buttons */
     .btn-submit {
       width: 100%; padding: 13px;
       background: #0E0E0E;
@@ -339,12 +303,9 @@
       color: #fff; font-family: inherit; font-size: .9rem; font-weight: 700;
       cursor: pointer; letter-spacing: .02em;
       transition: all .15s; position: relative; overflow: hidden;
-      
     }
-    .btn-submit:hover {
-      transform: translateY(-1px);
-      
-    }
+    .btn-submit:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
     .btn-submit.loading { pointer-events: none; opacity: .8; }
     .btn-text { transition: opacity .2s; }
     .btn-spinner {
@@ -361,6 +322,15 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Back button */
+    .btn-back {
+      flex: 0 0 auto; width: 48px; padding: 13px 0;
+      background: #DFDDDA; border: 1px solid #C9C6C0; border-radius: var(--radius);
+      color: #5A5651; font-family: inherit; font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: all .15s; text-align: center;
+    }
+    .btn-back:hover { background: #CFCCC6; color: #0E0E0E; border-color: #CFCCC6; }
+
     /* Error banner */
     .error-banner {
       display: none; align-items: center; gap: 10px;
@@ -371,24 +341,20 @@
     .error-banner.show { display: flex; }
 
     /* ── SUCCESS STATE ─────────────────────────── */
-    .success-state {
-      display: none; text-align: center; padding: 20px 0;
-    }
+    .success-state { display: none; text-align: center; padding: 20px 0; }
     .success-state.show { display: block; }
     .success-icon {
       width: 72px; height: 72px; border-radius: 50%;
       background: rgba(31,122,74,.15); border: 2px solid var(--success);
       display: flex; align-items: center; justify-content: center;
-      font-size: 2rem; margin: 0 auto 20px;
+      margin: 0 auto 20px;
       animation: successPop .4s cubic-bezier(.22,1,.36,1);
     }
     @keyframes successPop {
       from { transform: scale(.5); opacity: 0; }
       to   { transform: scale(1); opacity: 1; }
     }
-    .success-title {
-      font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;
-    }
+    .success-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
     .success-sub {
       font-size: .88rem; color: #5A5651; line-height: 1.6; margin-bottom: 28px;
     }
@@ -399,17 +365,14 @@
       border: none; color: #fff; font-family: inherit;
       font-size: .9rem; font-weight: 700; cursor: pointer;
       transition: all .15s; text-decoration: none;
-      
     }
-    .btn-goto-dashboard:hover { transform: translateY(-2px); }
+    .btn-goto-dashboard:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-2px); }
 
     /* ── ARTIST EXTRA FIELDS ───────────────────── */
     .artist-fields {
-      display: none; flex-direction: column; gap: 16px;
-      padding-top: 4px;
+      display: none; flex-direction: column; gap: 16px; padding-top: 4px;
     }
     .artist-fields.show { display: flex; }
-
     .artist-note {
       display: flex; align-items: flex-start; gap: 10px;
       background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2);
@@ -419,12 +382,21 @@
     .artist-note-text { font-size: .78rem; color: #5A5651; line-height: 1.5; }
     .artist-note-text strong { color: #0E0E0E; }
 
+    /* ── INVITE GATE ───────────────────────────── */
+    .invite-info {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 20px;
+    }
+    .invite-info-text { font-size: .82rem; color: #5A5651; line-height: 1.5; }
+    .invite-info-text strong { color: #0E0E0E; }
+
     /* ── TOAST ─────────────────────────────────── */
     .toast {
       position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #2B2B2B; border: 1px solid #DFDDDA;
       border-radius: 24px; padding: 10px 20px;
-      font-size: .82rem; color: #0E0E0E; font-weight: 500;
+      font-size: .82rem; color: #FFFFFF; font-weight: 500;
       opacity: 0; transition: all .25s; z-index: 200; white-space: nowrap;
       box-shadow: 0 8px 24px rgba(0,0,0,.4);
     }
@@ -443,12 +415,11 @@
 </head>
 <body>
 
-
 <!-- ── NAV ──────────────────────────────────────── -->
 <nav class="nav">
-  <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
-</a>
+  <a class="logo" href="dropsub-landing.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;"></span>
+  </a>
   <div class="nav-right">
     Already have an account? <a href="dropsub-login.html">Sign in</a>
   </div>
@@ -462,7 +433,7 @@
     <div class="steps-bar" id="stepsBar">
       <div class="step-item active" id="step1-item">
         <div class="step-circle" id="step1-circle">1</div>
-        <span class="step-label">Account type</span>
+        <span class="step-label" id="step1-label">Account type</span>
       </div>
       <div class="step-item" id="step2-item">
         <div class="step-circle" id="step2-circle">2</div>
@@ -485,90 +456,96 @@
         </div>
 
         <div class="type-grid">
-          <div class="type-option" id="fanOption" onclick="selectType('fan')">
-            <div class="type-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>
+          <div class="type-option" id="fanOption" onclick="selectType('fan')" role="button" tabindex="0">
+            <div class="type-check"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <span class="type-icon"><i data-lucide="music"></i></span>
             <div class="type-name">Fan</div>
             <div class="type-desc">Browse and subscribe to artist archives and exclusive content drops.</div>
           </div>
-          <div class="type-option" id="artistOption" onclick="selectType('artist')">
-            <div class="type-check-gold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>
+          <div class="type-option" id="artistOption" onclick="selectType('artist')" role="button" tabindex="0">
+            <div class="type-check-gold"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <span class="type-icon"><i data-lucide="mic"></i></span>
             <div class="type-name">Artist / Manager</div>
             <div class="type-desc">Upload content, create folders, and monetize your archive.</div>
           </div>
         </div>
 
-        <!-- Social sign up -->
-        <div class="divider" style="margin-bottom:20px;">
-          <div class="divider-line"></div>
-          <span class="divider-text">Sign up with</span>
-          <div class="divider-line"></div>
-        </div>
-        <div class="social-row" style="margin-bottom:20px;">
-          <button class="social-btn" onclick="handleSocial('Google')">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-            </svg>
-            Continue with Google
-          </button>
-          <button class="social-btn" onclick="handleSocial('Apple')">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            Continue with Apple
-          </button>
-        </div>
-
-        <div class="divider" style="margin-bottom:20px;">
-          <div class="divider-line"></div>
-          <span class="divider-text">or with email</span>
-          <div class="divider-line"></div>
+        <!-- Social sign up (hidden when OAUTH_ENABLED = false) -->
+        <div id="oauthSection">
+          <div class="divider" style="margin-bottom:20px;">
+            <div class="divider-line"></div>
+            <span class="divider-text">Sign up with</span>
+            <div class="divider-line"></div>
+          </div>
+          <div class="social-row" style="margin-bottom:20px;">
+            <button class="social-btn" onclick="handleSocial('Google')">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Continue with Google
+            </button>
+            <button class="social-btn" onclick="handleSocial('Apple')">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              Continue with Apple
+            </button>
+          </div>
+          <div class="divider" style="margin-bottom:20px;">
+            <div class="divider-line"></div>
+            <span class="divider-text">or with email</span>
+            <div class="divider-line"></div>
+          </div>
         </div>
 
         <button class="btn-submit" onclick="goToStep2()">
-          <span class="btn-text" id="step1BtnText">Continue with email →</span>
+          <span class="btn-text" id="step1BtnText">Continue with email</span>
           <span class="btn-spinner"><div class="spinner-ring"></div></span>
         </button>
       </div>
 
-      <!-- ── ARTIST INVITE-ONLY ──────────────────── -->
+      <!-- ── ARTIST INVITE GATE ────────────────── -->
       <div id="stepInvite" style="display:none;">
         <div class="card-header">
-          <div class="card-title">Artist accounts are invite-only</div>
-          <div class="card-sub">Apply for early access to get started.</div>
+          <div class="card-title">Artist accounts are by invitation.</div>
+          <div class="card-sub">Apply for early access or enter an invite code if you have one.</div>
         </div>
 
-        <button class="btn-submit" onclick="window.location.href='dropsub-artist-apply.html'" style="margin-bottom:20px;">
-          <span class="btn-text">Apply for Artist Access →</span>
+        <a class="btn-submit" href="dropsub-artist-apply.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:20px;">Apply as an artist</a>
+
+        <div class="error-banner" id="inviteErrorBanner" style="margin-bottom:14px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="inviteErrorMsg">This invite code is not valid or has already been used.</span>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <div class="field-label">Have an invite code?</div>
+          <div class="field-wrap">
+            <input type="text" class="field-input no-icon" id="inviteCodeInput" placeholder="Enter your invite code" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="checkInviteCode()" style="margin-bottom:16px;">
+          <span class="btn-text" id="inviteBtnText">Continue with invite code</span>
+          <span class="btn-spinner"><div class="spinner-ring"></div></span>
         </button>
 
-        <div style="text-align:center; margin-bottom:16px;">
-          <a href="javascript:void(0)" onclick="toggleInviteInput()" id="inviteToggleLink" style="font-size:.82rem; color:#0E0E0E; text-decoration:none; font-weight:500;">Already have an invite code? Enter it here</a>
+        <div style="text-align:center;">
+          <a href="javascript:void(0)" onclick="goBackFromInvite()" style="font-size:.8rem;color:#5A5651;text-decoration:none;">Back</a>
         </div>
+      </div>
 
-        <div id="inviteCodeBlock" style="display:none;">
-          <div class="error-banner" id="inviteErrorBanner" style="margin-bottom:14px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span id="inviteErrorMsg">This invite code is not valid or has already been used.</span>
-          </div>
-          <div class="field" style="margin-bottom:14px;">
-            <div class="field-label">Invite code</div>
-            <div class="field-wrap">
-              <input type="text" class="field-input no-icon" id="inviteCodeInput" placeholder="Enter your invite code">
-            </div>
-          </div>
-          <button class="btn-submit" onclick="checkInviteCode()">
-            <span class="btn-text" id="inviteBtnText">Validate code →</span>
-            <span class="btn-spinner"><div class="spinner-ring"></div></span>
-          </button>
+      <!-- ── INVALID INVITE ────────────────────── -->
+      <div id="stepInvalidInvite" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">Invite link not valid</div>
+          <div class="card-sub">This invite link is not valid or has already been used.</div>
         </div>
-
-        <div style="text-align:center; margin-top:20px;">
-          <a href="javascript:void(0)" onclick="goBackFromInvite()" style="font-size:.8rem; color:#5A5651; text-decoration:none;">← Back</a>
+        <a class="btn-submit" href="dropsub-artist-apply.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:16px;">Apply as an artist</a>
+        <div style="text-align:center;">
+          <a href="dropsub-signup.html?role=fan" style="font-size:.82rem;color:#5A5651;text-decoration:none;font-weight:500;">Create a fan account instead</a>
         </div>
       </div>
 
@@ -586,14 +563,11 @@
 
         <div class="form" id="signupForm">
 
-          <!-- Name row -->
           <div class="form-row">
             <div class="field">
               <label class="field-label">First name</label>
               <div class="field-wrap">
-                <span class="field-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </span>
+                <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                 <input class="field-input" id="firstName" type="text" placeholder="First name" autocomplete="given-name"/>
               </div>
               <span class="field-error" id="firstNameError">First name is required.</span>
@@ -601,37 +575,29 @@
             <div class="field">
               <label class="field-label">Last name</label>
               <div class="field-wrap">
-                <span class="field-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </span>
+                <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                 <input class="field-input" id="lastName" type="text" placeholder="Last name" autocomplete="family-name"/>
               </div>
               <span class="field-error" id="lastNameError">Last name is required.</span>
             </div>
           </div>
 
-          <!-- Email -->
           <div class="field">
             <label class="field-label">Email address</label>
             <div class="field-wrap">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </span>
+              <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
               <input class="field-input" id="emailInput" type="email" placeholder="you@email.com" autocomplete="email"/>
             </div>
             <span class="field-error" id="emailError">Please enter a valid email address.</span>
           </div>
 
-          <!-- Username -->
           <div class="field">
             <label class="field-label">Username</label>
             <div class="field-wrap">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
+              <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
               <input class="field-input" id="username" type="text" placeholder="yourhandle" autocomplete="username" oninput="checkUsername(this)"/>
             </div>
-            <span class="field-error" id="usernameError">Username must be at least 3 characters, no spaces.</span>
+            <span class="field-error" id="usernameError">Username must be at least 3 characters, letters, numbers, and underscores only.</span>
             <span class="field-hint" id="usernameHint">dropsub.com/u/<strong id="usernamePreview">yourhandle</strong></span>
           </div>
 
@@ -639,24 +605,20 @@
           <div class="artist-fields" id="artistFields">
             <div class="artist-note">
               <div class="artist-note-icon"><i data-lucide="mic"></i></div>
-              <div class="artist-note-text"><strong>Artist / Manager account</strong>, you'll be able to upload content and monetize your archive after email verification.</div>
+              <div class="artist-note-text"><strong>Artist / Manager account</strong> - you can upload content and monetize your archive after email verification.</div>
             </div>
-
             <div class="field">
               <label class="field-label">Artist or project name</label>
               <div class="field-wrap">
-                <span class="field-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                </span>
+                <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
                 <input class="field-input" id="artistName" type="text" placeholder="e.g. MIYAVI, BangChan, Dead Boyz"/>
               </div>
               <span class="field-error" id="artistNameError">Artist name is required for artist accounts.</span>
             </div>
-
             <div class="field">
               <label class="field-label">Your role</label>
               <select class="field-select" id="artistRole">
-                <option value="">Select your role…</option>
+                <option value="">Select your role</option>
                 <option value="artist">Artist</option>
                 <option value="manager">Artist Manager</option>
                 <option value="assistant">Assistant / Team Member</option>
@@ -665,25 +627,19 @@
               </select>
               <span class="field-error" id="artistRoleError">Please select your role.</span>
             </div>
-
             <div class="field">
               <label class="field-label">Genre <span class="optional">(optional)</span></label>
               <div class="field-wrap">
-                <span class="field-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                </span>
+                <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                 <input class="field-input" id="genre" type="text" placeholder="e.g. Alternative Rock, K-Pop, Hip-Hop"/>
               </div>
             </div>
           </div>
 
-          <!-- Password -->
           <div class="field">
             <label class="field-label">Password</label>
             <div class="field-wrap pwd-wrap">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
+              <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
               <input class="field-input" id="passwordInput" type="password" placeholder="Min 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)"/>
               <button type="button" class="pwd-toggle" onclick="togglePwd('passwordInput', this)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -701,13 +657,10 @@
             <span class="field-error" id="passwordError">Password must be at least 8 characters.</span>
           </div>
 
-          <!-- Confirm password -->
           <div class="field">
             <label class="field-label">Confirm password</label>
             <div class="field-wrap pwd-wrap">
-              <span class="field-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
+              <span class="field-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
               <input class="field-input" id="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password"/>
               <button type="button" class="pwd-toggle" onclick="togglePwd('confirmPassword', this)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -716,19 +669,18 @@
             <span class="field-error" id="confirmError">Passwords do not match.</span>
           </div>
 
-          <!-- Terms -->
           <div class="terms-row">
             <input type="checkbox" class="terms-check" id="termsCheck"/>
             <div class="terms-text">
-              I agree to DropSub's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I understand that content is protected and may not be redistributed without permission.
+              I agree to DropSub's <a href="dropsub-terms.html">Terms of Service</a> and <a href="dropsub-privacy.html">Privacy Policy</a>. I understand that content is protected and may not be redistributed without permission.
             </div>
           </div>
           <span class="field-error" id="termsError">You must accept the terms to continue.</span>
 
         </div><!-- /form -->
 
-        <div style="display:flex; gap:10px; margin-top:20px;">
-          <button class="btn-submit" style="background:#DFDDDA;border:1px solid #DFDDDA;color:#5A5651;box-shadow:none;flex:0 0 auto;width:48px;" onclick="goBack()">←</button>
+        <div style="display:flex;gap:10px;margin-top:20px;" id="step2Actions">
+          <button class="btn-back" id="backBtn" onclick="goBack()">&#8592;</button>
           <button class="btn-submit" style="flex:1;" id="submitBtn" onclick="handleSignUp()">
             <span class="btn-text">Create account</span>
             <span class="btn-spinner"><div class="spinner-ring"></div></span>
@@ -740,12 +692,14 @@
       <!-- ── STEP 3: SUCCESS ───────────────────── -->
       <div id="stepThree" style="display:none;">
         <div class="success-state show">
-          <div class="success-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg></div>
+          <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F7A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
           <div class="success-title" id="successTitle">Welcome to DropSub!</div>
           <div class="success-sub" id="successSub">
-            Your account has been created. Check your email to verify your address, then explore your first artist archives.
+            Your account has been created. Check your email to verify your address, then sign in to start exploring artist archives.
           </div>
-          <a class="btn-goto-dashboard" href="dropsub-login.html">
+          <a class="btn-goto-dashboard" id="successBtn" href="dropsub-login.html">
             Sign in to your account
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
@@ -754,9 +708,14 @@
 
     </div><!-- /card -->
 
+    <!-- Below-card artist apply link (shown in fan-direct flow) -->
+    <div id="artistApplyLink" style="display:none;text-align:center;margin-top:16px;font-size:.82rem;color:#5A5651;">
+      Need an artist account? <a href="dropsub-artist-apply.html" style="color:#0E0E0E;font-weight:500;text-decoration:none;">Apply as an artist</a>
+    </div>
+
     <!-- Bottom sign-in link -->
-    <div style="text-align:center; margin-top:20px; font-size:.8rem; color:#5A5651;">
-      Already have an account? <a href="dropsub-login.html" style="color:#0E0E0E;text-decoration:none;font-weight:500;">Sign in →</a>
+    <div style="text-align:center;margin-top:20px;font-size:.8rem;color:#5A5651;">
+      Already have an account? <a href="dropsub-login.html" style="color:#0E0E0E;text-decoration:none;font-weight:500;">Sign in</a>
     </div>
 
   </div><!-- /signup-wrap -->
@@ -765,85 +724,198 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  let selectedType = 'fan'; // default
+  // ── Feature flags ────────────────────────────────
+  const OAUTH_ENABLED = false;
+
+  // ── Page state ───────────────────────────────────
+  let selectedType = 'fan';
   let currentStep = 1;
+  let validatedInviteCode = null; // set only when invite validated in this session
+  let backTarget = 'stepOne';     // which panel the back button returns to
+
+  // ── SVG check icon ───────────────────────────────
+  const CHECK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  // ── Step indicator helpers ────────────────────────
+  function markStepDone(n) {
+    var item   = document.getElementById('step' + n + '-item');
+    var circle = document.getElementById('step' + n + '-circle');
+    item.classList.remove('active');
+    item.classList.add('done');
+    circle.innerHTML = CHECK_SVG;
+  }
+  function markStepActive(n) {
+    document.getElementById('step' + n + '-item').classList.add('active');
+  }
+  function resetStep(n) {
+    var item   = document.getElementById('step' + n + '-item');
+    var circle = document.getElementById('step' + n + '-circle');
+    item.classList.remove('active', 'done');
+    circle.textContent = String(n);
+  }
+
+  // ── Hide OAuth if disabled ────────────────────────
+  if (!OAUTH_ENABLED) {
+    document.getElementById('oauthSection').style.display = 'none';
+  }
+
+  // ── Default fan selected ──────────────────────────
+  selectType('fan');
 
   // ── Account type selection ───────────────────────
   function selectType(type) {
     selectedType = type;
-    const fanOpt    = document.getElementById('fanOption');
-    const artistOpt = document.getElementById('artistOption');
+    var fanOpt    = document.getElementById('fanOption');
+    var artistOpt = document.getElementById('artistOption');
     fanOpt.classList.remove('selected', 'selected-gold');
     artistOpt.classList.remove('selected', 'selected-gold');
     if (type === 'fan') {
       fanOpt.classList.add('selected');
+      document.getElementById('step1BtnText').textContent = 'Continue as fan';
     } else {
       artistOpt.classList.add('selected-gold');
+      document.getElementById('step1BtnText').textContent = 'Continue as Artist / Manager';
     }
-    document.getElementById('step1BtnText').textContent =
-      type === 'fan' ? 'Continue as Fan →' : 'Continue as Artist / Manager →';
   }
 
-  // Default fan selected on load
-  selectType('fan');
+  // ── Route based on URL params ─────────────────────
+  (function initRoute() {
+    var params = new URLSearchParams(window.location.search);
+    var invite = params.get('invite');
+    var role   = params.get('role');
 
-  // ── Step navigation ──────────────────────────────
-  function goToStep2() {
-    document.getElementById('stepOne').style.display = 'none';
+    if (invite) {
+      var code = invite.trim().slice(0, 64).replace(/[^a-zA-Z0-9]/g, '');
+      if (code) {
+        enterInviteFlow(code);
+        return;
+      }
+    }
 
-    // Update step indicator
-    document.getElementById('step1-item').classList.remove('active');
-    document.getElementById('step1-item').classList.add('done');
-    document.getElementById('step1-circle').innerHTML = '<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:middle;flex-shrink:0'><polyline points='20 6 9 12 4 9'/></svg>';
-
-    if (selectedType === 'artist') {
-      // Artists are invite-only — show the application gate instead of the form
-      document.getElementById('stepInvite').style.display = 'block';
-      currentStep = 'invite';
+    if (role === 'fan') {
+      enterFanFlow(false); // false = came from URL, hide back
       return;
     }
 
-    document.getElementById('stepTwo').style.display = 'block';
-    document.getElementById('step2-item').classList.add('active');
-    document.getElementById('step2Title').textContent = 'Create your fan account';
-    document.getElementById('step2Sub').textContent = 'Fill in your details to get started.';
-    document.getElementById('artistFields').classList.remove('show');
+    if (role === 'artist') {
+      enterArtistGate(false); // false = came from URL, hide back
+      return;
+    }
+
+    // No role param: show type picker (default, stepOne already visible)
+  }());
+
+  // ── Fan flow ──────────────────────────────────────
+  function enterFanFlow(canGoBack) {
+    selectedType = 'fan';
+    validatedInviteCode = null;
+    backTarget = canGoBack ? 'stepOne' : null;
+
+    document.getElementById('step1-label').textContent = 'Sign up';
+    markStepDone(1);
+    document.getElementById('stepOne').style.display = 'none';
+    _showFanForm();
+
+    if (!canGoBack) {
+      document.getElementById('backBtn').style.display = 'none';
+    }
+    document.getElementById('artistApplyLink').style.display = 'block';
     currentStep = 2;
   }
 
+  function _showFanForm() {
+    document.getElementById('stepTwo').style.display = 'block';
+    markStepActive(2);
+    document.getElementById('step2Title').textContent = 'Create your fan account';
+    document.getElementById('step2Sub').textContent = 'Browse and subscribe to artist archives and exclusive content drops.';
+    document.getElementById('artistFields').classList.remove('show');
+  }
+
+  // ── Artist gate ───────────────────────────────────
+  function enterArtistGate(canGoBack) {
+    selectedType = 'artist';
+    validatedInviteCode = null;
+    backTarget = canGoBack ? 'stepOne' : null;
+
+    markStepDone(1);
+    document.getElementById('stepOne').style.display = 'none';
+    document.getElementById('stepInvite').style.display = 'block';
+    currentStep = 'invite';
+  }
+
+  // ── Invite URL flow ───────────────────────────────
+  function enterInviteFlow(code) {
+    selectedType = 'artist';
+    validatedInviteCode = null;
+    backTarget = null;
+
+    markStepDone(1);
+    document.getElementById('stepOne').style.display = 'none';
+    document.getElementById('stepInvite').style.display = 'block';
+    document.getElementById('inviteCodeInput').value = code;
+    currentStep = 'invite';
+
+    // Auto-validate; on failure show dedicated invalid-invite panel
+    checkInviteCode(true);
+  }
+
+  // ── goToStep2 (from type picker) ──────────────────
+  function goToStep2() {
+    if (selectedType === 'artist') {
+      enterArtistGate(true);
+      return;
+    }
+    // Fan selected in picker
+    history.replaceState(null, '', '?role=fan');
+    enterFanFlow(true);
+  }
+
+  // ── Back from step 2 ──────────────────────────────
   function goBack() {
     document.getElementById('stepTwo').style.display = 'none';
-    document.getElementById('stepOne').style.display = 'block';
-    document.getElementById('step1-item').classList.add('active');
-    document.getElementById('step1-item').classList.remove('done');
-    document.getElementById('step1-circle').textContent = '1';
-    document.getElementById('step2-item').classList.remove('active');
     document.getElementById('errorBanner').classList.remove('show');
-    currentStep = 1;
+    resetStep(2);
+
+    if (backTarget === 'stepInvite') {
+      validatedInviteCode = null;
+      document.getElementById('step1-item').classList.add('active');
+      document.getElementById('step1-item').classList.remove('done');
+      document.getElementById('step1-circle').textContent = '1';
+      document.getElementById('stepInvite').style.display = 'block';
+      document.getElementById('backBtn').style.display = '';
+      currentStep = 'invite';
+    } else {
+      // Back to type picker
+      history.replaceState(null, '', window.location.pathname);
+      document.getElementById('step1-label').textContent = 'Account type';
+      document.getElementById('step1-item').classList.add('active');
+      document.getElementById('step1-item').classList.remove('done');
+      document.getElementById('step1-circle').textContent = '1';
+      document.getElementById('stepOne').style.display = 'block';
+      document.getElementById('artistApplyLink').style.display = 'none';
+      selectType('fan');
+      currentStep = 1;
+    }
   }
 
-  // ── Artist invite gate ────────────────────────────
-  function toggleInviteInput() {
-    const block  = document.getElementById('inviteCodeBlock');
-    const isOpen = block.style.display === 'block';
-    block.style.display = isOpen ? 'none' : 'block';
-    document.getElementById('inviteToggleLink').style.display = isOpen ? 'inline' : 'none';
-  }
-
+  // ── Back from invite gate ─────────────────────────
   function goBackFromInvite() {
     document.getElementById('stepInvite').style.display = 'none';
-    document.getElementById('stepOne').style.display = 'block';
+    document.getElementById('inviteErrorBanner').classList.remove('show');
     document.getElementById('step1-item').classList.add('active');
     document.getElementById('step1-item').classList.remove('done');
     document.getElementById('step1-circle').textContent = '1';
+    document.getElementById('stepOne').style.display = 'block';
     currentStep = 1;
   }
 
-  async function checkInviteCode() {
-    const code         = document.getElementById('inviteCodeInput').value.trim();
-    const btn          = document.querySelector('#inviteCodeBlock .btn-submit');
-    const errorBanner  = document.getElementById('inviteErrorBanner');
-    const errorMsg     = document.getElementById('inviteErrorMsg');
+  // ── Invite code validation ────────────────────────
+  async function checkInviteCode(isAuto) {
+    var codeInput   = document.getElementById('inviteCodeInput');
+    var code        = codeInput.value.trim();
+    var btn         = document.querySelector('#stepInvite .btn-submit:last-of-type');
+    var errorBanner = document.getElementById('inviteErrorBanner');
+    var errorMsg    = document.getElementById('inviteErrorMsg');
     errorBanner.classList.remove('show');
 
     if (!code) {
@@ -852,86 +924,82 @@
       return;
     }
 
-    btn.classList.add('loading');
+    if (btn) btn.classList.add('loading');
     try {
-      const res  = await fetch(`https://api.dropsub.com/api/invites/validate?code=${encodeURIComponent(code)}`);
-      const data = await res.json();
+      var res  = await fetch('https://api.dropsub.com/api/invites/validate?code=' + encodeURIComponent(code));
+      var data = await res.json();
       if (data.valid) {
+        validatedInviteCode = code;
         document.getElementById('stepInvite').style.display = 'none';
         document.getElementById('stepTwo').style.display = 'block';
-        document.getElementById('step2-item').classList.add('active');
+        markStepActive(2);
         document.getElementById('step2Title').textContent = 'Create your artist account';
         document.getElementById('step2Sub').textContent = 'Tell us about yourself and your project.';
         document.getElementById('artistFields').classList.add('show');
+        backTarget = 'stepInvite';
+        document.getElementById('backBtn').style.display = '';
         currentStep = 2;
       } else {
-        errorMsg.textContent = 'This invite code is not valid or has already been used.';
-        errorBanner.classList.add('show');
+        if (isAuto) {
+          document.getElementById('stepInvite').style.display = 'none';
+          document.getElementById('stepInvalidInvite').style.display = 'block';
+        } else {
+          errorMsg.textContent = 'This invite code is not valid or has already been used.';
+          errorBanner.classList.add('show');
+        }
       }
-    } catch (err) {
+    } catch (e) {
       errorMsg.textContent = 'Something went wrong. Please try again.';
       errorBanner.classList.add('show');
     } finally {
-      btn.classList.remove('loading');
+      if (btn) btn.classList.remove('loading');
     }
   }
 
   // ── Username preview ─────────────────────────────
   function checkUsername(input) {
-    const val = input.value.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+    var val = input.value.replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
     input.value = val;
     document.getElementById('usernamePreview').textContent = val || 'yourhandle';
   }
 
   // ── Password strength ────────────────────────────
   function checkStrength(pwd) {
-    const str = document.getElementById('pwdStrength');
-    const bars = [
-      document.getElementById('bar1'),
-      document.getElementById('bar2'),
-      document.getElementById('bar3'),
-      document.getElementById('bar4'),
-    ];
-    const label = document.getElementById('pwdLabel');
-
+    var str   = document.getElementById('pwdStrength');
+    var bars  = ['bar1','bar2','bar3','bar4'].map(function(id){ return document.getElementById(id); });
+    var label = document.getElementById('pwdLabel');
     if (!pwd) { str.classList.remove('show'); return; }
     str.classList.add('show');
-
-    let score = 0;
+    var score = 0;
     if (pwd.length >= 8)  score++;
     if (pwd.length >= 12) score++;
     if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
     if (/[0-9!@#$%^&*]/.test(pwd)) score++;
-
-    bars.forEach((b, i) => {
+    bars.forEach(function(b, i) {
       b.className = 'pwd-bar';
-      if (i < score) {
-        b.classList.add(score <= 1 ? 'weak' : score <= 2 ? 'fair' : 'strong');
-      }
+      if (i < score) b.classList.add(score <= 1 ? 'weak' : score <= 2 ? 'fair' : 'strong');
     });
-
-    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    var labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
     label.textContent = labels[score] || 'Too short';
-    label.style.color = score <= 1 ? 'var(--error)' : score <= 2 ? 'var(--accent-gold)' : 'var(--success)';
+    label.style.color = score <= 1 ? 'var(--error)' : score <= 2 ? 'var(--muted)' : 'var(--success)';
   }
 
   // ── Password toggle ──────────────────────────────
-  function togglePwd(inputId, btn) {
-    const input = document.getElementById(inputId);
+  function togglePwd(inputId) {
+    var input = document.getElementById(inputId);
     input.type = input.type === 'password' ? 'text' : 'password';
   }
 
   // ── Validation helpers ───────────────────────────
   function setErr(inputId, errorId, show) {
-    const el = document.getElementById(inputId);
+    var el = document.getElementById(inputId);
     if (el) el.classList.toggle('error', show);
-    const er = document.getElementById(errorId);
+    var er = document.getElementById(errorId);
     if (er) er.classList.toggle('show', show);
   }
-
   function clearAllErrors() {
-    document.querySelectorAll('.field-input').forEach(i => i.classList.remove('error'));
-    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('.field-input').forEach(function(i){ i.classList.remove('error'); });
+    document.querySelectorAll('.field-error').forEach(function(e){ e.classList.remove('show'); });
     document.getElementById('errorBanner').classList.remove('show');
   }
 
@@ -939,33 +1007,30 @@
   function handleSignUp() {
     clearAllErrors();
 
-    const firstName = document.getElementById('firstName').value.trim();
-    const lastName  = document.getElementById('lastName').value.trim();
-    const email     = document.getElementById('emailInput').value.trim();
-    const username  = document.getElementById('username').value.trim();
-    const password  = document.getElementById('passwordInput').value;
-    const confirm   = document.getElementById('confirmPassword').value;
-    const terms     = document.getElementById('termsCheck').checked;
+    var firstName = document.getElementById('firstName').value.trim();
+    var lastName  = document.getElementById('lastName').value.trim();
+    var email     = document.getElementById('emailInput').value.trim();
+    var username  = document.getElementById('username').value.trim();
+    var password  = document.getElementById('passwordInput').value;
+    var confirm   = document.getElementById('confirmPassword').value;
+    var terms     = document.getElementById('termsCheck').checked;
 
-    let valid = true;
-
+    var valid = true;
     if (!firstName) { setErr('firstName', 'firstNameError', true); valid = false; }
-    if (!lastName)  { setErr('lastName', 'lastNameError', true); valid = false; }
+    if (!lastName)  { setErr('lastName',  'lastNameError',  true); valid = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('emailInput', 'emailError', true); valid = false; }
     if (username.length < 3) { setErr('username', 'usernameError', true); valid = false; }
     if (password.length < 8) { setErr('passwordInput', 'passwordError', true); valid = false; }
     if (password !== confirm) { setErr('confirmPassword', 'confirmError', true); valid = false; }
-    if (!terms) {
-      document.getElementById('termsError').classList.add('show');
-      valid = false;
-    }
+    if (!terms) { document.getElementById('termsError').classList.add('show'); valid = false; }
 
-    // Artist-specific validation
-    if (selectedType === 'artist') {
-      const artistName = document.getElementById('artistName').value.trim();
-      const role       = document.getElementById('artistRole').value;
+    // Artist validation only when invite was validated in-session
+    var isArtist = validatedInviteCode !== null;
+    if (isArtist) {
+      var artistName = document.getElementById('artistName').value.trim();
+      var artistRole = document.getElementById('artistRole').value;
       if (!artistName) { setErr('artistName', 'artistNameError', true); valid = false; }
-      if (!role)        { setErr('artistRole', 'artistRoleError', true); valid = false; }
+      if (!artistRole) { setErr('artistRole', 'artistRoleError', true); valid = false; }
     }
 
     if (!valid) {
@@ -974,28 +1039,28 @@
       return;
     }
 
-    // Loading
-    const btn = document.getElementById('submitBtn');
+    var btn = document.getElementById('submitBtn');
     btn.classList.add('loading');
 
-    const role = selectedType === 'artist'
+    // Role is determined solely by whether a valid invite was confirmed in-session
+    var role = isArtist
       ? (document.getElementById('artistRole').value || 'artist')
       : 'fan';
 
-    const signupBody = {
-      email,
-      password,
+    var signupBody = {
+      email:     email,
+      password:  password,
       full_name: firstName + ' ' + lastName,
-      role,
-      username,
+      role:      role,
+      username:  username,
     };
-    if (role !== 'fan') {
-      const artistNameVal = (document.getElementById('artistName').value || '').trim();
-      const genreVal      = (document.getElementById('genre').value || '').trim();
+
+    if (isArtist) {
+      var artistNameVal = (document.getElementById('artistName').value || '').trim();
+      var genreVal      = (document.getElementById('genre').value || '').trim();
       if (artistNameVal) signupBody.artist_name = artistNameVal;
       if (genreVal)      signupBody.genre = genreVal;
-      // Send the validated invite code for server-side enforcement
-      signupBody.invite_code = document.getElementById('inviteCodeInput').value.trim();
+      signupBody.invite_code = validatedInviteCode;
     }
 
     fetch('https://api.dropsub.com/api/auth/signup', {
@@ -1004,47 +1069,42 @@
       body: JSON.stringify(signupBody),
     })
       .then(function(res) {
-        return res.json().then(function(data) {
-          return { ok: res.ok, data };
-        });
+        return res.json().then(function(data) { return { ok: res.ok, data: data }; });
       })
-      .then(function({ ok, data }) {
+      .then(function(result) {
         btn.classList.remove('loading');
-
-        if (ok) {
-          // Go to success step
+        if (result.ok) {
           document.getElementById('stepTwo').style.display = 'none';
           document.getElementById('stepThree').style.display = 'block';
-
-          // Update step indicators
-          document.getElementById('step2-item').classList.remove('active');
-          document.getElementById('step2-item').classList.add('done');
-          document.getElementById('step2-circle').innerHTML = '<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:middle;flex-shrink:0'><polyline points='20 6 9 12 4 9'/></svg>';
+          markStepDone(2);
           document.getElementById('step3-item').classList.add('done', 'active');
-          document.getElementById('step3-circle').innerHTML = '<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:middle;flex-shrink:0'><polyline points='20 6 9 12 4 9'/></svg>';
+          document.getElementById('step3-circle').innerHTML = CHECK_SVG;
 
-          // Personalize success message
-          if (selectedType === 'artist') {
+          var successBtn = document.getElementById('successBtn');
+          if (isArtist) {
             document.getElementById('successTitle').textContent = 'Welcome, ' + firstName + '!';
             document.getElementById('successSub').textContent =
               'Your artist account has been created. Check your email to verify your address, then start uploading your first content folder.';
+            successBtn.textContent = 'Go to dashboard';
+            successBtn.href = 'dropsub-artist-dashboard.html';
           } else {
             document.getElementById('successTitle').textContent = 'Welcome, ' + firstName + '!';
             document.getElementById('successSub').textContent =
               'Your account has been created. Check your email to verify your address, then sign in to start exploring artist archives.';
+            successBtn.textContent = 'Sign in to your account';
+            successBtn.href = 'dropsub-login.html';
           }
           currentStep = 3;
 
-          // Redirect to login after 3 seconds
           setTimeout(function() {
-            window.location.href = 'dropsub-login.html';
+            window.location.href = isArtist ? 'dropsub-artist-dashboard.html' : 'dropsub-fan-dashboard.html';
           }, 3000);
         } else {
           var msg = 'Something went wrong. Please try again.';
-          if (data) {
-            if (data.error) msg = data.error;
-            else if (data.errors && data.errors.length) msg = data.errors[0].msg;
-            else if (data.message) msg = data.message;
+          if (result.data) {
+            if (result.data.error) msg = result.data.error;
+            else if (result.data.errors && result.data.errors.length) msg = result.data.errors[0].msg;
+            else if (result.data.message) msg = result.data.message;
           }
           document.getElementById('errorBanner').classList.add('show');
           document.getElementById('errorMsg').textContent = msg;
@@ -1053,32 +1113,31 @@
       .catch(function() {
         btn.classList.remove('loading');
         document.getElementById('errorBanner').classList.add('show');
-        document.getElementById('errorMsg').textContent =
-          'Unable to connect. Please check your connection and try again.';
+        document.getElementById('errorMsg').textContent = 'Unable to connect. Please check your connection and try again.';
       });
   }
 
   // ── Social ───────────────────────────────────────
   function handleSocial(provider) {
-    showToast(`${provider} sign-up coming soon!`);
+    showToast(provider + ' sign-up is not available yet. Use email to sign up for now.');
   }
 
   // ── Toast ────────────────────────────────────────
-  let toastTimer;
+  var toastTimer;
   function showToast(msg) {
-    const t = document.getElementById('toast');
+    var t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
   }
 
   // ── Clear errors on input ────────────────────────
   document.addEventListener('input', function(e) {
     if (e.target.classList.contains('field-input')) {
       e.target.classList.remove('error');
-      const errId = e.target.id + 'Error';
-      const err = document.getElementById(errId);
+      var errId = e.target.id + 'Error';
+      var err = document.getElementById(errId);
       if (err) err.classList.remove('show');
       document.getElementById('errorBanner').classList.remove('show');
     }
@@ -1087,35 +1146,15 @@
     document.getElementById('termsError').classList.remove('show');
   });
 
-  // ── Invite code auto-fill from ?invite= URL param ────────────────────────
-  // Runs once on load. Sanitized via .value assignment (never innerHTML).
-  (function autoFillInvite() {
-    var raw = new URLSearchParams(window.location.search).get('invite');
-    if (!raw) return;
-
-    // Sanitize: trim, cap length, allow only alphanumeric characters
-    var code = raw.trim().slice(0, 64).replace(/[^a-zA-Z0-9]/g, '');
-    if (!code) return;
-
-    // Advance to the artist invite gate (same path as selecting Artist + Continue)
-    selectedType = 'artist';
-    document.getElementById('stepOne').style.display     = 'none';
-    document.getElementById('stepInvite').style.display  = 'block';
-    document.getElementById('inviteCodeBlock').style.display = 'block';
-    document.getElementById('inviteToggleLink').style.display = 'none';
-
-    // Mark step 1 as done in the progress indicator
-    var step1 = document.getElementById('step1-item');
-    if (step1) { step1.classList.remove('active'); step1.classList.add('done'); }
-    var circle = document.getElementById('step1-circle');
-    if (circle) circle.innerHTML = '<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='vertical-align:middle;flex-shrink:0'><polyline points='20 6 9 12 4 9'/></svg>';
-
-    // Pre-fill via value property — never innerHTML
-    document.getElementById('inviteCodeInput').value = code;
-
-    // Trigger the existing validation call
-    checkInviteCode();
-  }());
+  // ── Keyboard: select type cards ──────────────────
+  document.querySelectorAll('.type-option').forEach(function(opt) {
+    opt.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        opt.click();
+      }
+    });
+  });
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
 </body>

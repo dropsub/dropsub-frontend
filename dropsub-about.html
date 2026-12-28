@@ -31,6 +31,9 @@
     html { scroll-behavior: smooth; }
     body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
     button, input, select, textarea { font-family: inherit; }
+
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
     .wrap { position:relative; z-index:1; }
 
     /* ── NAV ── */
@@ -46,7 +49,7 @@
     .btn-ghost { padding:7px 18px; border-radius:20px; background:transparent; border:1px solid #FFFFFF; color: #FFFFFF; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
     .btn-ghost:hover { border-color: #50C878; color: #50C878; }
     .btn-primary { padding:8px 20px; border-radius:20px; background:#50C878; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
-    .btn-primary:hover { transform:translateY(-1px); }
+    .btn-primary:hover { background: #46B36E; color: #0E0E0E; transform: translateY(-1px); }
 
     /* ── PAGE HERO ── */
     .page-hero { max-width:900px; margin:0 auto; padding:80px 48px 60px; text-align:center; }
@@ -112,9 +115,9 @@
     .about-cta p { font-size:.95rem; color:#DFDDDA; margin-bottom:28px; }
     .cta-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
     .btn-cta { padding:12px 24px; border-radius:10px; background:#50C878; border:none; color:#0E0E0E; font-family:inherit; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
-    .btn-cta:hover { transform:translateY(-2px); }
+    .btn-cta:hover { background: #46B36E; color: #0E0E0E; transform: translateY(-2px); }
     .btn-cta-ghost { padding:12px 24px; border-radius:10px; background:none; border:1px solid #fff; color:#fff; font-family:inherit; font-size:.9rem; font-weight:600; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
-    .btn-cta-ghost:hover { background:rgba(255,255,255,.1); }
+    .btn-cta-ghost:hover { background: rgba(255,255,255,.1); color: #FFFFFF; }
 
     /* ── FOOTER ── */
     footer { background:#DFDDDA; border-top:1px solid #DFDDDA; padding:60px 48px 40px; }

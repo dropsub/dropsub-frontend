@@ -45,6 +45,9 @@
     html, body { height: 100%; overflow: hidden; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; display: flex; flex-direction: column; }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── TOP NAV ─────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; flex-shrink: 0; z-index: 50; }
     .topnav-left { display: flex; align-items: center; gap: 16px; }
@@ -193,7 +196,7 @@
 
     /* ── SAVE BUTTON ─────────────────────────────── */
     .btn-save { padding: 9px 24px; border-radius: 8px; background: #0E0E0E; border: none; color: #fff; font-family: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .15s; letter-spacing: .02em;  display: flex; align-items: center; gap: 7px; }
-    .btn-save:hover { transform: translateY(-1px);  }
+    .btn-save:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px);  }
     .btn-save:disabled { opacity: .6; pointer-events: none; }
 
     /* ── TOAST ───────────────────────────────────── */

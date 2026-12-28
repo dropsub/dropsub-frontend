@@ -46,6 +46,9 @@
     html, body { min-height: 100%; font-family: var(--font); background: var(--bg); color: #0E0E0E; }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── TOP NAV ──────────────────────────────── */
     .topnav {
       height: 52px; display: flex; align-items: center;
@@ -82,7 +85,7 @@
       padding: 10px 16px; font-size: .82rem; color: #5A5651;
       cursor: pointer; transition: background .12s;
     }
-    .dd-item:hover { background: #2B2B2B; }
+    .dd-item:hover { background: #2B2B2B; color: #FFFFFF; }
     .dd-item.danger { color: var(--error); }
     .dd-divider { height: 1px; background: #DFDDDA; }
 
@@ -253,7 +256,7 @@
     }
     .btn-approve { background: #0E0E0E; color: #FFFFFF; border: none; }
     .btn-reject  { background: transparent; color: #0E0E0E; border: 1.5px solid #0E0E0E; }
-    .btn-approve:hover { background: #2B2B2B; }
+    .btn-approve:hover { background: #2B2B2B; color: #FFFFFF; }
     .btn-reject:hover  { background: #DFDDDA; }
     .btn-approve:disabled, .btn-reject:disabled { opacity: .4; cursor: not-allowed; }
     .action-status {

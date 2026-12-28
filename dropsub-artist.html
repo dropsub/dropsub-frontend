@@ -44,6 +44,9 @@
     html, body { min-height: 100%; font-family: var(--font); background: #F0EEE9; color: #0E0E0E; }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; position: sticky; top: 0; z-index: 50; }
     .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem; text-decoration: none; color: #FFFFFF; }
@@ -143,7 +146,7 @@
     .fc-footer { padding: 0 16px 14px; }
     .fc-btn { width: 100%; padding: 8px; border-radius: 8px; font-family: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; transition: all .15s; border: none; }
     .fc-btn-view { background: #0E0E0E; color: #fff;  }
-    .fc-btn-view:hover { transform: translateY(-1px);  }
+    .fc-btn-view:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px);  }
     .fc-btn-sub { background: transparent; border: 1px solid #0E0E0E; color: #0E0E0E; }
     .fc-btn-sub:hover { background: rgba(43,43,43,0.08); }
     .fc-btn-buy { background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold); }

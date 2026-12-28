@@ -53,6 +53,9 @@
     }
     button, input, select, textarea { font-family: inherit; }
 
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+
     /* ── TOP NAV ──────────────────────────────────── */
     .topnav {
       background: #0E0E0E; border-bottom: 1px solid #2B2B2B;
@@ -132,7 +135,7 @@
       padding: 10px 16px; font-size: .82rem; color: #5A5651;
       cursor: pointer; transition: background .12s;
     }
-    .user-dropdown-item:hover { background: #2B2B2B; }
+    .user-dropdown-item:hover { background: #2B2B2B; color: #FFFFFF; }
     .user-dropdown-item.signout { color: var(--error); }
     .user-dropdown-divider { height: 1px; background: #DFDDDA; margin: 4px 0; }
 
@@ -294,7 +297,7 @@
       background: #0E0E0E;
       border: none; color: #fff; 
     }
-    .fc-btn:hover { transform: translateY(-1px);  }
+    .fc-btn:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px);  }
     .fc-btn.following {
       background: transparent; border: 1px solid #0E0E0E;
       color: #0E0E0E; box-shadow: none;
@@ -354,7 +357,7 @@
       background: #0E0E0E;
       border: none; color: #fff; 
     }
-    .ac-btn.subscribe:hover { transform: translateY(-1px); }
+    .ac-btn.subscribe:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px); }
     .ac-btn.follow {
       background: transparent; border: 1px solid #DFDDDA; color: #5A5651;
     }

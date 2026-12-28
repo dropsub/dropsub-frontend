@@ -46,6 +46,9 @@
 
     html, body { height: 100%; overflow: hidden; }
     button, input, select, textarea { font-family: inherit; }
+
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
     body {
       font-family: var(--font);
       background: #F0EEE9;
@@ -278,7 +281,7 @@
       
       display: flex; align-items: center; gap: 7px;
     }
-    .btn-save:hover { transform: translateY(-1px);  }
+    .btn-save:hover { background: #2B2B2B; color: #FFFFFF; transform: translateY(-1px);  }
     .btn-save:disabled { opacity: .6; pointer-events: none; cursor: not-allowed; }
     .btn-save.loading { opacity: .7; pointer-events: none; }
     .btn-ghost-sm {
