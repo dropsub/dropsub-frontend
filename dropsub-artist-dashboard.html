@@ -665,6 +665,26 @@
     .qr-modal-btn.ghost { background: #DFDDDA; border: 1px solid #DFDDDA; color: #5A5651; }
     .qr-modal-btn.ghost:hover { color: #0E0E0E; }
     .qr-modal-btn.blue { background: #0E0E0E; border: none; color: #fff; }
+    /* Activity modal */
+    .activity-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(14,14,14,.85); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .activity-modal-overlay.open { display: flex; }
+    .activity-modal {
+      background: #DFDDDA; border: 1px solid #DFDDDA;
+      border-radius: 16px; width: 100%; max-width: 540px;
+      max-height: 80vh; display: flex; flex-direction: column;
+      box-shadow: 0 32px 80px rgba(0,0,0,.5);
+      animation: modalIn .3s cubic-bezier(.22,1,.36,1);
+    }
+    .activity-modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid #C9C6C0; flex-shrink: 0;
+    }
+    .activity-modal-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .activity-modal-body { overflow-y: auto; flex: 1; padding: 8px 0; }
 
     /* ── BANKING & TAX PANEL ─────────────────── */
     .tax-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid rgba(43,43,43,.4); }
@@ -1090,7 +1110,7 @@
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title"><i data-lucide="dollar-sign"></i> Monthly Earnings</div>
-              <button class="panel-btn" onclick="showToast('Full analytics coming soon')">View all →</button>
+              <a class="panel-btn" href="dropsub-artist-analytics.html" style="text-decoration:none;">View all →</a>
             </div>
             <div class="earnings-chart">
               <div class="chart-row" id="earningsChart"></div>
@@ -1105,7 +1125,7 @@
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title"><i data-lucide="zap"></i> Recent Activity</div>
-              <button class="panel-btn" onclick="showToast('Activity log coming soon')">View all →</button>
+              <button class="panel-btn" id="activityViewAllBtn" style="display:none;" onclick="openActivityModal()">View all →</button>
             </div>
             <div class="activity-list" id="activityList"></div>
           </div>
@@ -1712,13 +1732,49 @@
   }
 
   // ── Recent activity ──────────────────────────────
+  var _activityItems = [];
+
   function renderActivity() {
     const list = document.getElementById('activityList');
-    list.innerHTML = `
-      <div style="padding:28px 0;text-align:center;color:var(--text-muted);font-size:.85rem;line-height:1.6;">
-        No recent activity yet — your uploads, earnings, and subscriber milestones will appear here.
-      </div>
-    `;
+    if (_activityItems.length === 0) {
+      document.getElementById('activityViewAllBtn').style.display = 'none';
+      list.innerHTML = '<div style="padding:28px 0;text-align:center;color:#5A5651;font-size:.85rem;line-height:1.6;">No recent activity yet — your uploads, earnings, and subscriber milestones will appear here.</div>';
+      return;
+    }
+    document.getElementById('activityViewAllBtn').style.display = '';
+    list.innerHTML = _activityItems.slice(0, 5).map(buildActivityItem).join('');
+  }
+
+  function buildActivityItem(item) {
+    var icon  = item.icon  || 'zap';
+    var color = item.color || 'blue';
+    var text  = item.text  || item.message || '';
+    var time  = item.time  || item.created_at || '';
+    if (time) {
+      try { time = new Date(time).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch(e) {}
+    }
+    return '<div class="activity-item"><div class="activity-icon ' + color + '"><i data-lucide="' + icon + '"></i></div><div class="activity-body"><div class="activity-text">' + text + '</div>' + (time ? '<div class="activity-time">' + time + '</div>' : '') + '</div></div>';
+  }
+
+  function openActivityModal() {
+    var body = document.getElementById('activityModalBody');
+    if (_activityItems.length === 0) {
+      body.innerHTML = '<div style="padding:40px 24px;text-align:center;color:#5A5651;font-size:.85rem;line-height:1.6;">No recent activity yet.</div>';
+    } else {
+      body.innerHTML = _activityItems.slice(0, 50).map(buildActivityItem).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+    document.getElementById('activityModal').classList.add('open');
+    document.addEventListener('keydown', _activityEscHandler);
+  }
+
+  function closeActivityModal() {
+    document.getElementById('activityModal').classList.remove('open');
+    document.removeEventListener('keydown', _activityEscHandler);
+  }
+
+  function _activityEscHandler(e) {
+    if (e.key === 'Escape') closeActivityModal();
   }
 
   // ── Collab modal ─────────────────────────────────
@@ -3053,6 +3109,16 @@
     if (overlay) overlay.classList.remove('open');
   }
 </script>
+<!-- Activity modal -->
+<div class="activity-modal-overlay" id="activityModal" onclick="if(event.target===this)closeActivityModal()">
+  <div class="activity-modal">
+    <div class="activity-modal-header">
+      <div class="activity-modal-title"><i data-lucide="zap"></i> Recent Activity</div>
+      <button class="modal-close" onclick="closeActivityModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="activity-modal-body" id="activityModalBody"></div>
+  </div>
+</div>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
 <script src="dropsub-artist-shell.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function() { DropSubShell.init(); });</script>

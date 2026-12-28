@@ -144,8 +144,8 @@
     .stat-card-sub.avail { color: var(--success); }
 
     /* Skeleton */
-    .skel-line { background: #2B2B2B; border-radius: 4px; animation: shimmer 1.4s ease-in-out infinite; }
-    @keyframes shimmer { 0%,100% { opacity:.4; } 50% { opacity:.9; } }
+    .skel-line { background: #C9C6C0; border-radius: 4px; animation: shimmer 1.4s ease-in-out infinite; }
+    @keyframes shimmer { 0%,100% { opacity:.6; } 50% { opacity:1; } }
     .stat-skeleton { background: #DFDDDA; border: 1px solid #DFDDDA; border-radius: 12px; padding: 16px 18px; }
     .skel-sm { height: 10px; width: 60%; margin-bottom: 12px; }
     .skel-lg { height: 28px; width: 50%; margin-bottom: 8px; }
@@ -162,7 +162,7 @@
     .panel-btn.primary { background: #0E0E0E; border-color: #0E0E0E; color: #FFFFFF; }
     .panel-btn.primary:hover { background: #2B2B2B; border-color: #2B2B2B; }
 
-    .acct-id-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; border: 1.5px solid #5A5651; background: transparent; color: #0E0E0E; font-family: 'Courier New', Courier, monospace; font-size: .7rem; font-weight: 600; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; cursor: default; }
+    .acct-id-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; border: 1.5px solid #5A5651; background: transparent; color: #0E0E0E; font-family: 'Courier New', Courier, monospace; font-size: .7rem; font-weight: 600; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; cursor: default; }
 
     /* ── STRIPE CONNECT PANEL ────────────────────── */
     #stripeConnectPanel { margin-bottom: 20px; }
@@ -170,7 +170,7 @@
     /* Loading state */
     .connect-loading { padding: 32px 24px; display: flex; align-items: center; gap: 16px; }
     .connect-loading-skel { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .connect-spinner { width: 40px; height: 40px; border-radius: 10px; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; flex-shrink: 0; }
+    .connect-spinner { width: 40px; height: 40px; border-radius: 10px; background: #C9C6C0; animation: shimmer 1.4s ease-in-out infinite; flex-shrink: 0; }
 
     /* Not-connected state */
     .connect-cta { padding: 32px 28px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
@@ -206,8 +206,8 @@
     .status-chip.warn    { background: rgba(80,200,120,0.35); color: var(--accent-gold); }
     .status-chip.fail    { background: rgba(255,79,106,.12); color: var(--error); }
     .connect-status-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .btn-stripe-sm { display: flex; align-items: center; gap: 7px; background: var(--stripe-purple); border: none; border-radius: 8px; padding: 8px 16px; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
-    .btn-stripe-sm:hover { background: #0E0E0E; }
+    .btn-stripe-sm { display: flex; align-items: center; gap: 7px; background: #0E0E0E; border: none; border-radius: 8px; padding: 8px 16px; font-size: .78rem; font-weight: 700; color: #fff; cursor: pointer; transition: all .15s; font-family: inherit; text-decoration: none; }
+    .btn-stripe-sm:hover { background: #2B2B2B; }
     .connect-divider { width: 1px; background: #DFDDDA; align-self: stretch; flex-shrink: 0; margin: 0 8px; }
     .connect-account-meta { display: flex; flex-direction: column; gap: 6px; padding-left: 10px; flex-shrink: 0; min-width: 160px; }
     .meta-row { display: flex; flex-direction: column; gap: 1px; }
@@ -240,11 +240,11 @@
     .payout-status.canceled   { background: rgba(43,43,43,.2); color: #5A5651; }
 
     /* Skeleton rows */
-    .skel-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(43,43,43,.35); }
-    .skel-circle { width: 32px; height: 32px; border-radius: 8px; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; flex-shrink: 0; }
+    .skel-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #DFDDDA; }
+    .skel-circle { width: 32px; height: 32px; border-radius: 8px; background: #C9C6C0; animation: shimmer 1.4s ease-in-out infinite; flex-shrink: 0; }
     .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .skel-line-a { height: 10px; border-radius: 3px; width: 75%; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; }
-    .skel-line-b { height: 8px; border-radius: 3px; width: 40%; background: #2B2B2B; animation: shimmer 1.4s ease-in-out infinite; animation-delay: .1s; }
+    .skel-line-a { height: 10px; border-radius: 3px; width: 75%; background: #C9C6C0; animation: shimmer 1.4s ease-in-out infinite; }
+    .skel-line-b { height: 8px; border-radius: 3px; width: 40%; background: #C9C6C0; animation: shimmer 1.4s ease-in-out infinite; animation-delay: .1s; }
 
     /* Empty / error states */
     .panel-empty { padding: 36px 20px; text-align: center; color: #5A5651; font-size: .82rem; }
@@ -588,11 +588,16 @@
             <div id="payoutsEmpty" style="display:none;">
               <div class="panel-empty">
                 <div class="panel-empty-icon"><i data-lucide="mail"></i></div>
-                No payouts yet. Connect your Stripe account and start earning.
+                <div>No payouts yet.</div>
+                <div style="font-size:.78rem;color:#5A5651;margin-top:4px;line-height:1.5;">Payouts appear here after your first subscriber payment is processed and settled by Stripe.</div>
               </div>
             </div>
             <div id="payoutsError" style="display:none;">
-              <div class="panel-error"><div class="panel-error-icon"><i data-lucide="alert-triangle"></i></div>Could not load payout history.</div>
+              <div class="panel-error">
+                <div class="panel-error-icon"><i data-lucide="alert-triangle"></i></div>
+                Could not load payout history.
+                <button onclick="loadPayoutSettings()" style="display:block;margin:12px auto 0;padding:7px 16px;border-radius:7px;background:#0E0E0E;border:none;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;">Retry</button>
+              </div>
             </div>
           </div>
         </div>
@@ -630,8 +635,8 @@
             </div>
             <div id="scheduleNoAccount" style="display:none;">
               <div class="panel-empty" style="padding:20px;">
-                <div class="panel-empty-icon" style="font-size:1.4rem;"><i data-lucide="link"></i></div>
-                Connect Stripe to see your payout schedule.
+                <div class="panel-empty-icon" style="font-size:1.4rem;"><i data-lucide="calendar"></i></div>
+                Not available yet.
               </div>
             </div>
           </div>
@@ -667,7 +672,8 @@
             <div id="bankNoAccount" style="display:none;">
               <div class="bank-no-account">
                 <div class="bank-no-icon"><i data-lucide="landmark"></i></div>
-                <div class="bank-no-text">Connect Stripe above to set up your bank account.</div>
+                <div class="bank-no-text">No bank account connected.</div>
+                <a class="panel-btn" href="https://dashboard.stripe.com/settings/payouts" target="_blank" rel="noopener" style="margin-top:12px;display:inline-flex;">Update ↗</a>
               </div>
             </div>
           </div>
@@ -858,10 +864,6 @@
       statCard('Pending Payouts', '<i data-lucide="clock"></i>', fmtCurrency(b.pending), 'blue', 'In Stripe\'s rolling reserve', '') +
       statCard('Total Earned', '<i data-lucide="trending-up"></i>', fmtCurrency(b.total_earned != null ? b.total_earned : b.total != null ? b.total : 0), '', 'All time gross revenue', '');
     if (typeof lucide !== 'undefined') lucide.createIcons();
-
-    // Update sidebar
-    document.getElementById('sidebarBalance').textContent = fmtCurrency(b.available);
-    document.getElementById('sidebarPending').textContent = fmtCurrency(b.pending);
   }
 
   function statCard(label, icon, value, colorClass, sub, subClass) {
@@ -968,42 +970,66 @@
   }
 
   // ── Main data fetch ──────────────────────────────────────────
-  function loadPayoutSettings() {
-    // Reset to skeletons (connect panel managed separately by loadConnectStatus)
-    document.getElementById('statsRow').innerHTML =
-      '<div class="stat-skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-xs"></div></div>'.repeat(3);
-    document.getElementById('payoutsSkeleton').style.display = 'block';
+  function showPayoutsError() {
+    document.getElementById('payoutsSkeleton').style.display = 'none';
     document.getElementById('payoutsContent').style.display  = 'none';
     document.getElementById('payoutsEmpty').style.display    = 'none';
-    document.getElementById('payoutsError').style.display    = 'none';
-    document.getElementById('scheduleSkeleton').style.display = 'block';
-    document.getElementById('scheduleContent').style.display  = 'none';
+    document.getElementById('payoutsError').style.display    = 'block';
+  }
+  function showScheduleEmpty() {
+    document.getElementById('scheduleSkeleton').style.display   = 'none';
+    document.getElementById('scheduleContent').style.display    = 'none';
+    document.getElementById('scheduleNoAccount').style.display  = 'block';
+  }
+  function showBankEmpty() {
+    document.getElementById('bankSkeleton').style.display   = 'none';
+    document.getElementById('bankContent').style.display    = 'none';
+    document.getElementById('bankNoAccount').style.display  = 'block';
+  }
+
+  function loadPayoutSettings() {
+    document.getElementById('statsRow').innerHTML =
+      '<div class="stat-skeleton"><div class="skel-line skel-sm"></div><div class="skel-line skel-lg"></div><div class="skel-line skel-xs"></div></div>'.repeat(3);
+    document.getElementById('payoutsSkeleton').style.display   = 'block';
+    document.getElementById('payoutsContent').style.display    = 'none';
+    document.getElementById('payoutsEmpty').style.display      = 'none';
+    document.getElementById('payoutsError').style.display      = 'none';
+    document.getElementById('scheduleSkeleton').style.display  = 'block';
+    document.getElementById('scheduleContent').style.display   = 'none';
     document.getElementById('scheduleNoAccount').style.display = 'none';
-    document.getElementById('bankSkeleton').style.display  = 'block';
-    document.getElementById('bankContent').style.display   = 'none';
-    document.getElementById('bankNoAccount').style.display = 'none';
+    document.getElementById('bankSkeleton').style.display      = 'block';
+    document.getElementById('bankContent').style.display       = 'none';
+    document.getElementById('bankNoAccount').style.display     = 'none';
+
+    var controller = new AbortController();
+    var timeoutId  = setTimeout(function() {
+      controller.abort();
+      renderStats({ available: 0, pending: 0, total_earned: 0 });
+      showPayoutsError();
+      showScheduleEmpty();
+      showBankEmpty();
+      showToast('Request timed out. Try refreshing.', 'error');
+    }, 10000);
 
     fetch('https://api.dropsub.com/api/artists/payout-settings', {
       headers: { 'Authorization': 'Bearer ' + token },
+      signal: controller.signal,
     })
       .then(function(res) {
+        clearTimeout(timeoutId);
         if (res.status === 401) { handle401(); return null; }
         return res.json().then(function(d) { return { ok: res.ok, data: d }; });
       })
       .then(function(result) {
         if (!result) return;
-
         var data = result.data || {};
 
         if (!result.ok) {
           showToast((data.message || 'Error loading payout settings.'), 'error');
           renderStats({ available: 0, pending: 0, total_earned: 0 });
-          document.getElementById('payoutsSkeleton').style.display = 'none';
-          document.getElementById('payoutsEmpty').style.display    = 'block';
-          document.getElementById('scheduleSkeleton').style.display = 'none';
-          document.getElementById('scheduleNoAccount').style.display = 'block';
-          document.getElementById('bankSkeleton').style.display  = 'none';
-          document.getElementById('bankNoAccount').style.display = 'block';
+          showPayoutsError();
+          showScheduleEmpty();
+          showBankEmpty();
           return;
         }
 
@@ -1014,19 +1040,18 @@
         var bank    = data.bank_account || data.bank || null;
         var payouts = data.recent_payouts || data.payouts || [];
 
-        renderStats(balance);
-        renderSchedule(sched);
-        renderBank(bank);
-        renderPayoutsTable(payouts);
+        try { renderStats(balance); } catch(e) { /* stats cards are non-critical */ }
+        try { renderSchedule(sched); } catch(e) { showScheduleEmpty(); }
+        try { renderBank(bank); }     catch(e) { showBankEmpty(); }
+        try { renderPayoutsTable(payouts); } catch(e) { showPayoutsError(); }
       })
-      .catch(function() {
+      .catch(function(err) {
+        clearTimeout(timeoutId);
+        if (err && err.name === 'AbortError') return;
         renderStats({ available: 0, pending: 0, total_earned: 0 });
-        document.getElementById('payoutsSkeleton').style.display = 'none';
-        document.getElementById('payoutsError').style.display    = 'block';
-        document.getElementById('scheduleSkeleton').style.display = 'none';
-        document.getElementById('scheduleNoAccount').style.display = 'block';
-        document.getElementById('bankSkeleton').style.display  = 'none';
-        document.getElementById('bankNoAccount').style.display = 'block';
+        showPayoutsError();
+        showScheduleEmpty();
+        showBankEmpty();
         showToast('Network error. Could not load payout settings.', 'error');
       });
   }
