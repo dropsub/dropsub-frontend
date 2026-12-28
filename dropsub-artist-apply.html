@@ -247,7 +247,16 @@
     .field-select option { background: #F0EEE9; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .hp-field { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .cf-turnstile { margin-bottom: 18px; }
+    .cf-turnstile { margin-bottom: 16px; overflow: hidden; max-width: 100%; }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #F0EEE9 inset !important;
+      box-shadow: 0 0 0 1000px #F0EEE9 inset !important;
+      -webkit-text-fill-color: #0E0E0E !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
 
     .error-banner {
       display: none; align-items: center; gap: 10px;
@@ -577,7 +586,7 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="cf-turnstile" data-sitekey="REPLACE_WITH_YOUR_TURNSTILE_SITE_KEY" data-theme="dark"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHFAA8whtBb47Ypx" data-theme="light" data-error-callback="onTurnstileError" data-expired-callback="onTurnstileExpired"></div>
 
         <button type="submit" class="btn-submit" id="applySubmitBtn">
           <span class="btn-text">Submit application →</span>
@@ -675,6 +684,28 @@
     nav.style.boxShadow = window.scrollY > 10 ? '0 4px 24px rgba(0,0,0,.4)' : 'none';
   });
 
+  // ── Turnstile callbacks ──────────────────────────
+  function onTurnstileError() {
+    const errorBanner = document.getElementById('applyErrorBanner');
+    const errorMsg = document.getElementById('applyErrorMsg');
+    const btn = document.getElementById('applySubmitBtn');
+    errorMsg.textContent = 'Please complete the verification and try again.';
+    errorBanner.classList.add('show');
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+
+  function onTurnstileExpired() {
+    const errorBanner = document.getElementById('applyErrorBanner');
+    const errorMsg = document.getElementById('applyErrorMsg');
+    const btn = document.getElementById('applySubmitBtn');
+    errorMsg.textContent = 'Please complete the verification and try again.';
+    errorBanner.classList.add('show');
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    if (typeof turnstile !== 'undefined') turnstile.reset();
+  }
+
   // ── Application form submit ──────────────────────
   async function submitApplication(e) {
     e.preventDefault();
@@ -685,6 +716,12 @@
 
     const tsInput = document.querySelector('input[name="cf-turnstile-response"]');
     const tsToken = tsInput ? tsInput.value : '';
+
+    if (!tsToken) {
+      errorMsg.textContent = 'Please complete the verification and try again.';
+      errorBanner.classList.add('show');
+      return;
+    }
 
     const payload = {
       full_name:              document.getElementById('fullName').value.trim(),
