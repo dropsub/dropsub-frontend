@@ -1154,12 +1154,21 @@
       .then(function(res) { return res.ok ? res.json() : null; })
       .then(function(data) {
         if (!data) return;
-        var subs    = (data.summary && data.summary.active_subscribers) || 0;
-        var folders = (data.top_folders && data.top_folders.length) || 0;
-        var subsEl    = document.getElementById('navSubsBadge');
-        var foldersEl = document.getElementById('navFoldersBadge');
-        if (subsEl)    subsEl.textContent    = subs.toLocaleString();
-        if (foldersEl) foldersEl.textContent = folders.toLocaleString();
+        var subs   = (data.summary && data.summary.active_subscribers) || 0;
+        var subsEl = document.getElementById('navSubsBadge');
+        if (subsEl) subsEl.textContent = subs.toLocaleString();
+      })
+      .catch(function() {});
+
+    // Drops badge: active folders only from the folders endpoint
+    fetch('https://api.dropsub.com/api/artists/' + window._artistId + '/folders', {
+      headers: { 'Authorization': 'Bearer ' + token },
+    })
+      .then(function(res) { return res.ok ? res.json() : null; })
+      .then(function(data) {
+        if (!data) return;
+        var el = document.getElementById('navFoldersBadge');
+        if (el) el.textContent = (Array.isArray(data) ? data.length : (data.total || 0)).toLocaleString();
       })
       .catch(function() {});
   }

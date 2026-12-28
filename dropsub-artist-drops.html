@@ -788,7 +788,7 @@
           }
           if (d.folders) {
             var nb = document.getElementById('navFoldersBadge');
-            if (nb) nb.textContent = d.folders.length;
+            if (nb) nb.textContent = d.folders.filter(function(f){ return f.is_published !== false; }).length;
           }
         })
         .catch(function() {});

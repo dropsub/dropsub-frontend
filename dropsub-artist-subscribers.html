@@ -558,41 +558,45 @@
   }
 
   function buildRow(s) {
-    var initials = '';
-    if (s.fan_name) {
-      initials = s.fan_name.split(' ').filter(Boolean).map(function(w) { return w[0]; }).join('').toUpperCase().slice(0,2);
-    } else if (s.fan_username) {
-      initials = s.fan_username.slice(0,2).toUpperCase();
-    }
-    var avatarHtml = s.fan_avatar_url
-      ? '<img src="' + s.fan_avatar_url + '" alt="">'
-      : initials || '?';
+    // Backend keys: display_name, username, avatar_url, started_at, amount_cents, tier, status, folder_name
+    var name     = s.display_name || s.full_name || s.name || s.username || null;
+    var uname    = s.username || s.handle || null;
+    var initials = name  ? name.split(' ').filter(Boolean).map(function(w){return w[0];}).join('').toUpperCase().slice(0,2)
+                 : uname ? uname.slice(0,2).toUpperCase() : '?';
+    var avatar   = s.avatar_url || s.profile_image || null;
+    var avatarHtml = avatar
+      ? '<img src="' + avatar + '" alt="">'
+      : '<span>' + initials + '</span>';
 
-    var accessType = (s.access_type || s.tier || 'sub').toLowerCase();
+    var accessType = (s.access_type || s.tier || 'subscription').toLowerCase();
     var badgeClass = accessType === 'free' ? 'free' : accessType === 'premium' ? 'premium' : 'sub';
     var badgeLabel = accessType === 'free' ? 'FREE' : accessType === 'premium' ? 'PREMIUM' : 'SUBSCRIPTION';
     var accessBadge = '<span class="access-badge ' + badgeClass + '">' + badgeLabel + '</span>';
 
     var status = (s.status || 'active').toLowerCase();
-    var statusPillClass = status === 'active' ? 'active'
-      : status === 'past_due' ? 'past-due'
-      : status === 'cancelled' ? 'cancelled'
+    var statusPillClass = status === 'active'   ? 'active'
+      : status === 'past_due'                   ? 'past-due'
+      : status === 'cancelled' || status === 'canceled' ? 'cancelled'
       : 'expired';
-    var statusLabel = status.charAt(0).toUpperCase() + status.slice(1).replace('_', ' ');
+    var statusLabel = status.charAt(0).toUpperCase() + status.slice(1).replace(/_/g, ' ');
     var statusPill = '<span class="status-pill ' + statusPillClass + '">' + statusLabel + '</span>';
 
-    var d = s.created_at ? new Date(s.created_at) : null;
-    var since = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '-';
+    var rawDate = s.started_at || s.current_period_start || s.subscribed_at || s.created_at || null;
+    var d       = rawDate ? new Date(rawDate) : null;
+    var since   = d && !isNaN(d)
+      ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      : 'N/A';
 
-    var monthly = s.price_cents != null
-      ? '$' + (s.price_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-      : '-';
+    var cents   = s.amount_cents != null ? s.amount_cents : (s.price_cents != null ? s.price_cents : null);
+    var monthly = cents != null
+      ? '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : (accessType === 'free' ? 'Free' : 'N/A');
 
     return '<td><div class="sub-ident"><div class="sub-avatar">' + avatarHtml + '</div><div>'
-      + '<div class="sub-name">' + (s.fan_name || s.fan_username || 'Fan') + '</div>'
-      + '<div class="sub-username">' + (s.fan_username ? '@' + s.fan_username : '') + '</div>'
+      + '<div class="sub-name">' + (name || 'Subscriber') + '</div>'
+      + '<div class="sub-username">' + (uname ? '@' + uname : '') + '</div>'
       + '</div></div></td>'
-      + '<td style="font-size:.8rem;color:#0E0E0E;">' + (s.folder_name || '-') + '</td>'
+      + '<td style="font-size:.8rem;color:#0E0E0E;">' + (s.folder_name || 'N/A') + '</td>'
       + '<td>' + accessBadge + '</td>'
       + '<td>' + statusPill + '</td>'
       + '<td style="font-size:.78rem;color:#5A5651;">' + since + '</td>'
@@ -696,7 +700,8 @@
                 document.getElementById('sidebarRevenue').textContent = rev;
               }
               if (d.folders) {
-                document.getElementById('navFoldersBadge').textContent = d.folders.length;
+                var activeFolders = d.folders.filter(function(f){ return f.is_published !== false; });
+                document.getElementById('navFoldersBadge').textContent = activeFolders.length;
               }
             })
             .catch(function() {});
