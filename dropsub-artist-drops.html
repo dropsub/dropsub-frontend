@@ -273,6 +273,7 @@
     .folder-table input[type=checkbox] { width:15px; height:15px; cursor:pointer; accent-color:#0E0E0E; }
     .folder-name-cell { display:flex; align-items:center; gap:10px; }
     .folder-icon { font-size:1.1rem; flex-shrink:0; }
+    .folder-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid #DFDDDA; display:block; }
     .folder-name { font-weight:600; color:#0E0E0E; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px; }
     .folder-meta { font-size:.68rem; color:#5A5651; }
     .access-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:20px; font-size:.65rem; font-weight:700; letter-spacing:.05em; }
@@ -928,7 +929,9 @@
         : 'onclick="window.location.href=\'dropsub-content-viewer.html?folder_id=' + f.id + '&artist_id=' + f.artist_id + '\'"';
       return '<tr id="fr-' + idx + '" class="' + (sel ? 'row-selected' : '') + '" ' + drag + '>'
         + '<td onclick="event.stopPropagation()" style="padding:10px 8px;"><input type="checkbox" class="row-cb" ' + (sel ? 'checked' : '') + ' onchange="toggleSelectRow(' + idx + ',this)"></td>'
-        + '<td><div class="folder-name-cell"><span class="folder-icon">' + icon + '</span><div>'
+        + '<td><div class="folder-name-cell">'
+        + (f.cover_url ? '<img class="folder-thumb" src="' + f.cover_url + '" alt="" loading="lazy">' : '<span class="folder-icon">' + icon + '</span>')
+        + '<div>'
         + '<div class="folder-name">' + (f.name || '') + '</div>'
         + '<div class="folder-meta">' + meta + '</div></div>'
         + (f.is_collab ? '<span class="collab-badge">COLLAB</span>' : '') + '</div></td>'
@@ -1126,6 +1129,8 @@
     var archLabel = _dropsView === 'archived' ? 'Restore' : 'Archive';
     var archFn   = _dropsView === 'archived' ? 'restoreFolder(' + idx + ')' : 'archiveFolder(' + idx + ')';
     menu.innerHTML = '<button onclick="openEditModal(' + idx + ');closeMoreMenu()">Edit</button>' +
+      '<button onclick="openFolderCoverUploader(' + idx + ');closeMoreMenu()">Change cover</button>' +
+      (f.cover_url ? '<button onclick="removeFolderCoverDirect(' + idx + ');closeMoreMenu()">Remove cover</button>' : '') +
       '<button onclick="toggleFolderPin(' + idx + ')">' + pinLabel + '</button>' +
       '<button onclick="openModeratorsModal(' + idx + ')">Moderators</button>' +
       '<button onclick="openCollabModal(' + idx + ')">Collab</button>' +
@@ -1146,6 +1151,28 @@
     if (menu) menu.style.display = 'none';
     document.removeEventListener('click', _moreMenuOutside, true);
     _moreMenuIdx = null;
+  }
+
+  // ── Cover uploader ─────────────────────────────────────────────
+  function openFolderCoverUploader(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    if (!window.DropSubCover) { showToast('Cover uploader not loaded'); return; }
+    DropSubCover.openCoverUploader(f, function(url) {
+      _currentFolders[idx].cover_url = url;
+      _renderPage();
+    });
+  }
+  function removeFolderCoverDirect(idx) {
+    var f = _currentFolders[idx]; if (!f) return;
+    var tok = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    fetch('https://api.dropsub.com/api/folders/' + f.id + '/cover', {
+      method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok }
+    }).then(function(r) {
+      if (!r.ok) { showToast('Failed to remove cover'); return; }
+      _currentFolders[idx].cover_url = null;
+      _renderPage();
+      showToast('Cover removed');
+    }).catch(function() { showToast('Failed to remove cover'); });
   }
 
   // ── Archive / Restore / Delete ─────────────────────────────────
@@ -1398,6 +1425,7 @@
   fetchArtistFolders();
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script src="dropsub-cover-uploader.js"></script>
 <script src="dropsub-artist-shell.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function() { DropSubShell.init(); });</script>
 </body>
