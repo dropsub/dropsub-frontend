@@ -198,7 +198,7 @@
           <span class="section-num">01</span>
           <h2 class="section-title">Overview</h2>
         </div>
-        <p>This Cookie Policy explains how DropSub LLC ("DropSub", "we", "us") uses cookies and similar browser storage technologies when you visit dropsub.com or use the DropSub application.</p>
+        <p>This Cookie Policy explains how DropSub LLC (“DropSub”, “we”, “us”) uses cookies and similar browser storage technologies when you visit dropsub.com or use the DropSub application.</p>
         <p>DropSub is a minimal-footprint platform. We do not use advertising cookies, cross-site tracking, or analytics data brokers. The storage we use exists to keep you logged in and to make the product work correctly.</p>
       </div>
 
@@ -207,7 +207,7 @@
           <span class="section-num">02</span>
           <h2 class="section-title">What Are Cookies?</h2>
         </div>
-        <p>Cookies are small text files that a website saves to your browser. They are sent back to the server on subsequent requests so the server can recognize your browser session. Cookies can be "session cookies" (deleted when you close the browser) or "persistent cookies" (stored for a defined period).</p>
+        <p>Cookies are small text files that a website saves to your browser. They are sent back to the server on subsequent requests so the server can recognize your browser session. Cookies can be “session cookies” (deleted when you close the browser) or “persistent cookies” (stored for a defined period).</p>
         <p>Modern web applications also use two related browser storage mechanisms: <strong>localStorage</strong> and <strong>sessionStorage</strong>. These work differently from cookies:</p>
         <div class="info-box">
           <strong>localStorage</strong>, data persists indefinitely across browser sessions and tab closures, until explicitly cleared by the site or the user.<br/><br/>
@@ -221,9 +221,9 @@
           <span class="section-num">03</span>
           <h2 class="section-title">What DropSub Uses</h2>
         </div>
-        <p>DropSub's own first-party storage consists exclusively of authentication tokens. We do not set tracking pixels, session-replay scripts, or behavioral analytics cookies.</p>
+        <p>DropSub’s own first-party storage consists exclusively of authentication tokens. We do not set tracking pixels, session-replay scripts, or behavioral analytics cookies.</p>
         <p><strong>Authentication tokens</strong> are issued by our backend (api.dropsub.com) when you log in. They are JSON Web Tokens (JWTs) that prove your identity to our API. Without a valid token in browser storage, you cannot access any protected page or API endpoint.</p>
-        <p>When you log in with <strong>"Keep me signed in"</strong> checked, the token is stored in <code>localStorage</code> and survives until it expires or you log out. When you log in <em>without</em> that option, the token is stored in <code>sessionStorage</code> and is destroyed when you close the tab.</p>
+        <p>When you log in with <strong>“Keep me signed in”</strong> checked, the token is stored in <code>localStorage</code> and survives until it expires or you log out. When you log in <em>without</em> that option, the token is stored in <code>sessionStorage</code> and is destroyed when you close the tab.</p>
       </div>
 
       <div class="doc-section" id="storage-table">
@@ -245,13 +245,13 @@
             <tr>
               <td>access_token <span class="tag ls">localStorage</span></td>
               <td>localStorage</td>
-              <td>Persistent login, Bearer token sent with every authenticated API request. Set when "Keep me signed in" is selected at login.</td>
+              <td>Persistent login, Bearer token sent with every authenticated API request. Set when “Keep me signed in” is selected at login.</td>
               <td>Until token expiry (~7 days) or explicit logout</td>
             </tr>
             <tr>
               <td>access_token <span class="tag ss">sessionStorage</span></td>
               <td>sessionStorage</td>
-              <td>Session-only login, same Bearer token, but destroyed when the tab is closed. Set when "Keep me signed in" is NOT selected.</td>
+              <td>Session-only login, same Bearer token, but destroyed when the tab is closed. Set when “Keep me signed in” is NOT selected.</td>
               <td>Until tab close or explicit logout</td>
             </tr>
             <tr>
@@ -270,7 +270,7 @@
           <span class="section-num">05</span>
           <h2 class="section-title">Third-Party Cookies</h2>
         </div>
-        <p>Some third-party services embedded in or connected to DropSub may set their own cookies. These are governed by those services' own privacy and cookie policies.</p>
+        <p>Some third-party services embedded in or connected to DropSub may set their own cookies. These are governed by those services’ own privacy and cookie policies.</p>
         <div class="third-party-grid">
           <div class="tp-card">
             <div class="tp-name">Stripe</div>
@@ -316,10 +316,10 @@
           <h2 class="section-title">Your Choices</h2>
         </div>
         <p>You have several options for controlling how storage is used:</p>
-        <p><strong>Session vs. persistent login:</strong> At the login screen, leave "Keep me signed in" unchecked to use sessionStorage instead of localStorage. Your session will end when you close the tab.</p>
-        <p><strong>Explicit logout:</strong> Clicking "Log out" removes your access token from storage immediately.</p>
-        <p><strong>Clear browser storage:</strong> You can clear localStorage and sessionStorage for dropsub.com at any time through your browser's Developer Tools (Application → Storage) or browser settings (Clear browsing data). Doing so will log you out.</p>
-        <p><strong>Block third-party cookies:</strong> Most modern browsers allow you to block third-party cookies. This may affect Stripe payment flows but will not affect DropSub's own authentication.</p>
+        <p><strong>Session vs. persistent login:</strong> At the login screen, leave “Keep me signed in” unchecked to use sessionStorage instead of localStorage. Your session will end when you close the tab.</p>
+        <p><strong>Explicit logout:</strong> Clicking “Log out” removes your access token from storage immediately.</p>
+        <p><strong>Clear browser storage:</strong> You can clear localStorage and sessionStorage for dropsub.com at any time through your browser’s Developer Tools (Application → Storage) or browser settings (Clear browsing data). Doing so will log you out.</p>
+        <p><strong>Block third-party cookies:</strong> Most modern browsers allow you to block third-party cookies. This may affect Stripe payment flows but will not affect DropSub’s own authentication.</p>
         <p>Because DropSub does not use advertising or analytics cookies, there is no cookie consent banner, the only essential storage is the auth token, which is necessary for the service to function once logged in.</p>
       </div>
 
@@ -328,7 +328,7 @@
           <span class="section-num">08</span>
           <h2 class="section-title">Changes to This Policy</h2>
         </div>
-        <p>We may update this Cookie Policy as the platform evolves. If we introduce materially new tracking or analytics, we will update the "Last updated" date at the top of this page and notify users by email at least 14 days before the change takes effect.</p>
+        <p>We may update this Cookie Policy as the platform evolves. If we introduce materially new tracking or analytics, we will update the “Last updated” date at the top of this page and notify users by email at least 14 days before the change takes effect.</p>
         <p>Continued use of DropSub after a policy update constitutes acceptance of the new terms. If you have questions about any change, please contact us before the effective date.</p>
       </div>
 
