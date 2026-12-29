@@ -79,17 +79,15 @@
     /* ── SECTION 1 — two-column above-fold ─────── */
     .apply-top {
       display: grid;
-      grid-template-areas: "pitch form" "steps form";
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: min-content auto;
-      gap: 32px 64px;
-      padding: 64px 48px 64px;
+      align-items: start;
+      column-gap: 64px;
+      padding: 48px 48px 64px;
       max-width: 1200px;
       margin: 0 auto;
     }
-    .apply-pitch  { grid-area: pitch; align-self: start; position: sticky; top: 120px; max-width: 520px; }
-    .apply-right  { grid-area: form; }
-    .apply-steps  { grid-area: steps; align-self: start; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+    .apply-left   { display: block; max-width: 520px; }
+    .apply-steps  { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
     .pitch-step {
       background: #DFDDDA; border: 1px solid #C9C6C0;
       border-radius: 16px; padding: 20px;
@@ -107,7 +105,7 @@
 
     .apply-eyebrow {
       font-size: .72rem; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: #5A5651; margin-bottom: 20px;
+      text-transform: uppercase; color: #5A5651; margin-bottom: 12px;
     }
     .apply-heading {
       font-size: 3rem; font-weight: 800; line-height: 1.1;
@@ -231,20 +229,16 @@
     }
 
     /* ── RESPONSIVE ────────────────────────────── */
-    @media (max-height: 900px) and (min-width: 900px) {
-      .apply-pitch { top: 96px; }
-      .pitch-step { padding: 16px; }
-    }
     @media (max-width: 900px) {
       .apply-top {
-        grid-template-areas: "pitch" "form" "steps";
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        gap: 32px;
-        padding: 40px 24px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 32px 24px 48px;
       }
-      .apply-pitch { position: static; max-width: none; }
-      .apply-steps { max-width: none; }
+      .apply-left   { display: contents; }
+      .apply-right  { order: 2; margin-top: 32px; }
+      .apply-steps  { order: 3; margin-top: 32px; }
       .apply-heading { font-size: 2.2rem; }
       .apply-sub { max-width: none; }
       .form-row { grid-template-columns: 1fr; }
@@ -290,10 +284,36 @@
   <!-- SECTION 1 — form above the fold -->
   <div class="apply-top">
 
-    <div class="apply-pitch">
+    <div class="apply-left">
       <div class="apply-eyebrow">FOR ARTISTS AND MANAGERS</div>
       <h1 class="apply-heading">Apply as an artist</h1>
       <p class="apply-sub">DropSub is in early access. Tell us about you and your archive, and we will email you about your invite within a few days.</p>
+      <div class="apply-steps">
+        <div class="pitch-step">
+          <div class="pitch-step-icon"><i data-lucide="folder"></i></div>
+          <div class="pitch-step-body">
+            <div class="pitch-step-label">Step 01</div>
+            <div class="pitch-step-title">Upload your archive</div>
+            <div class="pitch-step-desc">Drag and drop your content, photos, videos, audio, documents. Organize into folders by date, event, or type. Your team can contribute directly.</div>
+          </div>
+        </div>
+        <div class="pitch-step">
+          <div class="pitch-step-icon"><i data-lucide="sliders"></i></div>
+          <div class="pitch-step-body">
+            <div class="pitch-step-label">Step 02</div>
+            <div class="pitch-step-title">Set access tiers</div>
+            <div class="pitch-step-desc">Choose Free to drive discovery, Subscription for recurring revenue, or Premium for one-time exclusive drops. Mix and match across folders.</div>
+          </div>
+        </div>
+        <div class="pitch-step">
+          <div class="pitch-step-icon"><i data-lucide="dollar-sign"></i></div>
+          <div class="pitch-step-body">
+            <div class="pitch-step-label">Step 03</div>
+            <div class="pitch-step-title">Fans pay, you earn</div>
+            <div class="pitch-step-desc">Share your DropSub link. Fans subscribe or purchase. Revenue lands directly in your account. Content you already created, earning forever.</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="apply-right">
@@ -401,33 +421,6 @@
           <div class="apply-success-icon"><i data-lucide="check"></i></div>
           <h3>Application received</h3>
           <p>We will review it and be in touch within 3 to 5 business days.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="apply-steps">
-      <div class="pitch-step">
-        <div class="pitch-step-icon"><i data-lucide="folder"></i></div>
-        <div class="pitch-step-body">
-          <div class="pitch-step-label">Step 01</div>
-          <div class="pitch-step-title">Upload your archive</div>
-          <div class="pitch-step-desc">Drag and drop your content, photos, videos, audio, documents. Organize into folders by date, event, or type. Your team can contribute directly.</div>
-        </div>
-      </div>
-      <div class="pitch-step">
-        <div class="pitch-step-icon"><i data-lucide="sliders"></i></div>
-        <div class="pitch-step-body">
-          <div class="pitch-step-label">Step 02</div>
-          <div class="pitch-step-title">Set access tiers</div>
-          <div class="pitch-step-desc">Choose Free to drive discovery, Subscription for recurring revenue, or Premium for one-time exclusive drops. Mix and match across folders.</div>
-        </div>
-      </div>
-      <div class="pitch-step">
-        <div class="pitch-step-icon"><i data-lucide="dollar-sign"></i></div>
-        <div class="pitch-step-body">
-          <div class="pitch-step-label">Step 03</div>
-          <div class="pitch-step-title">Fans pay, you earn</div>
-          <div class="pitch-step-desc">Share your DropSub link. Fans subscribe or purchase. Revenue lands directly in your account. Content you already created, earning forever.</div>
         </div>
       </div>
     </div>
