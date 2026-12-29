@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ | DropSub</title>
+  <meta name="description" content="Answers to common questions about DropSub for artists and fans: accounts, pricing, payouts, content ownership and support."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --black: #0E0E0E; --emerald: #50C878; --gray: #DFDDDA; --cream: #F0EEE9;
+      --dark-gray: #2B2B2B; --muted: #5A5651;
+      --bg-deepest:#F0EEE9; --bg-dark:#F0EEE9; --bg-panel:#DFDDDA; --bg-card:#DFDDDA;
+      --bg-hover:#DFDDDA; --blue-bright:#0E0E0E; --blue-mid:#0E0E0E; --blue-glow:#0E0E0E;
+      --blue-dim:#DFDDDA; --accent-gold:#0E0E0E; --accent-amber:#5A5651;
+      --text-white:#ffffff; --text-light:#5A5651; --text-mid:#5A5651; --text-dim:#DFDDDA;
+      --border:#DFDDDA; --border-bright:#DFDDDA; --radius:8px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    button, input, select, textarea { font-family: inherit; }
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .nav *:focus-visible { outline-color: #FFFFFF; }
+    .wrap { position:relative; z-index:1; }
+
+    /* NAV */
+    .nav { position:sticky; top:0; z-index:100; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; background:#0E0E0E; border-bottom:1px solid #2B2B2B; transition:background .2s; }
+    .nav-left { display:flex; align-items:center; gap:40px; }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:.02em; text-decoration:none; color:#0E0E0E; }
+    .nav-links { display:flex; gap:2px; }
+    .nav-link { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:500; color:#FFFFFF; text-decoration:none; cursor:pointer; transition:all .15s; }
+    .nav-link:hover { color:#50C878; }
+    .nav-right { display:flex; align-items:center; gap:10px; }
+    .btn-ghost { padding:7px 18px; border-radius:20px; background:transparent; border:1px solid #FFFFFF; color:#FFFFFF; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
+    .btn-ghost:hover { border-color:#50C878; color:#50C878; }
+    .btn-primary { padding:8px 20px; border-radius:20px; background:#50C878; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { background:#46B36E; color:#0E0E0E; transform:translateY(-1px); }
+
+    /* PAGE HERO */
+    .page-hero { max-width:900px; margin:0 auto; padding:80px 48px 32px; text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(43,43,43,0.08); border:1px solid rgba(43,43,43,0.2); border-radius:20px; padding:5px 14px; font-size:.7rem; font-weight:700; color:#0E0E0E; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:24px; }
+    .page-title { font-size:3rem; font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin-bottom:20px; }
+    .page-subtitle { font-size:1.05rem; color:#5A5651; line-height:1.7; max-width:720px; margin:0 auto; }
+
+    /* FAQ */
+    .faq-wrap { max-width:800px; margin:0 auto; padding:40px 48px 80px; }
+    .faq-group { margin-bottom:56px; }
+    .faq-group:last-of-type { margin-bottom:0; }
+    .faq-group-label { font-size:.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:20px; }
+    .faq-stack { display:flex; flex-direction:column; gap:12px; }
+    details { background:#DFDDDA; border:1px solid #C9C6C0; border-radius:12px; overflow:hidden; }
+    details > summary { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 24px; font-size:1.125rem; font-weight:700; color:#0E0E0E; cursor:pointer; list-style:none; transition:background .15s; }
+    details > summary::-webkit-details-marker { display:none; }
+    details > summary::after { content:'+'; font-size:1.4rem; font-weight:300; line-height:1; flex-shrink:0; display:inline-block; transition:transform .2s; }
+    details[open] > summary::after { transform:rotate(45deg); }
+    @media (hover: hover) { details > summary:hover { background:#CFCCC6; } }
+    details > summary:focus-visible { outline:2px solid #0E0E0E; outline-offset:2px; }
+    .faq-answer { padding:0 24px 24px; font-size:1rem; line-height:1.7; color:#2B2B2B; }
+    .faq-answer a { color:#1F7A4A; text-decoration:underline; }
+
+    /* Still have questions */
+    .still-box { background:#DFDDDA; border:1px solid #C9C6C0; border-radius:16px; padding:32px; text-align:center; margin-top:56px; }
+    .still-box h2 { font-size:1.4rem; font-weight:700; margin-bottom:10px; color:#0E0E0E; }
+    .still-box p { font-size:.95rem; color:#5A5651; margin-bottom:20px; }
+    .btn-support { display:inline-block; padding:10px 24px; background:#0E0E0E; color:#ffffff; font-family:inherit; font-size:.9rem; font-weight:700; border-radius:8px; text-decoration:none; border:none; cursor:pointer; transition:background .15s; }
+    .btn-support:hover { background:#2B2B2B; color:#ffffff; }
+
+    /* FOOTER */
+    footer { background:#DFDDDA; border-top:1px solid #DFDDDA; padding:60px 48px 40px; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; }
+    .footer-logo { display:flex; align-items:center; gap:0; font-weight:800; font-size:.95rem; margin-bottom:14px; text-decoration:none; color:#0E0E0E; }
+    .footer-logo-icon { width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; }
+    .footer-logo-icon svg { width:18px; height:18px; }
+    .footer-social { display:flex; gap:12px; margin-top:20px; }
+    .footer-social-link { width:40px; height:40px; border-radius:50%; background:#0E0E0E; display:flex; align-items:center; justify-content:center; color:#FFFFFF; text-decoration:none; transition:background 150ms, color 150ms; flex-shrink:0; }
+    .footer-social-link:hover { background:#50C878; color:#0E0E0E; }
+    .footer-social-link:focus-visible { outline:3px solid #50C878; outline-offset:2px; }
+    .footer-social-link svg { width:18px; height:18px; fill:currentColor; display:block; }
+    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
+    .footer-links { display:flex; flex-direction:column; gap:10px; }
+    .footer-link { font-size:.83rem; color:#5A5651; text-decoration:none; transition:color .15s; }
+    .footer-link:hover { color:#0E0E0E; }
+    .footer-link.active { color:#0E0E0E; }
+    .footer-bottom { max-width:1200px; margin:40px auto 0; padding-top:24px; border-top:1px solid #DFDDDA; display:flex; align-items:center; justify-content:space-between; font-size:.78rem; color:#5A5651; }
+
+    @media (max-width:900px) {
+      .nav { padding:0 24px; } .nav-links { display:none; }
+      .page-hero { padding:60px 24px 24px; } .page-title { font-size:2.2rem; }
+      .faq-wrap { padding:32px 16px 60px; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:28px; } footer { padding:40px 24px 28px; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is DropSub?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DropSub is an artist content monetization platform in early access. Artists and their managers organize the photos, videos, audio and documents that never make it to social media, and share them with fans as content drops."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a content drop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A content drop is a folder of content an artist shares with fans, such as behind-the-scenes footage from tour, studio sessions, photo shoots or demo tracks. Each drop can be free, available by subscription, or sold as a premium one-time purchase."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does early access mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DropSub is new. Artist accounts are currently by invitation, and we are still adding features. If something does not work the way you expect, tell us at support@dropsub.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I contact support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Email support@dropsub.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get an artist account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Artist accounts are by invitation. Submit an application on the artist application page. If you are approved, we will email you an invite code and a link to create your account. If you already have an invite code, you can enter it on the signup page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What can I upload, and are there storage limits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can upload photos, videos, audio recordings, documents and other files, and organize them into folders. There are no storage limits during early access. As DropSub grows, very large archives may be subject to a fair use policy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do the three access levels work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Free drops are open to any fan and help people discover your work. Subscription drops are available to fans who pay a recurring fee. Premium drops are exclusive content that fans buy once. You can mix all three across your folders."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who sets the prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do. You choose the price for each subscription and premium drop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does DropSub charge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DropSub is free to join. We keep 15% of each sale, and that includes payment processing, so you keep 85% of what fans pay. There are no monthly fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When do I get paid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payouts are sent to your bank account through Stripe once a week. Funds are held for a short period after each sale to cover refunds and disputes, and Stripe usually takes about seven days to release the first payout for a new account. You can see your balance and payout schedule on the Payouts page of your dashboard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns the content I upload?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do. You keep all rights to your content. By uploading it, you give DropSub permission to host and display it to the fans you choose, as described in our Terms of Service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I remove content or close my account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can delete files and folders at any time, and you can delete your account from your account settings. Some records, such as payment and tax records, may be kept as required by law, as described in our Privacy Policy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get access to an artist’s content?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Create a free fan account, then visit an artist’s page. Free drops open right away. Subscription and premium drops require payment. Joining DropSub as a fan is free, and you only pay for the paid drops you choose."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my payment information safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payments are processed by Stripe. Your full card number goes directly to Stripe and is never stored on DropSub servers. See our Privacy Policy for details."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel a subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can cancel at any time from the Subscriptions page in your account. You keep access until the end of the period you already paid for."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We review refund requests individually. Email support@dropsub.com with the artist’s name and the date of your purchase."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="nav" id="nav">
+  <div class="nav-left">
+    <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px; width:auto; vertical-align:middle;"></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="dropsub-landing.html#artists">For Artists</a>
+      <a class="nav-link" href="dropsub-landing.html#fans">For Fans</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a class="btn-ghost" href="dropsub-login.html">Sign in</a>
+    <a class="btn-primary" href="dropsub-signup.html">Get started free</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow"><i data-lucide="help-circle"></i> FAQ</div>
+  <h1 class="page-title">Frequently asked questions</h1>
+  <p class="page-subtitle">Answers about how DropSub works for artists and fans.</p>
+</div>
+
+<div class="faq-wrap">
+
+  <!-- GENERAL -->
+  <div class="faq-group">
+    <div class="faq-group-label">General</div>
+    <div class="faq-stack">
+      <details id="what-is-dropsub">
+        <summary>What is DropSub?</summary>
+        <div class="faq-answer">DropSub is an artist content monetization platform in early access. Artists and their managers organize the photos, videos, audio and documents that never make it to social media, and share them with fans as content drops.</div>
+      </details>
+      <details id="what-is-a-content-drop">
+        <summary>What is a content drop?</summary>
+        <div class="faq-answer">A content drop is a folder of content an artist shares with fans, such as behind-the-scenes footage from tour, studio sessions, photo shoots or demo tracks. Each drop can be free, available by subscription, or sold as a premium one-time purchase.</div>
+      </details>
+      <details id="what-does-early-access-mean">
+        <summary>What does early access mean?</summary>
+        <div class="faq-answer">DropSub is new. Artist accounts are currently by invitation, and we are still adding features. If something does not work the way you expect, tell us at <a href="mailto:support@dropsub.com">support@dropsub.com</a>.</div>
+      </details>
+      <details id="how-do-i-contact-support">
+        <summary>How do I contact support?</summary>
+        <div class="faq-answer">Email <a href="mailto:support@dropsub.com">support@dropsub.com</a>.</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- FOR ARTISTS -->
+  <div class="faq-group">
+    <div class="faq-group-label">For Artists</div>
+    <div class="faq-stack">
+      <details id="how-do-i-get-an-artist-account">
+        <summary>How do I get an artist account?</summary>
+        <div class="faq-answer">Artist accounts are by invitation. Submit an application on the <a href="dropsub-artist-apply.html">artist application page</a>. If you are approved, we will email you an invite code and a link to create your account. If you already have an invite code, you can enter it on the <a href="dropsub-signup.html">signup page</a>.</div>
+      </details>
+      <details id="what-can-i-upload">
+        <summary>What can I upload, and are there storage limits?</summary>
+        <div class="faq-answer">You can upload photos, videos, audio recordings, documents and other files, and organize them into folders. There are no storage limits during early access. As DropSub grows, very large archives may be subject to a fair use policy.</div>
+      </details>
+      <details id="how-do-the-three-access-levels-work">
+        <summary>How do the three access levels work?</summary>
+        <div class="faq-answer">Free drops are open to any fan and help people discover your work. Subscription drops are available to fans who pay a recurring fee. Premium drops are exclusive content that fans buy once. You can mix all three across your folders.</div>
+      </details>
+      <details id="who-sets-the-prices">
+        <summary>Who sets the prices?</summary>
+        <div class="faq-answer">You do. You choose the price for each subscription and premium drop.</div>
+      </details>
+      <details id="what-does-dropsub-charge">
+        <summary>What does DropSub charge?</summary>
+        <div class="faq-answer">DropSub is free to join. We keep 15% of each sale, and that includes payment processing, so you keep 85% of what fans pay. There are no monthly fees.</div>
+      </details>
+      <details id="when-do-i-get-paid">
+        <summary>When do I get paid?</summary>
+        <div class="faq-answer">Payouts are sent to your bank account through Stripe once a week. Funds are held for a short period after each sale to cover refunds and disputes, and Stripe usually takes about seven days to release the first payout for a new account. You can see your balance and payout schedule on the Payouts page of your dashboard.</div>
+      </details>
+      <details id="who-owns-the-content">
+        <summary>Who owns the content I upload?</summary>
+        <div class="faq-answer">You do. You keep all rights to your content. By uploading it, you give DropSub permission to host and display it to the fans you choose, as described in our <a href="dropsub-terms.html">Terms of Service</a>.</div>
+      </details>
+      <details id="can-i-remove-content-or-close-my-account">
+        <summary>Can I remove content or close my account?</summary>
+        <div class="faq-answer">Yes. You can delete files and folders at any time, and you can delete your account from your account settings. Some records, such as payment and tax records, may be kept as required by law, as described in our <a href="dropsub-privacy.html">Privacy Policy</a>.</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- FOR FANS -->
+  <div class="faq-group">
+    <div class="faq-group-label">For Fans</div>
+    <div class="faq-stack">
+      <details id="how-do-i-get-access">
+        <summary>How do I get access to an artist&#8217;s content?</summary>
+        <div class="faq-answer">Create a free fan account, then visit an artist&#8217;s page. Free drops open right away. Subscription and premium drops require payment. Joining DropSub as a fan is free, and you only pay for the paid drops you choose.</div>
+      </details>
+      <details id="is-my-payment-information-safe">
+        <summary>Is my payment information safe?</summary>
+        <div class="faq-answer">Payments are processed by Stripe. Your full card number goes directly to Stripe and is never stored on DropSub servers. See our <a href="dropsub-privacy.html">Privacy Policy</a> for details.</div>
+      </details>
+      <details id="can-i-cancel-a-subscription">
+        <summary>Can I cancel a subscription?</summary>
+        <div class="faq-answer">Yes. You can cancel at any time from the Subscriptions page in your account. You keep access until the end of the period you already paid for.</div>
+      </details>
+      <details id="can-i-get-a-refund">
+        <summary>Can I get a refund?</summary>
+        <div class="faq-answer">We review refund requests individually. Email <a href="mailto:support@dropsub.com">support@dropsub.com</a> with the artist&#8217;s name and the date of your purchase.</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Still have questions -->
+  <div class="still-box">
+    <h2>Still have questions?</h2>
+    <p>Our team is happy to help.</p>
+    <a class="btn-support" href="mailto:support@dropsub.com">Email support</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="footer-logo" href="dropsub-landing.html">
+        <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px; width:auto; vertical-align:middle;"></span>
+      </a>
+      <div class="footer-social">
+        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on TikTok"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Discord"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <div class="footer-links">
+        <a class="footer-link" href="dropsub-landing.html#how">How it works</a>
+        <a class="footer-link" href="dropsub-landing.html#tiers">Pricing tiers</a>
+        <a class="footer-link" href="dropsub-landing.html#artists">For artists</a>
+        <a class="footer-link" href="dropsub-landing.html#fans">For fans</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a class="footer-link" href="dropsub-about.html">About</a>
+        <a class="footer-link active" href="dropsub-faq.html">FAQ</a>
+        <a class="footer-link" href="dropsub-blog.html">Blog</a>
+        <a class="footer-link" href="dropsub-press.html">Press</a>
+        <a class="footer-link" href="dropsub-contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <div class="footer-links">
+        <a class="footer-link" href="dropsub-terms.html">Terms of Service</a>
+        <a class="footer-link" href="dropsub-privacy.html">Privacy Policy</a>
+        <a class="footer-link" href="dropsub-dmca.html">Copyright / DMCA</a>
+        <a class="footer-link" href="dropsub-cookie-policy.html">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&#169; 2026 DropSub LLC</span>
+  </div>
+</footer>
+
+</div>
+<script>
+  window.addEventListener('scroll',function(){document.getElementById('nav').style.boxShadow=window.scrollY>10?'0 4px 24px rgba(0,0,0,.4)':'none';});
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+</body>
+</html>
