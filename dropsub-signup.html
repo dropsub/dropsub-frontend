@@ -546,11 +546,9 @@
       <!-- ── ARTIST INVITE GATE ────────────────── -->
       <div id="stepInvite" style="display:none;">
         <div class="card-header">
-          <div class="card-title">Artist accounts are by invitation.</div>
-          <div class="card-sub">Apply for early access or enter an invite code if you have one.</div>
+          <div class="card-title">Enter your invite code</div>
+          <div class="card-sub">Enter the invite code from your approval email to create your account.</div>
         </div>
-
-        <a class="btn-submit" href="dropsub-artist-apply.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:20px;">Apply as an artist</a>
 
         <div class="error-banner" id="inviteErrorBanner" style="margin-bottom:14px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -558,18 +556,21 @@
         </div>
 
         <div class="field" style="margin-bottom:14px;">
-          <div class="field-label">Have an invite code?</div>
+          <div class="field-label">Invite code</div>
           <div class="field-wrap">
             <input type="text" class="field-input no-icon" id="inviteCodeInput" placeholder="Enter your invite code" autocomplete="off">
           </div>
         </div>
         <button class="btn-submit" onclick="checkInviteCode()" style="margin-bottom:16px;">
-          <span class="btn-text" id="inviteBtnText">Continue with invite code</span>
+          <span class="btn-text" id="inviteBtnText">Continue</span>
           <span class="btn-spinner"><div class="spinner-ring"></div></span>
         </button>
 
         <div style="text-align:center;">
           <a href="javascript:void(0)" onclick="goBackFromInvite()" style="font-size:.8rem;color:#5A5651;text-decoration:none;">Back</a>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <span style="font-size:.82rem;color:#5A5651;">Do not have a code yet? <a href="dropsub-artist-apply.html" style="color:#0E0E0E;font-weight:500;text-decoration:none;">Apply as an artist</a></span>
         </div>
       </div>
 
@@ -804,20 +805,18 @@
 
   // ── Account type selection ───────────────────────
   function selectType(type) {
+    if (type === 'artist') {
+      window.location.href = 'dropsub-artist-apply.html';
+      return;
+    }
     selectedType = type;
     var fanOpt    = document.getElementById('fanOption');
     var artistOpt = document.getElementById('artistOption');
     fanOpt.classList.remove('selected', 'selected-gold');
     artistOpt.classList.remove('selected', 'selected-gold');
-    if (type === 'fan') {
-      fanOpt.classList.add('selected');
-      document.getElementById('step1BtnText').textContent = 'Continue as fan';
-      if (GOOGLE_ENABLED || APPLE_ENABLED) document.getElementById('oauthSection').style.display = '';
-    } else {
-      artistOpt.classList.add('selected-gold');
-      document.getElementById('step1BtnText').textContent = 'Continue as Artist / Manager';
-      document.getElementById('oauthSection').style.display = 'none';
-    }
+    fanOpt.classList.add('selected');
+    document.getElementById('step1BtnText').textContent = 'Continue as fan';
+    if (GOOGLE_ENABLED || APPLE_ENABLED) document.getElementById('oauthSection').style.display = '';
   }
 
   // ── Route based on URL params ─────────────────────
@@ -924,7 +923,7 @@
   // ── goToStep2 (from type picker) ──────────────────
   function goToStep2() {
     if (selectedType === 'artist') {
-      enterArtistGate(true);
+      window.location.href = 'dropsub-artist-apply.html';
       return;
     }
     // Fan selected in picker
