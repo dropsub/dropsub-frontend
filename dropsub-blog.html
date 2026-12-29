@@ -161,7 +161,7 @@
       <input type="text" name="website" id="honeypot" value="" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
       <button class="btn-signup" id="signupBtn" type="submit">Notify me</button>
     </form>
-    <div class="signup-success" id="signupSuccess"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> You’re on the list. We’ll email you when we publish.</div>
+    <div class="signup-success" id="signupSuccess"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> <span id="signupSuccessMsg">Check your email to confirm your subscription.</span></div>
     <div id="signupError" style="display:none;font-size:.82rem;color:#B91C1C;max-width:420px;margin:8px auto 0;text-align:center;"></div>
     <div class="signup-note">No spam. Unsubscribe any time.</div>
   </div>
@@ -270,6 +270,8 @@
     .then(function(res) { return res.json().then(function(d) { return { ok: res.ok, data: d }; }); })
     .then(function(result) {
       if (result.data && result.data.ok) {
+        var msg = (result.data && result.data.message) || 'Check your email to confirm your subscription.';
+        document.getElementById('signupSuccessMsg').textContent = msg;
         document.getElementById('signupForm').style.display = 'none';
         document.getElementById('signupSuccess').style.display = 'block';
       } else {
