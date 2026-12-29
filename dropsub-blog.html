@@ -93,7 +93,7 @@
     .topic-title { font-size:.95rem; font-weight:700; color:#0E0E0E; line-height:1.35; margin-bottom:8px; }
     .topic-desc { font-size:.78rem; color:#5A5651; line-height:1.6; }
     .topic-meta { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:.7rem; color:#5A5651; }
-    .topic-author-dot { width:20px; height:20px; border-radius:50%; background:#DFDDDA; display:flex; align-items:center; justify-content:center; font-size:.55rem; font-weight:700; }
+    .topic-author-dot { width:24px; height:24px; border-radius:50%; background:#0E0E0E; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; }
 
     /* FOOTER */
     footer { background:#DFDDDA; border-top:1px solid #DFDDDA; padding:60px 48px 40px; }
@@ -157,10 +157,12 @@
     <div class="soon-title">Articles coming soon</div>
     <div class="soon-desc">The DropSub Journal launches with our public beta. Drop your email and we’ll notify you the moment our first articles go live, no spam, just signal.</div>
     <form class="signup-form" id="signupForm" onsubmit="handleSignup(event)">
-      <input class="signup-input" type="email" id="emailInput" placeholder="you@example.com" required/>
-      <button class="btn-signup" type="submit">Notify me</button>
+      <input class="signup-input" type="email" id="emailInput" placeholder="you@example.com" required autocomplete="email"/>
+      <input type="text" name="website" id="honeypot" value="" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+      <button class="btn-signup" id="signupBtn" type="submit">Notify me</button>
     </form>
     <div class="signup-success" id="signupSuccess"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><polyline points="20 6 9 12 4 9"/></svg> You’re on the list. We’ll email you when we publish.</div>
+    <div id="signupError" style="display:none;font-size:.82rem;color:#B91C1C;max-width:420px;margin:8px auto 0;text-align:center;"></div>
     <div class="signup-note">No spam. Unsubscribe any time.</div>
   </div>
 </div>
@@ -175,19 +177,19 @@
       <div class="topic-tag">For Artists</div>
       <div class="topic-title">How an artist turned 180 GB of unused content into $80K+ in revenue</div>
       <div class="topic-desc">A step-by-step breakdown of the folder structure, pricing strategy, and fan communication that made it work.</div>
-      <div class="topic-meta"><div class="topic-author-dot">RF</div>Richard Frias · Founder</div>
+      <div class="topic-meta"><div class="topic-author-dot"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="width:55%;height:auto;display:block;"></div>Admin</div>
     </div>
     <div class="topic-card">
       <div class="topic-tag">Strategy</div>
       <div class="topic-title">Free vs. Subscription vs. Premium: how to tier your archive</div>
       <div class="topic-desc">The mental model for deciding which content belongs at which access level, and why giving some away free is the key to everything.</div>
-      <div class="topic-meta"><div class="topic-author-dot">RF</div>Richard Frias · Founder</div>
+      <div class="topic-meta"><div class="topic-author-dot"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="width:55%;height:auto;display:block;"></div>Admin</div>
     </div>
     <div class="topic-card">
       <div class="topic-tag">Industry</div>
       <div class="topic-title">The content gap: why artists create more than they ever publish</div>
       <div class="topic-desc">An analysis of the economic forces that leave 99% of artist content unmonetized, and why that’s finally changing.</div>
-      <div class="topic-meta"><div class="topic-author-dot">RF</div>Richard Frias · Founder</div>
+      <div class="topic-meta"><div class="topic-author-dot"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="width:55%;height:auto;display:block;"></div>Admin</div>
     </div>
   </div>
 </div>
@@ -243,10 +245,47 @@
   window.addEventListener('scroll',function(){document.getElementById('nav').style.boxShadow=window.scrollY>10?'0 4px 24px rgba(0,0,0,.4)':'none';});
   function handleSignup(e) {
     e.preventDefault();
-    var email = document.getElementById('emailInput').value;
-    if (!email) return;
-    document.getElementById('signupForm').style.display = 'none';
-    document.getElementById('signupSuccess').style.display = 'block';
+    var emailVal = document.getElementById('emailInput').value.trim();
+    var honeypot = document.getElementById('honeypot').value;
+    var btn      = document.getElementById('signupBtn');
+    var errEl    = document.getElementById('signupError');
+
+    errEl.style.display = 'none';
+    errEl.textContent   = '';
+
+    if (!emailVal || !/^[^\s@]{1,64}@[^\s@]{1,255}$/.test(emailVal)) {
+      errEl.textContent   = 'Please enter a valid email address.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled    = true;
+    btn.textContent = 'Sending';
+
+    fetch('https://api.dropsub.com/api/newsletter/subscribe', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email: emailVal, website: honeypot })
+    })
+    .then(function(res) { return res.json().then(function(d) { return { ok: res.ok, data: d }; }); })
+    .then(function(result) {
+      if (result.data && result.data.ok) {
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('signupSuccess').style.display = 'block';
+      } else {
+        var msg = (result.data && result.data.error) || 'Something went wrong. Please try again.';
+        errEl.textContent   = msg;
+        errEl.style.display = 'block';
+        btn.disabled        = false;
+        btn.textContent     = 'Notify me';
+      }
+    })
+    .catch(function() {
+      errEl.textContent   = 'Something went wrong. Please try again.';
+      errEl.style.display = 'block';
+      btn.disabled        = false;
+      btn.textContent     = 'Notify me';
+    });
   }
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
