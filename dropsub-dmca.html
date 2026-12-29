@@ -7,134 +7,126 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DMCA / Copyright Policy | DropSub</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="How to report copyright infringement on DropSub and how DropSub handles notices under the Digital Millennium Copyright Act.">
+  <title>Copyright and DMCA Policy | DropSub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-    --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    --black:     #0E0E0E;
-    --emerald:      #50C878;
-    --gray:      #DFDDDA;
-    --cream:     #F0EEE9;
-    --dark-gray: #2B2B2B;
-    --muted:     #5A5651;
-      --bg-deepest:#F0EEE9; --bg-dark:#F0EEE9; --bg-panel:#DFDDDA; --bg-card:#DFDDDA;
-      --bg-hover:#DFDDDA; --blue-bright:#0E0E0E; --blue-mid:#0E0E0E; --blue-glow:#0E0E0E;
-      --blue-dim:#DFDDDA; --accent-gold:#0E0E0E; --accent-amber:#5A5651;
-      --text-white:#ffffff; --text-light:#5A5651; --text-mid:#5A5651; --text-dim:#DFDDDA;
-      --border:#DFDDDA; --border-bright:#DFDDDA; --success:#1F7A4A; --error:#ff4f6a; --radius:8px;
+    :root {
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --black:        #0E0E0E;
+      --emerald:      #50C878;
+      --gray:         #DFDDDA;
+      --cream:        #F0EEE9;
+      --dark-gray:    #2B2B2B;
+      --muted:        #5A5651;
+      --accent-gold:  #0E0E0E;
+      --accent-amber: #5A5651;
+      --radius:       8px;
     }
+
     html { scroll-behavior: smooth; }
-    body { font-family:var(--font); background:#F0EEE9; color:#0E0E0E; overflow-x:hidden; }
+    body { font-family: var(--font); background: #F0EEE9; color: #0E0E0E; overflow-x: hidden; }
     button, input, select, textarea { font-family: inherit; }
 
-    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
-    .nav *:focus-visible { outline-color: #FFFFFF; }
-    .wrap { position:relative; z-index:1; }
+    .wrap { position: relative; z-index: 1; }
 
     /* NAV */
-    .nav { position:sticky; top:0; z-index:100; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; background:#0E0E0E; border-bottom:1px solid #2B2B2B; transition:background .2s; }
-    .nav-left { display:flex; align-items:center; gap:40px; }
-    .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:.02em; text-decoration:none; color:#FFFFFF; }
-    .logo-icon { width:34px; height:34px; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; }
-    .logo-icon svg { width:22px; height:22px; }
-    .nav-links { display:flex; gap:2px; }
-    .nav-link { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:500; color: #FFFFFF; text-decoration:none; transition:all .15s; }
-    .nav-link:hover { color: #50C878; }
-    .nav-right { display:flex; align-items:center; gap:10px; }
-    .btn-ghost { padding:7px 18px; border-radius:20px; background:transparent; border:1px solid #FFFFFF; color: #FFFFFF; font-family:inherit; font-size:.84rem; font-weight:500; cursor:pointer; transition:all .15s; text-decoration:none; }
+    .nav { position: sticky; top: 0; z-index: 100; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: #0E0E0E; border-bottom: 1px solid #2B2B2B; transition: background .2s; }
+    .nav-left { display: flex; align-items: center; gap: 40px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; text-decoration: none; color: #FFFFFF; }
+    .nav-breadcrumb { font-size: .82rem; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 8px; }
+    .nav-breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color .15s; }
+    .nav-breadcrumb a:hover { color: #50C878; }
+    .nav-breadcrumb span { color: rgba(255,255,255,0.5); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost { padding: 7px 18px; border-radius: 20px; background: transparent; border: 1px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: .84rem; font-weight: 500; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block; }
     .btn-ghost:hover { border-color: #50C878; color: #50C878; }
-    .btn-primary { padding:8px 20px; border-radius:20px; background:#50C878; border:none; color:#0E0E0E; font-family:inherit; font-size:.84rem; font-weight:700; cursor:pointer; transition:all .15s; text-decoration:none; display:inline-block; }
-    .btn-primary:hover { background: #46B36E; color: #0E0E0E; transform: translateY(-1px); }
+    .btn-primary { padding: 8px 20px; border-radius: 20px; background: #50C878; border: none; color: #0E0E0E; font-family: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; transition: all .15s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-1px); }
 
     /* PAGE HERO */
-    .page-hero { max-width:860px; margin:0 auto; padding:72px 48px 56px; }
-    .page-hero-inner { display:flex; align-items:flex-start; gap:32px; }
-    .hero-badge { width:56px; height:56px; border-radius:14px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
-    .breadcrumb { font-size:.73rem; color:#5A5651; margin-bottom:8px; }
-    .breadcrumb a { color:#5A5651; text-decoration:none; }
-    .breadcrumb a:hover { color:#5A5651; }
-    .page-title { font-size:2.4rem; font-weight:800; letter-spacing: -0.02em; line-height:1.1; margin-bottom:10px; }
-    .page-meta { font-size:.78rem; color:#5A5651; }
-    .page-meta strong { color:#5A5651; }
+    .doc-hero { padding: 64px 48px 48px; max-width: 1100px; margin: 0 auto; }
+    .doc-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius: 20px; padding: 5px 14px; font-size: .7rem; font-weight: 700; color: #0E0E0E; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+    .doc-title { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
+    .doc-meta { font-size: .82rem; color: #5A5651; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .doc-meta a { color: #0E0E0E; text-decoration: none; }
 
-    /* DOC LAYOUT */
-    .doc-outer { max-width:1060px; margin:0 auto; padding:0 48px 80px; }
-    .doc-layout { display:grid; grid-template-columns:220px 1fr; gap:48px; align-items:start; }
+    /* CONTENT LAYOUT */
+    .doc-layout { max-width: 1100px; margin: 0 auto; padding: 0 48px 80px; display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
 
     /* TOC */
-    .toc { position:sticky; top:80px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:14px; padding:20px; }
-    .toc-title { font-size:.68rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:14px; }
-    .toc-list { list-style:none; display:flex; flex-direction:column; gap:2px; }
-    .toc-item a { display:block; padding:6px 10px; border-radius:6px; font-size:.77rem; color:#5A5651; text-decoration:none; transition:all .15s; line-height:1.4; }
-    .toc-item a:hover { background:#2B2B2B; color:#fff; }
-    .toc-item a.active { background: rgba(43,43,43,0.08); color:#0E0E0E; font-weight:600; }
+    .toc { position: sticky; top: 80px; }
+    .toc-title { font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; margin-bottom: 12px; }
+    .toc-links { display: flex; flex-direction: column; gap: 2px; }
+    .toc-link { padding: 6px 10px; border-radius: 6px; font-size: .78rem; color: #5A5651; text-decoration: none; transition: all .12s; border-left: 2px solid transparent; line-height: 1.4; }
+    .toc-link:hover { color: #5A5651; background: #DFDDDA; border-left-color: #DFDDDA; }
+    .toc-link.active { color: #0E0E0E; background: rgba(43,43,43,0.08); border-left-color: #0E0E0E; }
+    .toc-divider { height: 1px; background: #DFDDDA; margin: 8px 0; }
+    .toc-other { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .toc-other a { font-size: .74rem; color: #5A5651; text-decoration: none; padding: 4px 10px; border-radius: 6px; transition: all .12s; }
+    .toc-other a:hover { color: #5A5651; background: #DFDDDA; }
 
-    /* DOC CONTENT */
-    .doc-content { min-width:0; }
-    .doc-section { padding:40px 0; border-bottom:1px solid #DFDDDA; }
-    .doc-section:last-child { border-bottom:none; }
-    .section-header { display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
-    .section-num { font-size:.72rem; font-weight:700; letter-spacing:.08em; color:#0E0E0E; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius:5px; padding:3px 8px; flex-shrink:0; }
-    .section-title { font-size:1.25rem; font-weight:700; letter-spacing: -0.01em; }
-    .doc-section p { font-size:.88rem; color:#5A5651; line-height:1.8; margin-bottom:14px; }
-    .doc-section p:last-child { margin-bottom:0; }
-    .doc-section a { color: #0E0E0E; text-decoration:none; }
-    .doc-section a:hover { text-decoration:underline; }
+    /* DOCUMENT CONTENT */
+    .doc-content { min-width: 0; }
+    .doc-intro { background: #DFDDDA; border: 1px solid #DFDDDA; border-left: 3px solid var(--accent-gold); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-bottom: 36px; font-size: .85rem; color: #5A5651; line-height: 1.65; }
+    .doc-intro strong { color: #0E0E0E; }
 
-    /* NOTICE CARD */
-    .notice-card { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:12px; padding:20px 22px; margin:16px 0; }
-    .notice-card-title { font-size:.78rem; font-weight:700; letter-spacing: 0.08em; color:#5A5651; margin-bottom:12px; text-transform:uppercase; }
-    .notice-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
-    .notice-list li { display:flex; align-items:flex-start; gap:10px; font-size:.84rem; color:#5A5651; line-height:1.6; }
-    .notice-list li::before { content:''; display:block; width:6px; height:6px; border-radius:50%; background:#50C878; margin-top:7px; flex-shrink:0; }
+    .doc-section { margin-bottom: 48px; scroll-margin-top: 88px; }
+    .doc-section + .doc-section { padding-top: 48px; border-top: 1px solid #DFDDDA; }
+    .section-num { font-size: .65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #0E0E0E; margin-bottom: 16px; letter-spacing: -.01em; }
+    .doc-p { font-size: .9rem; color: #5A5651; line-height: 1.7; margin-bottom: 14px; text-align: left; }
+    .doc-p:last-child { margin-bottom: 0; }
+    .doc-p a { color: #0E0E0E; text-decoration: none; transition: color .12s; }
+    .doc-p a:hover { color: #0E0E0E; text-decoration: underline; }
+    .doc-list { list-style: none; padding: 0; margin: 10px 0 24px; }
+    .doc-list li { display: block; position: relative; padding-left: 28px; margin-bottom: 14px; font-size: .88rem; color: #5A5651; line-height: 1.7; }
+    .doc-list li:last-child { margin-bottom: 0; }
+    .doc-list li::before { content: '&#x2192;'; position: absolute; left: 0; top: 0.45em; color: var(--accent-gold); font-size: .78rem; line-height: 1; }
+    .doc-list li strong { display: inline; font-weight: 700; color: #0E0E0E; }
+    .doc-callout { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: .83rem; color: #5A5651; line-height: 1.65; }
+    .doc-callout strong { color: #0E0E0E; }
 
-    /* PROCESS STEPS */
-    .steps { display:flex; flex-direction:column; gap:0; margin:16px 0; }
-    .step { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid rgba(43,43,43,.5); }
-    .step:last-child { border-bottom:none; }
-    .step-num { width:28px; height:28px; border-radius:50%; background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; color:#0E0E0E; flex-shrink:0; margin-top:1px; }
-    .step-body { flex:1; }
-    .step-title { font-size:.85rem; font-weight:700; margin-bottom:4px; }
-    .step-desc { font-size:.82rem; color:#5A5651; line-height:1.6; }
-
-    /* WARNING BOX */
-    .warn-box { background:rgba(80,200,120,0.35); border:1px solid #DFDDDA; border-radius:10px; padding:16px 18px; margin:16px 0; font-size:.82rem; color:var(--accent-gold); line-height:1.7; }
-    .warn-box strong { color:#f5b84c; }
-
-    /* CONTACT CHIP */
-    .contact-chip { display:inline-flex; align-items:center; gap:8px; background:#DFDDDA; border:1px solid #DFDDDA; border-radius:8px; padding:10px 16px; font-size:.84rem; color:#0E0E0E; text-decoration:none; margin-top:8px; transition:all .15s; }
-    @media (hover: hover) { .contact-chip:hover { border-color:#0E0E0E; background:#E6E3DE; } }
+    /* Agent card */
+    .agent-card { background: #DFDDDA; border: 1px solid #C9C6C0; border-radius: 12px; padding: 20px 24px; margin-top: 16px; font-size: .88rem; color: #5A5651; line-height: 1.8; }
+    .agent-card strong { color: #0E0E0E; display: block; margin-bottom: 4px; font-size: .72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .agent-card a { color: #0E0E0E; text-decoration: none; }
+    .agent-card a:hover { text-decoration: underline; }
 
     /* FOOTER */
-    footer { background:#DFDDDA; border-top:1px solid #DFDDDA; padding:60px 48px 40px; }
-    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; }
-    .footer-logo { display:flex; align-items:center; gap:0; font-weight:800; font-size:.95rem; margin-bottom:14px; text-decoration:none; color:#0E0E0E; }
-    .footer-logo-icon { width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; }
-    .footer-logo-icon svg { width:18px; height:18px; }
+    footer { background: #DFDDDA; border-top: 1px solid #DFDDDA; padding: 60px 48px 40px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+    .footer-logo { display: flex; align-items: center; gap: 0; font-weight: 800; font-size: .95rem; margin-bottom: 14px; text-decoration: none; color: #0E0E0E; }
+    .footer-logo-icon { width: 30px; height: 30px; background: #fff; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .footer-logo-icon svg { width: 18px; height: 18px; }
     .footer-social { display: flex; gap: 12px; margin-top: 20px; }
     .footer-social-link { width: 40px; height: 40px; border-radius: 50%; background: #0E0E0E; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; transition: background 150ms, color 150ms; flex-shrink: 0; }
     .footer-social-link:hover { background: #50C878; color: #0E0E0E; }
     .footer-social-link:focus-visible { outline: 3px solid #50C878; outline-offset: 2px; }
     .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
-    .footer-col-title { font-size:.72rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:16px; }
-    .footer-links { display:flex; flex-direction:column; gap:10px; }
-    .footer-link { font-size:.83rem; color:#5A5651; text-decoration:none; transition:color .15s; }
-    .footer-link:hover { color:#0E0E0E; }
-    .footer-link.active { color:#0E0E0E; }
-    .footer-bottom { max-width:1200px; margin:40px auto 0; padding-top:24px; border-top:1px solid #DFDDDA; display:flex; align-items:center; justify-content:space-between; font-size:.78rem; color:#5A5651; }
-    @media(max-width:900px){
-      .nav{padding:0 24px;} .nav-links{display:none;}
-      .page-hero{padding:48px 24px 36px;} .page-title{font-size:1.9rem;}
-      .doc-outer{padding:0 24px 60px;}
-      .doc-layout{grid-template-columns:1fr;}
-      .toc{position:static;}
-      .footer-inner{grid-template-columns:1fr 1fr;gap:28px;} footer{padding:40px 24px 28px;}
-      .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5651; margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-link { font-size: .83rem; color: #5A5651; text-decoration: none; transition: color .15s; }
+    .footer-link:hover { color: #0E0E0E; }
+    .footer-link.active { color: #0E0E0E; }
+    .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid #DFDDDA; display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: #5A5651; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .doc-hero { padding: 40px 24px 32px; }
+      .doc-hero .doc-title { font-size: 2rem; }
+      .doc-layout { grid-template-columns: 1fr; padding: 0 24px 60px; gap: 24px; }
+      .toc { position: static; margin-bottom: 8px; }
+      .nav { padding: 0 24px; }
+      .nav-breadcrumb { display: none; }
+      footer { padding: 40px 24px 28px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -142,283 +134,190 @@
 <body>
 <div class="wrap">
 
-<nav class="nav" id="nav">
-  <div class="nav-left">
-    <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
-  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
-</a>
-    <div class="nav-links">
-      <a class="nav-link" href="dropsub-landing.html#how">How it works</a>
-      <a class="nav-link" href="dropsub-landing.html#tiers">Tiers</a>
-      <a class="nav-link" href="dropsub-landing.html#artists">For Artists</a>
-      <a class="nav-link" href="dropsub-landing.html#fans">For Fans</a>
+  <nav class="nav" id="nav">
+    <div class="nav-left">
+      <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;"></span>
+      </a>
+      <div class="nav-breadcrumb">
+        <a href="dropsub-landing.html">Home</a>
+        <span>/</span>
+        <span>Copyright and DMCA</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a class="btn-ghost" href="dropsub-login.html">Sign in</a>
+      <a class="btn-primary" href="dropsub-signup.html">Get started free</a>
+    </div>
+  </nav>
+
+  <div class="doc-hero">
+    <div class="doc-eyebrow"><i data-lucide="shield"></i> Legal</div>
+    <h1 class="doc-title">Copyright and DMCA Policy</h1>
+    <div class="doc-meta">
+      <div><i data-lucide="calendar"></i> Last updated: December 29, 2026</div>
+      <div><i data-lucide="mail"></i> Questions: <a href="mailto:legal@dropsub.com">legal@dropsub.com</a></div>
     </div>
   </div>
-  <div class="nav-right">
-    <a class="btn-ghost" href="dropsub-login.html">Sign in</a>
-    <a class="btn-primary" href="dropsub-signup.html">Get started free</a>
-  </div>
-</nav>
 
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <div class="hero-badge"><i data-lucide="scale"></i></div>
-    <div>
-      <div class="breadcrumb"><a href="dropsub-landing.html">DropSub</a> › Legal › DMCA / Copyright Policy</div>
-      <h1 class="page-title">DMCA &amp; Copyright Policy</h1>
-      <p class="page-meta">Effective date: <strong>January 1, 2025</strong> &nbsp;·&nbsp; Last updated: <strong>January 1, 2025</strong></p>
-    </div>
-  </div>
-</div>
-
-<div class="doc-outer">
   <div class="doc-layout">
 
     <aside class="toc">
-      <div class="toc-title">Sections</div>
-      <ul class="toc-list">
-        <li class="toc-item"><a href="#overview">1. Overview</a></li>
-        <li class="toc-item"><a href="#what-is-dmca">2. What is the DMCA?</a></li>
-        <li class="toc-item"><a href="#our-policy">3. Our Copyright Policy</a></li>
-        <li class="toc-item"><a href="#how-to-submit">4. How to Submit a Takedown Notice</a></li>
-        <li class="toc-item"><a href="#required-info">5. Required Information</a></li>
-        <li class="toc-item"><a href="#how-we-respond">6. How DropSub Responds</a></li>
-        <li class="toc-item"><a href="#counter-notice">7. Counter-Notices</a></li>
-        <li class="toc-item"><a href="#repeat-infringers">8. Repeat Infringers</a></li>
-        <li class="toc-item"><a href="#good-faith">9. Good Faith Requirement</a></li>
-        <li class="toc-item"><a href="#contact">10. Contact</a></li>
-      </ul>
+      <div class="toc-title">Contents</div>
+      <div class="toc-links">
+        <a class="toc-link" href="#s1">1. Reporting infringement</a>
+        <a class="toc-link" href="#s2">2. After we receive a notice</a>
+        <a class="toc-link" href="#s3">3. Counter-notification</a>
+        <a class="toc-link" href="#s4">4. Repeat infringer policy</a>
+        <a class="toc-link" href="#s5">5. Misrepresentations</a>
+        <a class="toc-link" href="#s6">6. Designated agent</a>
+      </div>
+      <div class="toc-divider"></div>
+      <div class="toc-other">
+        <a href="dropsub-privacy.html">Privacy Policy &#x2192;</a>
+        <a href="dropsub-terms.html">Terms of Service &#x2192;</a>
+        <a href="mailto:legal@dropsub.com">Contact Legal &#x2192;</a>
+      </div>
     </aside>
 
     <div class="doc-content">
 
-      <div class="doc-section" id="overview">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <h2 class="section-title">Overview</h2>
-        </div>
-        <p>DropSub LLC (“DropSub”, “we”, “us”) takes copyright infringement seriously. We comply with the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512, and have implemented a policy to respond to valid notices of copyright infringement from rights holders or their authorized agents.</p>
-        <p>This document explains how to file a takedown notice, what information is required, and what you can expect from us in response.</p>
+      <div class="doc-intro">
+        DropSub respects the intellectual property rights of others and expects its users to do the same. DropSub responds to notices of alleged copyright infringement that comply with the Digital Millennium Copyright Act, 17 U.S.C. &sect; 512.
       </div>
 
-      <div class="doc-section" id="what-is-dmca">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <h2 class="section-title">What is the DMCA?</h2>
-        </div>
-        <p>The Digital Millennium Copyright Act is a United States copyright law that provides a framework for copyright holders to request the removal of content that infringes their rights from online services. It also protects online service providers from liability for content posted by their users, provided the service provider acts expeditiously to remove infringing content upon receiving a proper notice.</p>
-        <p>DropSub is a storage and distribution platform for artist content. Artists upload their own work photos, videos, audio, documents and provide fan access through subscription tiers. We do not create, edit, or own the content stored on our platform.</p>
+      <div class="doc-section" id="s1">
+        <div class="section-num">Section 01</div>
+        <div class="section-title">Reporting Copyright Infringement</div>
+        <p class="doc-p">If you believe content on DropSub infringes your copyright, send a written notice to our designated agent (see section 6) that includes:</p>
+        <ul class="doc-list">
+          <li>A physical or electronic signature of the copyright owner or a person authorized to act on the owner&#x2019;s behalf.</li>
+          <li>Identification of the copyrighted work you claim has been infringed.</li>
+          <li>Identification of the material you claim is infringing, with enough information, such as a URL, for us to locate it.</li>
+          <li>Your name, mailing address, telephone number and email address.</li>
+          <li>A statement that you have a good faith belief that the use of the material is not authorized by the copyright owner, its agent or the law.</li>
+          <li>A statement, made under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or are authorized to act on the owner&#x2019;s behalf.</li>
+        </ul>
       </div>
 
-      <div class="doc-section" id="our-policy">
-        <div class="section-header">
-          <span class="section-num">03</span>
-          <h2 class="section-title">Our Copyright Policy</h2>
-        </div>
-        <p>DropSub’s platform is built for artists to share and monetize their own creative work. By accepting our Terms of Service, every artist certifies that they own or hold the necessary rights to any content they upload.</p>
-        <p>Despite these safeguards, infringing content may occasionally appear. We will respond promptly to valid DMCA takedown notices. If you believe content on DropSub infringes your copyright, please follow the process described below.</p>
-        <div class="warn-box">
-          <strong>Important:</strong> Filing a false or misleading DMCA notice can expose you to legal liability for damages, including costs and attorneys’ fees. Only file a notice if you have a good-faith belief that the content is infringing.
-        </div>
+      <div class="doc-section" id="s2">
+        <div class="section-num">Section 02</div>
+        <div class="section-title">What Happens After We Receive a Notice</div>
+        <p class="doc-p">When we receive a complete notice, we may remove or disable access to the material and notify the user who posted it. We may share a copy of the notice with that user.</p>
       </div>
 
-      <div class="doc-section" id="how-to-submit">
-        <div class="section-header">
-          <span class="section-num">04</span>
-          <h2 class="section-title">How to Submit a Takedown Notice</h2>
-        </div>
-        <p>Please send your DMCA takedown notice to our designated copyright agent by email:</p>
-        <a class="contact-chip" href="mailto:legal@dropsub.com"><i data-lucide="scale"></i> legal@dropsub.com</a>
-        <p style="margin-top:16px;">You may also send written notice by mail to:</p>
-        <div class="notice-card">
-          <div class="notice-card-title">Mailing address, Copyright Agent</div>
-          <p style="color:#5A5651;font-size:.84rem;line-height:1.8;">DropSub LLC<br/>Attn: DMCA / Copyright Agent<br/>c/o Richard Frias<br/>[Address on file]<br/>United States</p>
-        </div>
-        <p>Email is the fastest path, we monitor legal@dropsub.com and respond to notices within 1–2 business days.</p>
+      <div class="doc-section" id="s3">
+        <div class="section-num">Section 03</div>
+        <div class="section-title">Counter-Notification</div>
+        <p class="doc-p">If you believe material you posted was removed by mistake or misidentification, you may send a counter-notification to our designated agent that includes:</p>
+        <ul class="doc-list">
+          <li>Your physical or electronic signature.</li>
+          <li>Identification of the material that was removed and where it appeared before removal.</li>
+          <li>A statement, made under penalty of perjury, that you have a good faith belief the material was removed because of a mistake or misidentification.</li>
+          <li>Your name, mailing address, telephone number and email address.</li>
+          <li>A statement that you consent to the jurisdiction of the federal district court for the district where you are located (or, if you are outside the United States, any judicial district in which DropSub may be found), and that you will accept service of process from the person who submitted the original notice.</li>
+        </ul>
+        <p class="doc-p">If we receive a complete counter-notification, we may send it to the person who submitted the original notice. We may restore the material in 10 to 14 business days unless that person tells us they have filed a court action seeking to restrain the user from infringing.</p>
       </div>
 
-      <div class="doc-section" id="required-info">
-        <div class="section-header">
-          <span class="section-num">05</span>
-          <h2 class="section-title">Required Information</h2>
-        </div>
-        <p>A valid DMCA takedown notice must include all of the following elements (17 U.S.C. § 512(c)(3)):</p>
-        <div class="notice-card">
-          <div class="notice-card-title">Required elements</div>
-          <ul class="notice-list">
-            <li>A physical or electronic signature of the copyright owner, or a person authorized to act on their behalf.</li>
-            <li>Identification of the copyrighted work claimed to have been infringed. If multiple works are covered by a single notice, a representative list is acceptable.</li>
-            <li>Identification of the material on DropSub that is claimed to be infringing, with enough detail for us to locate it (e.g., the URL of the folder or file).</li>
-            <li>Your contact information: name, mailing address, telephone number, and email address.</li>
-            <li>A statement that you have a good-faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.</li>
-            <li>A statement, under penalty of perjury, that the information in the notification is accurate, and that you are the copyright owner or are authorized to act on the copyright owner’s behalf.</li>
-          </ul>
-        </div>
-        <p>Notices that are materially incomplete may not be actioned. We may request additional information if your notice is unclear.</p>
+      <div class="doc-section" id="s4">
+        <div class="section-num">Section 04</div>
+        <div class="section-title">Repeat Infringer Policy</div>
+        <p class="doc-p">In appropriate circumstances, DropSub will disable or terminate the accounts of users who are repeat infringers.</p>
       </div>
 
-      <div class="doc-section" id="how-we-respond">
-        <div class="section-header">
-          <span class="section-num">06</span>
-          <h2 class="section-title">How DropSub Responds</h2>
-        </div>
-        <p>Upon receipt of a valid DMCA takedown notice, we will act expeditiously in the following sequence:</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <div class="step-title">Review</div>
-              <div class="step-desc">We verify that the notice includes all required elements and that the identified content is accessible on our platform.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <div class="step-title">Disable access</div>
-              <div class="step-desc">We disable public access to the identified content while the dispute is pending. The content is not permanently deleted immediately.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <div class="step-title">Notify the uploader</div>
-              <div class="step-desc">We notify the artist (uploader) that their content has been subject to a DMCA notice, without revealing your personal contact information. We provide them information about filing a counter-notice.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">4</div>
-            <div class="step-body">
-              <div class="step-title">Counter-notice window</div>
-              <div class="step-desc">The uploader has 10–14 business days to submit a counter-notice if they believe the takedown was improper.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">5</div>
-            <div class="step-body">
-              <div class="step-title">Resolution</div>
-              <div class="step-desc">If no counter-notice is received, the content is permanently removed. If a valid counter-notice is received, we may restore the content after notifying you, unless you inform us that you have filed a court action to restrain the uploader.</div>
-            </div>
-          </div>
+      <div class="doc-section" id="s5">
+        <div class="section-num">Section 05</div>
+        <div class="section-title">Misrepresentations</div>
+        <p class="doc-p">Under 17 U.S.C. &sect; 512(f), a person who knowingly and materially misrepresents that material is infringing, or that material was removed by mistake or misidentification, may be liable for damages, including costs and attorneys&#x2019; fees.</p>
+      </div>
+
+      <div class="doc-section" id="s6">
+        <div class="section-num">Section 06</div>
+        <div class="section-title">Designated Agent</div>
+        <p class="doc-p">Send notices and counter-notifications to:</p>
+        <div class="agent-card">
+          <strong>Designated Copyright Agent</strong>
+          DropSub LLC, Attn: Designated Copyright Agent<br>
+          Richard Frias<br>
+          1119 4th Ave, Los Angeles, CA 90019<br>
+          <a href="mailto:legal@dropsub.com">legal@dropsub.com</a>
         </div>
       </div>
 
-      <div class="doc-section" id="counter-notice">
-        <div class="section-header">
-          <span class="section-num">07</span>
-          <h2 class="section-title">Counter-Notices</h2>
+    </div><!-- /doc-content -->
+  </div><!-- /doc-layout -->
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="footer-logo" href="dropsub-landing.html">
+          <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;"></span>
+        </a>
+        <div class="footer-social">
+          <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+          <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on TikTok"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Discord"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
         </div>
-        <p>If your content was removed in response to a DMCA notice and you believe the removal was in error (e.g., you own the rights, the use is licensed, or the use is covered by fair use), you may submit a counter-notice to legal@dropsub.com.</p>
-        <p>A valid counter-notice must include:</p>
-        <div class="notice-card">
-          <div class="notice-card-title">Required elements for counter-notice</div>
-          <ul class="notice-list">
-            <li>Your physical or electronic signature.</li>
-            <li>Identification of the content that was removed, and its location on DropSub before removal.</li>
-            <li>A statement under penalty of perjury that you have a good-faith belief that the content was removed or disabled as a result of mistake or misidentification.</li>
-            <li>Your name, address, and telephone number, and a statement that you consent to the jurisdiction of the Federal District Court for the judicial district in which your address is located (or any judicial district in which DropSub may be found if your address is outside the United States), and that you will accept service of process from the person who provided the original takedown notice.</li>
-          </ul>
-        </div>
-        <p>Upon receipt of a valid counter-notice, we will forward it to the original complainant. If the complainant does not notify us within 10–14 business days that they have filed a court action, we may restore the content.</p>
       </div>
-
-      <div class="doc-section" id="repeat-infringers">
-        <div class="section-header">
-          <span class="section-num">08</span>
-          <h2 class="section-title">Repeat Infringers</h2>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-links">
+          <a class="footer-link" href="dropsub-landing.html#how">How it works</a>
+          <a class="footer-link" href="dropsub-landing.html#tiers">Pricing tiers</a>
+          <a class="footer-link" href="dropsub-landing.html#artists">For artists</a>
+          <a class="footer-link" href="dropsub-landing.html#fans">For fans</a>
         </div>
-        <p>DropSub maintains a policy of terminating the accounts of users who are found to be repeat infringers. An account may be suspended or terminated if we receive multiple valid DMCA notices relating to content uploaded by the same account, even if counter-notices are filed, and we determine in our reasonable discretion that the account holder is engaging in a pattern of infringing activity.</p>
-        <p>Repeat infringers will be permanently banned from creating new DropSub accounts. We reserve the right to escalate cases to relevant law enforcement or rights-holder organizations.</p>
       </div>
-
-      <div class="doc-section" id="good-faith">
-        <div class="section-header">
-          <span class="section-num">09</span>
-          <h2 class="section-title">Good Faith Requirement</h2>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a class="footer-link" href="dropsub-about.html">About</a>
+          <a class="footer-link" href="dropsub-blog.html">Blog</a>
+          <a class="footer-link" href="dropsub-press.html">Press</a>
+          <a class="footer-link" href="dropsub-contact.html">Contact</a>
         </div>
-        <p>The DMCA provides remedies for knowingly materially misrepresenting that content is infringing (17 U.S.C. § 512(f)). If you knowingly misrepresent in a notification that material or activity is infringing, you may be liable for any resulting damages, including costs and attorneys’ fees incurred by us or the accused infringer.</p>
-        <p>Before filing a notice, please consider whether the content may be covered by a license, fair use, or other exception. We take abuse of the DMCA process seriously and reserve the right to forward notices to the uploader in their entirety, including your contact details, as required by law.</p>
       </div>
-
-      <div class="doc-section" id="contact">
-        <div class="section-header">
-          <span class="section-num">10</span>
-          <h2 class="section-title">Contact</h2>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a class="footer-link" href="dropsub-terms.html">Terms of Service</a>
+          <a class="footer-link" href="dropsub-privacy.html">Privacy Policy</a>
+          <a class="footer-link active" href="dropsub-dmca.html">Copyright / DMCA</a>
+          <a class="footer-link" href="dropsub-cookie-policy.html">Cookie Policy</a>
         </div>
-        <p>All DMCA-related communications should be directed to our designated copyright agent:</p>
-        <a class="contact-chip" href="mailto:legal@dropsub.com"><i data-lucide="scale"></i> legal@dropsub.com</a>
-        <p style="margin-top:16px;">For general support, please use <a href="mailto:support@dropsub.com">support@dropsub.com</a> or our <a href="dropsub-contact.html">contact page</a>.</p>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <div>
-      <a class="footer-logo" href="dropsub-landing.html">
-  <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
-</a>
-      <div class="footer-social">
-        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
-        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on TikTok"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-        <a class="footer-social-link" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="DropSub on Discord"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Platform</div>
-      <div class="footer-links">
-        <a class="footer-link" href="dropsub-landing.html#how">How it works</a>
-        <a class="footer-link" href="dropsub-landing.html#tiers">Pricing tiers</a>
-        <a class="footer-link" href="dropsub-landing.html#artists">For artists</a>
-        <a class="footer-link" href="dropsub-landing.html#fans">For fans</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 DropSub LLC</span>
     </div>
-    <div>
-      <div class="footer-col-title">Company</div>
-      <div class="footer-links">
-        <a class="footer-link" href="dropsub-about.html">About</a>
-        <a class="footer-link" href="dropsub-blog.html">Blog</a>
-        <a class="footer-link" href="dropsub-press.html">Press</a>
-        <a class="footer-link" href="dropsub-contact.html">Contact</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Legal</div>
-      <div class="footer-links">
-        <a class="footer-link" href="dropsub-terms.html">Terms of Service</a>
-        <a class="footer-link" href="dropsub-privacy.html">Privacy Policy</a>
-        <a class="footer-link active" href="dropsub-dmca.html">Copyright / DMCA</a>
-        <a class="footer-link" href="dropsub-cookie-policy.html">Cookie Policy</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 DropSub LLC</span>
-  </div>
-</footer>
+  </footer>
 
-</div>
+</div><!-- /wrap -->
+
 <script>
-  window.addEventListener('scroll',function(){document.getElementById('nav').style.boxShadow=window.scrollY>10?'0 4px 24px rgba(0,0,0,.4)':'none';});
-
-  // TOC active section highlight
-  var tocLinks = document.querySelectorAll('.toc-item a');
-  var sections = document.querySelectorAll('.doc-section');
-  function setActive() {
-    var scrollY = window.scrollY + 120;
-    var active = null;
-    sections.forEach(function(sec) {
-      if (sec.offsetTop <= scrollY) active = sec.id;
-    });
-    tocLinks.forEach(function(a) {
-      a.classList.toggle('active', active && a.getAttribute('href') === '#' + active);
-    });
-  }
-  window.addEventListener('scroll', setActive, {passive:true});
-  setActive();
+  window.addEventListener('scroll', function() {
+    document.getElementById('nav').style.boxShadow = window.scrollY > 10 ? '0 4px 24px rgba(0,0,0,.4)' : 'none';
+  });
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    var sections = document.querySelectorAll('.doc-section');
+    var links = document.querySelectorAll('.toc-link');
+    if (!sections.length || !links.length) return;
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function(l) { l.classList.remove('active'); });
+          var active = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(function(s) { observer.observe(s); });
+  });
+</script>
 </body>
 </html>
