@@ -37,11 +37,20 @@
       padding: 24px 16px;
       text-align: center;
     }
-    .logo {
-      display: block;
-      margin: 0 auto 36px;
-      height: 32px;
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
     }
+    .logo-tile {
+      width: 48px; height: 48px;
+      background: #0E0E0E;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-tile img { width: 28px; height: 28px; object-fit: contain; }
 
     /* ── Spinner panel ── */
     #panelLoading { display: flex; flex-direction: column; align-items: center; gap: 20px; }
@@ -129,7 +138,13 @@
 </head>
 <body>
 <div class="wrap">
-  <img class="logo" src="https://dropsub-media.s3.amazonaws.com/brand/dropsub_logo_blue.png" alt="DropSub">
+  <div class="logo-wrap">
+    <a href="dropsub-landing.html" style="text-decoration:none;">
+      <div class="logo-tile">
+        <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub">
+      </div>
+    </a>
+  </div>
 
   <!-- Loading -->
   <div id="panelLoading">
