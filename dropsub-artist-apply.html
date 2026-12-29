@@ -81,8 +81,9 @@
       display: grid;
       grid-template-areas: "pitch form" "steps form";
       grid-template-columns: 1fr 1fr;
-      gap: 24px 64px;
-      padding: 96px 48px 64px;
+      grid-template-rows: min-content auto;
+      gap: 32px 64px;
+      padding: 64px 48px 64px;
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -238,8 +239,9 @@
       .apply-top {
         grid-template-areas: "pitch" "form" "steps";
         grid-template-columns: 1fr;
+        grid-template-rows: auto;
         gap: 32px;
-        padding: 48px 24px 48px;
+        padding: 40px 24px 48px;
       }
       .apply-pitch { position: static; max-width: none; }
       .apply-steps { max-width: none; }
