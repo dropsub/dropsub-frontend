@@ -126,8 +126,9 @@
     .rights-table th { text-align: left; padding: 10px 14px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5A5651; border-bottom: 1px solid #DFDDDA; background: #DFDDDA; }
     .rights-table td { padding: 11px 14px; border-bottom: 1px solid rgba(43,43,43,.4); vertical-align: top; color: #5A5651; line-height: 1.5; }
     .rights-table tr:last-child td { border-bottom: none; }
-    .rights-table tr:hover td { background: #2B2B2B; }
+    @media (hover: hover) { .rights-table tr:hover td { background: #E6E3DE; } }
     .right-name { font-weight: 700; color: #0E0E0E; white-space: nowrap; }
+    .doc-content code { background: #DFDDDA; color: #0E0E0E; border: 1px solid #C9C6C0; border-radius: 4px; padding: 2px 6px; font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: .82em; }
 
     /* ── FOOTER ──────────────────────────────────── */
     footer { background: #DFDDDA; border-top: 1px solid #DFDDDA; padding: 60px 48px 40px; }
@@ -326,7 +327,7 @@
         </ul>
 
         <div class="doc-h3">Authentication Storage</div>
-        <p class="doc-p">DropSub stores authentication tokens in your browser’s <code style="background:#2B2B2B;padding:1px 5px;border-radius:4px;font-size:.82em;">localStorage</code> (for persistent “remember me” sessions) or <code style="background:#2B2B2B;padding:1px 5px;border-radius:4px;font-size:.82em;">sessionStorage</code> (for session-only authentication that clears when you close the browser tab). These tokens are used solely to authenticate your requests to the DropSub API.</p>
+        <p class="doc-p">DropSub stores authentication tokens in your browser’s <code>localStorage</code> (for persistent “remember me” sessions) or <code>sessionStorage</code> (for session-only authentication that clears when you close the browser tab). These tokens are used solely to authenticate your requests to the DropSub API.</p>
 
         <div class="doc-h3">Managing Cookies</div>
         <p class="doc-p">Most web browsers accept cookies by default, but you can instruct your browser to refuse cookies or notify you when a cookie is being sent. Note that refusing essential cookies will prevent you from accessing the Service. Refer to your browser’s help documentation for instructions on managing cookies.</p>
