@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signing in... - DropSub</title>
+  <link rel="icon" type="image/png" href="https://dropsub-media.s3.amazonaws.com/brand/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0f1e;
+      --card: #111827;
+      --border: #1f2d45;
+      --text: #FFFFFF;
+      --muted: #5A5651;
+      --blue: #4B6BFB;
+      --emerald: #50C878;
+      --danger: #B91C1C;
+      --black: #0E0E0E;
+      --dark: #2B2B2B;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .logo {
+      display: block;
+      margin: 0 auto 36px;
+      height: 32px;
+    }
+
+    /* ── Spinner panel ── */
+    #panelLoading { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .spinner {
+      width: 44px; height: 44px;
+      border: 3px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-text { font-size: 15px; color: #aab4c8; }
+
+    /* ── Username panel ── */
+    #panelUsername { display: none; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: left;
+    }
+    .card-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .card-sub { font-size: 14px; color: #aab4c8; margin-bottom: 24px; line-height: 1.5; }
+    .field { margin-bottom: 20px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: #d1d5db; }
+    .field-wrap { position: relative; }
+    .field-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field-input:focus { border-color: var(--blue); }
+    .field-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .field-error { font-size: 12px; color: #f87171; margin-top: 5px; display: none; }
+    .btn-submit {
+      width: 100%;
+      background: var(--black);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+    .btn-submit:hover { background: var(--dark); color: #FFFFFF; transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── Error panel ── */
+    #panelError { display: none; flex-direction: column; align-items: center; gap: 20px; }
+    .error-icon { color: #f87171; }
+    .error-title { font-size: 18px; font-weight: 700; }
+    .error-msg { font-size: 14px; color: #aab4c8; line-height: 1.5; }
+    .btn-back {
+      display: inline-block;
+      background: var(--black);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-back:hover { background: var(--dark); transform: translateY(-1px); }
+
+    *:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="https://dropsub-media.s3.amazonaws.com/brand/dropsub_logo_blue.png" alt="DropSub">
+
+  <!-- Loading -->
+  <div id="panelLoading">
+    <div class="spinner"></div>
+    <p class="status-text" id="statusText">Finishing sign-in...</p>
+  </div>
+
+  <!-- Username step -->
+  <div id="panelUsername">
+    <div class="card">
+      <div class="card-title">Choose a username</div>
+      <div class="card-sub">Pick a unique username for your DropSub account. You can change it later in settings.</div>
+      <div class="field">
+        <label class="field-label" for="usernameInput">Username</label>
+        <div class="field-wrap">
+          <input id="usernameInput" class="field-input" type="text" placeholder="yourname" autocomplete="off"
+            oninput="clearUsernameError()" onkeydown="if(event.key==='Enter')saveUsername()">
+        </div>
+        <div class="field-hint">At least 3 characters. Letters, numbers, and underscores only.</div>
+        <div class="field-error" id="usernameError"></div>
+      </div>
+      <button class="btn-submit" id="btnSaveUsername" onclick="saveUsername()">Continue</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div id="panelError">
+    <svg class="error-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div class="error-title">Sign-in failed</div>
+    <p class="error-msg" id="errorMsg">Something went wrong. Please try again.</p>
+    <a class="btn-back" href="dropsub-login.html">Back to sign in</a>
+  </div>
+</div>
+
+<script>
+  var API = 'https://api.dropsub.com';
+  var _accessToken = null;
+
+  function show(id) {
+    ['panelLoading','panelUsername','panelError'].forEach(function(p) {
+      document.getElementById(p).style.display = p === id ? (id === 'panelLoading' ? 'flex' : id === 'panelError' ? 'flex' : 'block') : 'none';
+    });
+  }
+
+  function setStatus(msg) {
+    document.getElementById('statusText').textContent = msg;
+  }
+
+  function showError(msg) {
+    document.getElementById('errorMsg').textContent = msg;
+    show('panelError');
+  }
+
+  // ── Entry point ──────────────────────────────────
+  (function init() {
+    // Check for OAuth error first
+    var hash = new URLSearchParams(location.hash.slice(1));
+    var search = new URLSearchParams(location.search);
+
+    var oauthError = hash.get('error') || search.get('error');
+    if (oauthError) {
+      var desc = hash.get('error_description') || search.get('error_description') || oauthError;
+      if (oauthError === 'access_denied') {
+        // User cancelled — go back to where they came from
+        var intent = localStorage.getItem('ds_oauth_intent') || 'login';
+        localStorage.removeItem('ds_oauth_intent');
+        window.location.href = intent === 'signup' ? 'dropsub-signup.html' : 'dropsub-login.html';
+        return;
+      }
+      showError(decodeURIComponent(desc.replace(/\+/g, ' ')));
+      return;
+    }
+
+    // 1. Implicit flow: tokens in URL hash
+    var accessToken  = hash.get('access_token');
+    var refreshToken = hash.get('refresh_token');
+    var expiresIn    = parseInt(hash.get('expires_in') || '3600', 10);
+
+    if (accessToken) {
+      finishSession(accessToken, refreshToken, Date.now() + expiresIn * 1000);
+      return;
+    }
+
+    // 2. PKCE / code flow: code in search params
+    var code = search.get('code');
+    if (code) {
+      setStatus('Exchanging code...');
+      fetch(API + '/api/auth/exchange-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code })
+      })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+      .then(function(result) {
+        if (!result.ok) throw new Error(result.data.error || 'Code exchange failed');
+        finishSession(result.data.access_token, null, null);
+      })
+      .catch(function(err) { showError(err.message); });
+      return;
+    }
+
+    showError('No authentication data received. Please try signing in again.');
+  })();
+
+  // ── Finish session ───────────────────────────────
+  function finishSession(accessToken, refreshToken, expiresAt) {
+    _accessToken = accessToken;
+    setStatus('Loading your profile...');
+
+    fetch(API + '/api/auth/me', {
+      headers: { 'Authorization': 'Bearer ' + accessToken }
+    })
+    .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+    .then(function(result) {
+      if (!result.ok) {
+        var intent = localStorage.getItem('ds_oauth_intent') || 'login';
+        localStorage.removeItem('ds_oauth_intent');
+        if (!result.data || !result.data.user) {
+          showError(intent === 'login'
+            ? 'No account found for this Google account. Please sign up first.'
+            : 'Could not load profile. Please try again.');
+          return;
+        }
+        showError(result.data.error || 'Could not load profile. Please try again.');
+        return;
+      }
+
+      var user = result.data.user;
+
+      // Store session
+      localStorage.setItem('access_token', accessToken);
+      if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
+      if (expiresAt)    localStorage.setItem('expires_at', String(expiresAt));
+      localStorage.setItem('user', JSON.stringify({ id: user.id, email: user.email }));
+      localStorage.setItem('ds_profile', JSON.stringify(user));
+
+      localStorage.removeItem('ds_oauth_intent');
+
+      // Show username step if missing
+      if (!user.username) {
+        show('panelUsername');
+        document.getElementById('usernameInput').focus();
+        return;
+      }
+
+      routeByRole(user.role);
+    })
+    .catch(function(err) { showError('Could not load profile: ' + err.message); });
+  }
+
+  // ── Username step ────────────────────────────────
+  function clearUsernameError() {
+    document.getElementById('usernameError').style.display = 'none';
+  }
+
+  function showUsernameError(msg) {
+    var el = document.getElementById('usernameError');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function saveUsername() {
+    var val = document.getElementById('usernameInput').value.trim().toLowerCase();
+    if (!val || val.length < 3) { showUsernameError('Username must be at least 3 characters.'); return; }
+    if (!/^[a-z0-9_]+$/.test(val)) { showUsernameError('Letters, numbers, and underscores only.'); return; }
+
+    var btn = document.getElementById('btnSaveUsername');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    fetch(API + '/api/auth/me', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + _accessToken
+      },
+      body: JSON.stringify({ username: val })
+    })
+    .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+    .then(function(result) {
+      if (!result.ok) {
+        btn.disabled = false;
+        btn.textContent = 'Continue';
+        showUsernameError(result.data.error || 'Could not save username. Please try another.');
+        return;
+      }
+      var updated = result.data.profile;
+      localStorage.setItem('ds_profile', JSON.stringify(updated));
+      routeByRole(updated.role);
+    })
+    .catch(function(err) {
+      btn.disabled = false;
+      btn.textContent = 'Continue';
+      showUsernameError('Something went wrong. Please try again.');
+    });
+  }
+
+  // ── Routing ──────────────────────────────────────
+  function routeByRole(role) {
+    setStatus('Redirecting...');
+    show('panelLoading');
+    window.location.href = (role && role !== 'fan')
+      ? 'dropsub-artist-dashboard.html'
+      : 'dropsub-fan-dashboard.html';
+  }
+</script>
+</body>
+</html>
