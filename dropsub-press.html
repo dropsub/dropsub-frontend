@@ -77,8 +77,13 @@
 
     /* Boilerplate */
     .boilerplate { background:#DFDDDA; border:1px solid #DFDDDA; border-radius:12px; padding:24px 28px; }
-    .boilerplate-label { font-size:.65rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; margin-bottom:12px; }
+    .boilerplate-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+    .boilerplate-label { font-size:.65rem; font-weight:700; letter-spacing: 0.08em; text-transform:uppercase; color:#5A5651; }
     .boilerplate-text { font-size:.85rem; color:#5A5651; line-height:1.75; }
+    .btn-copy { font-family:inherit; font-size:.875rem; font-weight:700; padding:8px 16px; border:1.5px solid #0E0E0E; border-radius:8px; background:transparent; color:#0E0E0E; cursor:pointer; transition:background .15s, color .15s; white-space:nowrap; }
+    .btn-copy:hover { background:#CFCCC6; color:#0E0E0E; }
+    .btn-copy:focus-visible { outline:2px solid #0E0E0E; outline-offset:2px; }
+    @media(max-width:600px){ .boilerplate-header { flex-direction:column; align-items:flex-start; } }
 
     /* Logo pack */
     .logo-pack-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px; }
@@ -176,22 +181,27 @@
   <div class="content-section">
     <div class="section-label">About DropSub</div>
     <h2 class="section-title">Company overview</h2>
-    <p class="section-body">DropSub is an artist content monetization platform in early access. Founded in 2026 by artist manager Richard Frias, DropSub gives artists and their teams a way to organize their archives of behind-the-scenes photos, videos, audio and documents into folders and share them with fans as free, subscription and premium content drops.</p>
+    <p class="section-body">DropSub is an artist content monetization platform in early access. It gives artists and their managers a place to organize the photos, videos, audio and documents that never make it to social media, and share them with fans as content drops.</p>
+    <p class="section-body">Artists set their own prices and decide who can see each folder. A folder can be free to drive discovery, available by subscription for recurring revenue, or sold as a premium one-time drop. Payments and payouts are handled by Stripe.</p>
+    <p class="section-body">DropSub is not a fan club platform. There is no community to manage, only content drops for fans to enjoy. Artist accounts are currently by invitation.</p>
   </div>
 
   <!-- Boilerplate -->
   <div class="content-section">
     <div class="section-label">Press boilerplate</div>
     <div class="boilerplate">
-      <div class="boilerplate-label">Suggested copy for press mentions</div>
-      <p class="boilerplate-text">DropSub is an artist content monetization platform in early access. Founded in 2026 by artist manager Richard Frias, DropSub gives artists and their teams a way to organize their archives of behind-the-scenes photos, videos, audio and documents into folders and share them with fans as free, subscription and premium content drops. Learn more at dropsub.com.</p>
+      <div class="boilerplate-header">
+        <div class="boilerplate-label">Suggested copy for press mentions</div>
+        <button class="btn-copy" id="copyBoilerplate" type="button"><span aria-live="polite" id="copyBtnLabel">Copy text</span></button>
+      </div>
+      <p class="boilerplate-text" id="boilerplateText">DropSub is an artist content monetization platform in early access. Founded in 2026 by artist manager Richard Frias, DropSub gives artists and their teams a way to organize their archives of behind-the-scenes photos, videos, audio and documents into folders and share them with fans as free, subscription and premium content drops. Learn more at dropsub.com.</p>
     </div>
   </div>
 
   <!-- Founder -->
   <div class="content-section">
     <div class="section-label">Founder bio</div>
-    <h2 class="section-title">Richard Frias, Founder & CEO</h2>
+    <h2 class="section-title">Richard Frias, Founder &amp; Artist Manager</h2>
     <p class="section-body">Richard Frias is the founder of DropSub. He has worked as an artist manager, overseeing content strategy, fan engagement, and digital operations. He identified the gap between the volume of content artists produce and the monetization infrastructure available to them. DropSub is built from the inside of artist management, for the teams that live in it.</p>
     <p class="section-body" style="margin-top:12px;">For interview requests and founder availability: <a href="mailto:press@dropsub.com" style="color:#0E0E0E;">press@dropsub.com</a></p>
   </div>
@@ -305,6 +315,26 @@
 <script>
   window.addEventListener('scroll',function(){document.getElementById('nav').style.boxShadow=window.scrollY>10?'0 4px 24px rgba(0,0,0,.4)':'none';});
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('copyBoilerplate');
+  var lbl=document.getElementById('copyBtnLabel');
+  var txt=document.getElementById('boilerplateText');
+  if(!btn||!lbl||!txt)return;
+  btn.addEventListener('click',function(){
+    var text=txt.textContent||txt.innerText||'';
+    function onCopied(){lbl.textContent='Copied';setTimeout(function(){lbl.textContent='Copy text';},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onCopied).catch(function(){fallback(text,onCopied);});
+    } else { fallback(text,onCopied); }
+  });
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.cssText='position:fixed;left:-9999px;top:-9999px;opacity:0;';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{document.execCommand('copy');cb();}catch(e){}
+    document.body.removeChild(ta);
+  }
+});</script>
 </body>
 </html>
