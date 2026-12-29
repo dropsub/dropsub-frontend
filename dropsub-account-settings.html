@@ -138,7 +138,7 @@
     .img-upload-input { display: none; }
     .upload-status { font-size: .75rem; color: #5A5651; min-height: 16px; }
     .upload-status.ok  { color: #4ade80; }
-    .upload-status.err { color: #f87171; }
+    .upload-status.err { color: #B91C1C; }
 
     /* ── APP SHELL ───────────────────────────────────── */
     .app-shell { flex: 1; display: flex; overflow: hidden; }
@@ -192,7 +192,7 @@
       border-radius: 14px; overflow: hidden;
     }
     .settings-card.danger-card {
-      border-color: rgba(239,68,68,.25);
+      border-color: rgba(185,28,28,.25);
     }
     .card-header {
       padding: 18px 24px 14px;
@@ -225,7 +225,7 @@
     .field-input::placeholder { color: #5A5651; opacity: 1; }
     .field-input:hover { border-color: #0E0E0E; }
     .field-input:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
-    .field-input.error { border-color: #f87171; }
+    .field-input.error { border-color: #B91C1C; }
     .field-input:disabled {
       color: #5A5651; cursor: not-allowed;
       background: #DFDDDA; border-color: #DFDDDA;
@@ -233,7 +233,7 @@
     .field-hint {
       font-size: .7rem; color: #5A5651; line-height: 1.6;
     }
-    .field-hint.error-hint { color: #f87171; }
+    .field-hint.error-hint { color: #B91C1C; }
 
     /* Read-only email row */
     .readonly-row {
@@ -262,8 +262,8 @@
       color: #4ade80;
     }
     .inline-banner.error-banner {
-      background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2);
-      color: #f87171;
+      background: rgba(185,28,28,.08); border: 1px solid rgba(185,28,28,.2);
+      color: #B91C1C;
     }
 
     /* ── BUTTONS ─────────────────────────────────────── */
@@ -305,19 +305,19 @@
     .strength-label { font-size: .68rem; color: #5A5651; white-space: nowrap; min-width: 48px; text-align: right; }
 
     /* Danger zone */
-    .danger-card .card-header { border-bottom-color: rgba(239,68,68,.15); }
-    .danger-card .card-title { color: #f87171; }
+    .danger-card .card-header { border-bottom-color: rgba(185,28,28,.15); }
+    .danger-card .card-title { color: #B91C1C; }
     .danger-desc {
       font-size: .84rem; color: #5A5651; line-height: 1.65;
     }
     .danger-desc strong { color: #5A5651; }
     .btn-delete {
       padding: 9px 22px; border-radius: 8px;
-      background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.25);
-      color: #f87171; font-family: inherit; font-size: .84rem; font-weight: 700;
+      background: rgba(185,28,28,.1); border: 1px solid rgba(185,28,28,.25);
+      color: #B91C1C; font-family: inherit; font-size: .84rem; font-weight: 700;
       cursor: pointer; transition: all .15s; letter-spacing: .02em;
     }
-    .btn-delete:hover { background: rgba(239,68,68,.18); border-color: rgba(239,68,68,.45); }
+    .btn-delete:hover { background: rgba(185,28,28,.18); border-color: rgba(185,28,28,.45); }
 
     /* ── MODALS ──────────────────────────────────────── */
     .modal-overlay {
@@ -348,9 +348,9 @@
     .modal-field input:hover { border-color: #0E0E0E; }
     .modal-field input:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     .modal-error {
-      font-size: .78rem; color: #f87171; margin-bottom: 16px;
-      display: none; padding: 8px 12px; background: rgba(239,68,68,.08);
-      border: 1px solid rgba(239,68,68,.2); border-radius: 6px;
+      font-size: .78rem; color: #B91C1C; margin-bottom: 16px;
+      display: none; padding: 8px 12px; background: rgba(185,28,28,.08);
+      border: 1px solid rgba(185,28,28,.2); border-radius: 6px;
     }
     .modal-error.show { display: block; }
     .modal-actions { display: flex; gap: 10px; }
@@ -360,9 +360,9 @@
       cursor: pointer; transition: all .15s; font-family: inherit;
     }
     .modal-btn.danger {
-      background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.3); color: #f87171;
+      background: rgba(185,28,28,.15); border: 1px solid rgba(185,28,28,.3); color: #B91C1C;
     }
-    .modal-btn.danger:hover { background: rgba(239,68,68,.25); }
+    .modal-btn.danger:hover { background: rgba(185,28,28,.25); }
     .modal-btn.danger:disabled { opacity: .55; pointer-events: none; }
     .modal-btn.secondary {
       background: #DFDDDA; color: #5A5651;
@@ -673,7 +673,7 @@
     if (/[0-9]/.test(val)) score++;
     if (/[^A-Za-z0-9]/.test(val)) score++;
     var levels = [
-      { pct: '20%', color: '#f87171', text: 'Weak' },
+      { pct: '20%', color: '#B91C1C', text: 'Weak' },
       { pct: '40%', color: '#fb923c', text: 'Fair' },
       { pct: '60%', color: '#facc15', text: 'Good' },
       { pct: '80%', color: '#4ade80', text: 'Strong' },

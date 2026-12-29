@@ -227,11 +227,11 @@
       width: 72px; height: 72px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; font-size: 2rem;
     }
-    .state-icon.error   { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2); }
+    .state-icon.error   { background: rgba(185,28,28,.08); border: 1px solid rgba(185,28,28,.2); }
     .state-icon.empty   { background: rgba(43,43,43,0.08); border: 1px solid rgba(43,43,43,0.2); }
     .state-icon.lock    { background: rgba(80,200,120,0.35); border: 1px solid #DFDDDA; }
     .state-title { font-size: 1.1rem; font-weight: 700; }
-    .state-title.error  { color: #f87171; }
+    .state-title.error  { color: #B91C1C; }
     .state-desc  { font-size: .85rem; color: #5A5651; max-width: 340px; line-height: 1.65; }
 
     /* Upgrade CTA (403) */
@@ -554,7 +554,7 @@
     }
     .card-action-btn:hover { background: #2B2B2B; border-color: rgba(255,255,255,.2); color: #FFFFFF; }
     .card-action-btn:focus-visible { outline: 3px solid #50C878; outline-offset: 1px; }
-    .card-action-btn.danger:hover { background: rgba(239,68,68,.25); border-color: #ef4444; color: #f87171; }
+    .card-action-btn.danger:hover { background: rgba(185,28,28,.25); border-color: #B91C1C; color: #B91C1C; }
     .flag-dropdown {
       position: absolute; top: 100%; right: 0; margin-top: 4px;
       background: #DFDDDA; border: 1px solid #DFDDDA;
@@ -618,8 +618,8 @@
       margin-bottom: 4px; font-size: .78rem; color: #5A5651;
     }
     .cu-file-remove {
-      width: 18px; height: 18px; border-radius: 50%; background: rgba(239,68,68,.15);
-      border: none; color: #f87171; font-size: .7rem; cursor: pointer;
+      width: 18px; height: 18px; border-radius: 50%; background: rgba(185,28,28,.15);
+      border: none; color: #B91C1C; font-size: .7rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
     .cu-checkboxes { display: flex; flex-direction: column; gap: 10px; }
@@ -650,7 +650,7 @@
     .user-dropdown-email { font-size: .72rem; color: #5A5651; margin-top: 2px; }
     .user-dropdown-item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: .82rem; color: #5A5651; cursor: pointer; text-decoration: none; transition: background .12s; }
     .user-dropdown-item:hover { background: #2B2B2B; color: #fff; }
-    .user-dropdown-item.signout { color: #f87171; }
+    .user-dropdown-item.signout { color: #B91C1C; }
     .user-dropdown-divider { height: 1px; background: #DFDDDA; margin: 4px 0; }
     .nav-tabs { display: flex; gap: 4px; }
     .nav-tab { padding: 5px 12px; border-radius: 6px; font-size: .82rem; font-weight: 500; color: #FFFFFF; cursor: pointer; transition: all .15s; text-decoration: none; }
@@ -1822,14 +1822,14 @@
         var msg = 'Upload failed';
         try { msg = JSON.parse(xhr.responseText).error || msg; } catch(e) {}
         label.textContent = msg;
-        label.style.color = '#f87171';
+        label.style.color = '#B91C1C';
         btn.disabled = false;
       }
     };
 
     xhr.onerror = function() {
       label.textContent = 'Connection error';
-      label.style.color = '#f87171';
+      label.style.color = '#B91C1C';
       btn.disabled = false;
     };
 

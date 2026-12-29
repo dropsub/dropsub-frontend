@@ -353,8 +353,8 @@
       cursor: pointer; transition: background .1s;
     }
     .more-menu-item:hover { background: #2B2B2B; color: #fff; }
-    .more-menu-item.danger { color: #f87171; }
-    .more-menu-item.danger:hover { background: rgba(239,68,68,.1); color: #ef4444; }
+    .more-menu-item.danger { color: #B91C1C; }
+    .more-menu-item.danger:hover { background: rgba(185,28,28,.1); color: #B91C1C; }
     .more-menu-sep { height: 1px; background: #DFDDDA; margin: 4px 0; }
 
     /* ── CONFIRM DIALOG ──────────────────────────── */
@@ -380,7 +380,7 @@
     }
     .confirm-btn.cancel { background: #DFDDDA; border: 1px solid #DFDDDA; color: #5A5651; }
     .confirm-btn.cancel:hover { color: #0E0E0E; }
-    .confirm-btn.danger { background: #ef4444; color: #fff; }
+    .confirm-btn.danger { background: #B91C1C; color: #fff; }
     .confirm-btn.danger:hover { background: #dc2626; }
 
     /* ── RIGHT SIDEBAR ────────────────────────── */
@@ -1791,12 +1791,12 @@
         list.innerHTML = mods.map(function(m) {
           return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#DFDDDA;border-radius:7px;">' +
             '<div style="font-size:.82rem;color:#5A5651;">@' + (m.username || m.id) + (m.full_name ? ' · ' + m.full_name : '') + '</div>' +
-            '<button onclick="removeModerator(\'' + folderId + '\',\'' + m.id + '\')" style="padding:4px 10px;border-radius:5px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);color:#f87171;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;">Remove</button>' +
+            '<button onclick="removeModerator(\'' + folderId + '\',\'' + m.id + '\')" style="padding:4px 10px;border-radius:5px;background:rgba(185,28,28,.12);border:1px solid rgba(185,28,28,.25);color:#B91C1C;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;">Remove</button>' +
           '</div>';
         }).join('');
       })
       .catch(function() {
-        document.getElementById('modList').innerHTML = '<div style="font-size:.78rem;color:#f87171;">Failed to load moderators</div>';
+        document.getElementById('modList').innerHTML = '<div style="font-size:.78rem;color:#B91C1C;">Failed to load moderators</div>';
       });
   }
 
@@ -1816,7 +1816,7 @@
       .then(function(r) { return r.json(); })
       .then(function(d) {
         if (!d.profile || !d.profile.id) {
-          msg.style.color = '#f87171';
+          msg.style.color = '#B91C1C';
           msg.textContent = d.error || 'User not found.';
           return;
         }
@@ -1828,7 +1828,7 @@
           .then(function(r) { return r.json(); })
           .then(function(result) {
             if (result.error) {
-              msg.style.color = '#f87171';
+              msg.style.color = '#B91C1C';
               msg.textContent = result.error;
             } else {
               msg.style.color = '#4ade80';
@@ -1839,7 +1839,7 @@
           });
       })
       .catch(function() {
-        msg.style.color = '#f87171';
+        msg.style.color = '#B91C1C';
         msg.textContent = 'Error adding moderator.';
       });
   }
