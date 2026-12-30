@@ -237,6 +237,27 @@
     .stat-card-delta.down { color: var(--error); }
     .stat-card-delta.neutral { color: #5A5651; }
 
+    .stat-skeleton {
+      display: inline-block;
+      background: #C9C6C0 !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      border-radius: 4px;
+      min-width: 60px;
+      min-height: 1em;
+      animation: skelPulse 1.2s ease-in-out infinite;
+      vertical-align: middle;
+    }
+    @keyframes skelPulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-skeleton { animation: none; }
+    }
+
     /* ── MAIN GRID ────────────────────────────── */
     .main-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .cards-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
@@ -991,11 +1012,11 @@
       </div>
       <div class="artist-mini-stats">
         <div class="mini-stat">
-          <div class="mini-stat-val gold" id="sidebarRevVal" data-shell="revenue-month">N/A</div>
+          <div class="mini-stat-val gold stat-skeleton" id="sidebarRevVal" data-shell="revenue-month"></div>
           <div class="mini-stat-label">This month</div>
         </div>
         <div class="mini-stat" style="cursor:pointer" onclick="window.location.href='dropsub-artist-subscribers.html'">
-          <div class="mini-stat-val" id="sidebarSubsVal" data-shell="subscribers">N/A</div>
+          <div class="mini-stat-val stat-skeleton" id="sidebarSubsVal" data-shell="subscribers"></div>
           <div class="mini-stat-label">Subscribers</div>
         </div>
       </div>
@@ -1032,7 +1053,7 @@
             <div class="stat-card-label">Revenue MTD</div>
             <div class="stat-card-icon"><i data-lucide="dollar-sign"></i></div>
           </div>
-          <div class="stat-card-value gold" id="statRevValue">N/A</div>
+          <div class="stat-card-value gold stat-skeleton" id="statRevValue"></div>
           <div class="stat-card-delta neutral" id="statRevDelta">This month</div>
         </div>
         <div class="stat-card" onclick="window.location.href='dropsub-artist-subscribers.html'" style="cursor:pointer">
@@ -1040,7 +1061,7 @@
             <div class="stat-card-label">Subscribers</div>
             <div class="stat-card-icon"><i data-lucide="users"></i></div>
           </div>
-          <div class="stat-card-value blue" id="statSubsValue">N/A</div>
+          <div class="stat-card-value blue stat-skeleton" id="statSubsValue"></div>
           <div class="stat-card-delta neutral" id="statSubsDelta">Total active</div>
         </div>
         <div class="stat-card" onclick="window.location.href='dropsub-artist-drops.html'" style="cursor:pointer">
@@ -1048,15 +1069,15 @@
             <div class="stat-card-label">Total Files</div>
             <div class="stat-card-icon"><i data-lucide="folder"></i></div>
           </div>
-          <div class="stat-card-value" id="statFilesValue">N/A</div>
-          <div class="stat-card-delta neutral" id="statFilesDelta">Across folders</div>
+          <div class="stat-card-value stat-skeleton" id="statFilesValue"></div>
+          <div class="stat-card-delta neutral stat-skeleton" id="statFilesDelta"></div>
         </div>
         <div class="stat-card" onclick="window.location.href='dropsub-artist-drops.html'" style="cursor:pointer">
           <div class="stat-card-top">
             <div class="stat-card-label">Storage Used</div>
             <div class="stat-card-icon"><i data-lucide="cloud"></i></div>
           </div>
-          <div class="stat-card-value" id="statStorageValue">N/A</div>
+          <div class="stat-card-value stat-skeleton" id="statStorageValue"></div>
           <div class="stat-card-delta neutral" id="statStorageDelta">Total used</div>
         </div>
       </div>
@@ -2761,39 +2782,72 @@
     }
   }
 
+  function fillStats(s, fc) {
+    var rev = s.revenue_cents
+      ? '$' + (s.revenue_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '$0.00';
+    var subsCount = (s.subscribers || 0).toLocaleString();
+    var filesCount = (s.file_count || 0).toLocaleString();
+    var folderLabel = 'Across ' + fc + ' folder' + (fc !== 1 ? 's' : '');
+    var bytes = s.total_bytes || 0;
+    var storage;
+    if      (bytes >= 1073741824) storage = (bytes / 1073741824).toFixed(1) + ' GB';
+    else if (bytes >= 1048576)    storage = (bytes / 1048576).toFixed(1)    + ' MB';
+    else if (bytes >= 1024)       storage = (bytes / 1024).toFixed(1)       + ' KB';
+    else                          storage = bytes + ' B';
+    var vals = {
+      statRevValue: rev, statSubsValue: subsCount,
+      statFilesValue: filesCount, statFilesDelta: folderLabel,
+      statStorageValue: storage, sidebarRevVal: rev, sidebarSubsVal: subsCount
+    };
+    Object.keys(vals).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = vals[id];
+      el.classList.remove('stat-skeleton');
+      el.style.color = '';
+      el.style.webkitTextFillColor = '';
+    });
+    var chartTotal = document.getElementById('chart-total-val');
+    if (chartTotal) chartTotal.textContent = rev;
+  }
+
+  function showStatsUnavailable() {
+    var ids = ['statRevValue', 'statSubsValue', 'statFilesValue', 'statFilesDelta',
+               'statStorageValue', 'sidebarRevVal', 'sidebarSubsVal'];
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = 'Unavailable';
+      el.classList.remove('stat-skeleton');
+      el.style.color = '#5A5651';
+      el.style.webkitTextFillColor = '#5A5651';
+    });
+  }
+
   function fetchDashboardStats() {
     if (!window._currentArtistId) return;
+    var cacheKey = 'ds_stats_' + window._currentArtistId;
+    var cachedRaw = sessionStorage.getItem(cacheKey);
+    if (cachedRaw) {
+      try { var c = JSON.parse(cachedRaw); fillStats(c.stats, c.fc); } catch (e) {}
+    }
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/dashboard', {
       headers: { 'Authorization': 'Bearer ' + token }
     })
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(data) {
-      if (!data || !data.stats) return;
+      if (!data || !data.stats) {
+        if (!cachedRaw) showStatsUnavailable();
+        return;
+      }
       var s = data.stats;
-
-      var rev = s.revenue_cents
-        ? '$' + (s.revenue_cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-        : '$0.00';
-      document.getElementById('statRevValue').textContent = rev;
-      var chartTotal = document.getElementById('chart-total-val');
-      if (chartTotal) chartTotal.textContent = rev;
-      var subsCount = (s.subscribers || 0).toLocaleString();
-      document.getElementById('statSubsValue').textContent = subsCount;
-
-      document.getElementById('statFilesValue').textContent = (s.file_count || 0).toLocaleString();
       var fc = data.folders ? data.folders.length : 0;
-      document.getElementById('statFilesDelta').textContent = 'Across ' + fc + ' folder' + (fc !== 1 ? 's' : '');
-
-      var bytes = s.total_bytes || 0;
-      var storage;
-      if      (bytes >= 1073741824) storage = (bytes / 1073741824).toFixed(1) + ' GB';
-      else if (bytes >= 1048576)    storage = (bytes / 1048576).toFixed(1)    + ' MB';
-      else if (bytes >= 1024)       storage = (bytes / 1024).toFixed(1)       + ' KB';
-      else                          storage = bytes + ' B';
-      document.getElementById('statStorageValue').textContent = storage;
+      fillStats(s, fc);
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ stats: s, fc: fc })); } catch (e) {}
     })
-    .catch(function() {});
+    .catch(function() { if (!cachedRaw) showStatsUnavailable(); });
   }
 
   function initQRCodes() {
