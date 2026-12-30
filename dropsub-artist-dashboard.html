@@ -1672,6 +1672,14 @@
     });
   }
 
+  function _folderThumbError(img) {
+    var ph = document.createElement('span');
+    ph.className = 'folder-icon';
+    ph.innerHTML = '<i data-lucide="folder"></i>';
+    if (img.parentNode) img.parentNode.replaceChild(ph, img);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
   function renderFolders(folders) {
     _currentFolders = folders;
     var countEl = document.getElementById('dropsFolderCount');
@@ -1703,7 +1711,7 @@
       if (size) meta += ' \xB7 ' + size;
       return '<tr style="cursor:pointer" onclick="window.location.href=\'dropsub-content-viewer.html?folder_id=' + f.id + '&artist_id=' + f.artist_id + '\'">'
         + '<td><div class="folder-name-cell">'
-        + (f.cover_url ? '<img class="folder-thumb" src="' + f.cover_url + '" alt="" loading="lazy">' : '<span class="folder-icon">' + icon + '</span>')
+        + (f.cover_url ? '<img class="folder-thumb" src="' + f.cover_url + '" alt="" loading="lazy" onerror="_folderThumbError(this)">' : '<span class="folder-icon">' + icon + '</span>')
         + '<div>'
         + '<div class="folder-name">' + f.name + '</div>'
         + '<div class="folder-meta">' + meta + '</div></div>'

@@ -264,7 +264,7 @@
     .carousel-panel-icon {
       width: 100%; height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      background: #DFDDDA;
+      background: #DFDDDA; border: 1px solid #C9C6C0; box-sizing: border-box;
     }
     .carousel-panel-icon svg { width: 36px; height: 36px; color: #5A5651; opacity: .4; }
     .carousel-panel-icon .panel-filename {
@@ -996,6 +996,15 @@
     if (m) try { m.pause(); } catch(e) {}
   }
 
+  function _sideImgError(img, iconName) {
+    img.style.display = 'none';
+    var ph = document.createElement('div');
+    ph.className = 'carousel-panel-icon';
+    ph.innerHTML = '<i data-lucide="' + iconName + '"></i>';
+    if (img.parentNode) img.parentNode.appendChild(ph);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
   // Returns an HTML string for a side panel — thumbnail or icon, never a playable element
   function _renderSideContent(file) {
     var mt = (file.mime_type || '').toLowerCase();
@@ -1004,12 +1013,13 @@
     var isAud = mt.startsWith('audio/') || ft.includes('audio');
     var icon  = isVid ? 'video' : isAud ? 'music' : 'image';
     if (isVid && file.url) {
-      return '<video src="' + _escHtml(file.url) + '"' +
-        (file.thumbnail_url ? ' poster="' + _escHtml(file.thumbnail_url) + '"' : '') +
-        ' preload="metadata" muted playsinline disablepictureinpicture></video>';
+      if (file.thumbnail_url) {
+        return '<video src="' + _escHtml(file.url) + '" poster="' + _escHtml(file.thumbnail_url) + '" preload="metadata" muted playsinline disablepictureinpicture></video>';
+      }
+      return '<div class="carousel-panel-icon"><i data-lucide="video"></i></div>';
     }
     if (file.thumbnail_url && !isAud) {
-      return '<img src="' + _escHtml(file.thumbnail_url) + '" alt="' + _escHtml(file.name || '') + '">';
+      return '<img src="' + _escHtml(file.thumbnail_url) + '" alt="' + _escHtml(file.name || '') + '" onerror="_sideImgError(this,\'' + icon + '\')">';
     }
     return '<div class="carousel-panel-icon">' +
       '<i data-lucide="' + icon + '"></i>' +
@@ -1026,13 +1036,27 @@
     var isAud = mt.startsWith('audio/') || ft.includes('audio');
 
     if (isVid && file.url) {
+      var container = document.createElement('div');
+      container.style.cssText = 'position:absolute;inset:0;';
+      if (!file.thumbnail_url) {
+        var ph = document.createElement('div');
+        ph.className = 'carousel-panel-icon';
+        ph.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+        ph.innerHTML = '<i data-lucide="video"></i>';
+        container.appendChild(ph);
+      }
       var vid = document.createElement('video');
       vid.controls = true; vid.setAttribute('playsinline', '');
-      if (file.thumbnail_url) vid.poster = file.thumbnail_url;
+      if (file.thumbnail_url) {
+        vid.poster = file.thumbnail_url;
+      } else {
+        vid.style.background = 'transparent';
+      }
       var vs = document.createElement('source');
       vs.src = file.url; if (mt && mt !== 'video/') vs.type = mt;
       vid.appendChild(vs);
-      return vid;
+      container.appendChild(vid);
+      return container;
     }
 
     if (isAud && file.url) {
@@ -1256,6 +1280,7 @@
         div.className = 'thumb';
         var mt = (file.mime_type || '').toLowerCase();
         var ft = (file.file_type || '').toLowerCase();
+        var thumbIcon = (ft.includes('video') || mt.includes('video')) ? 'video' : (ft.includes('audio') || mt.includes('audio')) ? 'music' : 'image';
         if (file.thumbnail_url) {
           var img = document.createElement('img');
           img.src     = file.thumbnail_url;
@@ -1263,16 +1288,16 @@
           img.loading = 'lazy';
           img.onerror = function() {
             img.remove();
-            div.innerHTML = '<i data-lucide="image"></i>';
+            div.style.borderColor = '#C9C6C0';
+            div.style.color = '#5A5651';
+            div.innerHTML = '<i data-lucide="' + thumbIcon + '"></i>';
             if (typeof lucide !== 'undefined') lucide.createIcons();
           };
           div.appendChild(img);
-        } else if (ft.includes('video') || mt.includes('video')) {
-          div.innerHTML = '<i data-lucide="video"></i>';
-        } else if (ft.includes('audio') || mt.includes('audio')) {
-          div.innerHTML = '<i data-lucide="music"></i>';
         } else {
-          div.innerHTML = '<i data-lucide="image"></i>';
+          div.style.borderColor = '#C9C6C0';
+          div.style.color = '#5A5651';
+          div.innerHTML = '<i data-lucide="' + thumbIcon + '"></i>';
         }
         div.title   = file.name || '';
         div.onclick = function() { showToast('Opening ' + (file.name || 'file') + '…'); };

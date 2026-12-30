@@ -1136,6 +1136,15 @@
     return html + '</div>';
   }
 
+  function _gridImgError(img) {
+    img.style.display = 'none';
+    var ph = img.nextSibling;
+    if (!ph) return;
+    ph.style.cssText = 'display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:#DFDDDA;border:1px solid #C9C6C0;box-sizing:border-box;';
+    ph.innerHTML = '<i data-lucide="image" style="color:#5A5651;"></i>';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
   // ── Render file grid ─────────────────────────────────────────
   function renderGrid(files) {
     var grid = document.getElementById('fileGrid');
@@ -1158,10 +1167,10 @@
       if (type === 'image') {
         var src = thumbUrl(file);
         if (src) {
-          mediaHtml = '<img class="file-card-thumb" src="' + src + '" alt="' + name + '" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'"/>' +
-            '<div class="file-card-bg" style="display:none;"><span class="file-type-icon">🖼</span></div>';
+          mediaHtml = '<img class="file-card-thumb" src="' + src + '" alt="' + name + '" loading="lazy" onerror="_gridImgError(this)"/>' +
+            '<div class="file-card-bg" style="display:none;"></div>';
         } else {
-          mediaHtml = '<div class="file-card-bg"><span class="file-type-icon">🖼</span></div>';
+          mediaHtml = '<div class="file-card-bg" style="display:flex;background:#DFDDDA;border:1px solid #C9C6C0;box-sizing:border-box;"><i data-lucide="image" style="color:#5A5651;"></i></div>';
         }
         mediaHtml += '<div class="file-card-overlay"><div class="file-card-name">' + name + '</div><div class="file-card-meta">' + size + '</div></div>';
 
@@ -1516,6 +1525,13 @@
       var img = document.createElement('img');
       img.src = url || thumbUrl(file);
       img.alt = name;
+      img.onerror = function () {
+        var ph = document.createElement('div');
+        ph.style.cssText = 'width:160px;height:160px;background:#DFDDDA;border:1px solid #C9C6C0;border-radius:8px;display:flex;align-items:center;justify-content:center;';
+        ph.innerHTML = '<i data-lucide="image" style="color:#5A5651;width:36px;height:36px;"></i>';
+        wrap.replaceChild(ph, img);
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      };
       wrap.appendChild(img);
       content.appendChild(wrap);
 

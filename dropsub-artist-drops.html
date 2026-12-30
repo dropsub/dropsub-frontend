@@ -861,6 +861,14 @@
       .catch(function() { renderFolders([]); });
   }
 
+  function _folderThumbError(img) {
+    var ph = document.createElement('span');
+    ph.className = 'folder-icon';
+    ph.innerHTML = '<i data-lucide="folder"></i>';
+    if (img.parentNode) img.parentNode.replaceChild(ph, img);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
   function renderFolders(folders) {
     _currentFolders = folders;
     var ce = document.getElementById('dropsFolderCount');
@@ -967,7 +975,7 @@
       return '<tr id="fr-' + idx + '" class="' + (sel ? 'row-selected' : '') + '" ' + drag + '>'
         + '<td onclick="event.stopPropagation()" style="padding:10px 8px;"><input type="checkbox" class="row-cb" ' + (sel ? 'checked' : '') + ' onchange="toggleSelectRow(' + idx + ',this)"></td>'
         + '<td><div class="folder-name-cell">'
-        + (f.cover_url ? '<img class="folder-thumb" src="' + f.cover_url + '" alt="" loading="lazy">' : '<span class="folder-icon">' + icon + '</span>')
+        + (f.cover_url ? '<img class="folder-thumb" src="' + f.cover_url + '" alt="" loading="lazy" onerror="_folderThumbError(this)">' : '<span class="folder-icon">' + icon + '</span>')
         + '<div>'
         + '<div class="folder-name">' + (f.name || '') + '</div>'
         + '<div class="folder-meta">' + meta + '</div></div>'
