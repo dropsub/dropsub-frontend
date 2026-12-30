@@ -163,7 +163,6 @@
     select:focus { border-color: #0E0E0E; outline: 3px solid #50C878; outline-offset: 1px; }
     select:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
     select option { background: #F0EEE9; color: #0E0E0E; }
-    .folder-field { margin-top: 16px; }
     .rights-wrap { margin-top: 16px; }
     .upload-detail { display:none; font-size:13px; color:#5A5651; margin-top:4px; }
     .progress-wrap {
@@ -304,12 +303,7 @@
 
       <div class="file-list" id="fileList"></div>
 
-      <div class="folder-field" id="folderField" style="display:none">
-        <label class="field-label" for="folderSelect">Add to folder (optional)</label>
-        <select id="folderSelect">
-          <option value="">— No folder (unsorted) —</option>
-        </select>
-      </div>
+      <div id="folderInfo" style="display:none;margin-top:14px;font-size:.8rem;color:#5A5651;line-height:1.5;"></div>
 
       <div class="rights-wrap" id="rightsWrap"></div>
 
@@ -368,14 +362,10 @@
         document.getElementById('artistNameEl').textContent = data.artist_name;
         document.getElementById('artistBadge').style.display = 'flex';
       }
-      if (data.folders && data.folders.length) {
-        var sel = document.getElementById('folderSelect');
-        data.folders.forEach(function(f) {
-          var opt = document.createElement('option');
-          opt.value = f.id; opt.textContent = f.name;
-          sel.appendChild(opt);
-        });
-        document.getElementById('folderField').style.display = '';
+      var folderInfoEl = document.getElementById('folderInfo');
+      if (folderInfoEl) {
+        folderInfoEl.textContent = 'Uploading to the folder chosen on the dashboard';
+        folderInfoEl.style.display = '';
       }
       _rights.mountWithData(document.getElementById('rightsWrap'), data.attestation || {});
     })
