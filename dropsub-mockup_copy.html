@@ -521,18 +521,10 @@
     @keyframes dropsFlash { 0%,100% { background: transparent; } 50% { background: rgba(43,43,43,0.08); } }
     #fanDropsArea.drops-flash { animation: dropsFlash .7s ease-out; }
 
-    /* ── STATUS BAR ──────────────────────────────────── */
-    .status-bar {
-      height: 28px; background: #DFDDDA;
-      border-top: 1px solid #DFDDDA;
-      display: flex; align-items: center; padding: 0 16px; gap: 16px; flex-shrink: 0;
-    }
-    .status-item { font-size: .68rem; color: #5A5651; display: flex; align-items: center; gap: 5px; }
-    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
 
     /* ── TOAST ───────────────────────────────────────── */
     #toast {
-      position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #2B2B2B; border: 1px solid #2B2B2B;
       border-radius: 8px; padding: 10px 20px; font-size: .85rem; font-weight: 600;
       color: #FFFFFF; z-index: 300; opacity: 0; transition: opacity .3s;
@@ -771,13 +763,6 @@
   </aside>
 </div>
 
-<!-- ══ STATUS BAR ════════════════════════════════════════════ -->
-<div class="status-bar">
-  <div class="status-item"><span class="status-dot"></span> Connected</div>
-  <div class="status-item"><i data-lucide="link"></i> Blockchain sync: Active</div>
-  <div class="status-item"><i data-lucide="cloud"></i> Cloud backup: On</div>
-  <div class="status-item" style="margin-left:auto;">DropSub v1.0 (MVP)</div>
-</div>
 
 <!-- ══ SUBSCRIPTION MODAL ════════════════════════════════════ -->
 <div class="modal-overlay" id="subModal">
