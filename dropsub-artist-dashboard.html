@@ -1226,6 +1226,7 @@
             <div class="progress-bar-wrap"><div class="progress-bar" id="uploadProgressBar" style="width:0%"></div></div>
             <span class="progress-pct" id="uploadProgressPct">0%</span>
           </div>
+          <span id="uploadProgressDetail" style="display:none;font-size:13px;color:#5A5651;margin-top:4px;"></span>
         </div>
       </div>
 
@@ -1541,6 +1542,7 @@
               <div class="progress-bar-wrap"><div class="progress-bar" id="editAddFilesBar" style="width:0%"></div></div>
               <span class="progress-pct" id="editAddFilesPct">0%</span>
             </div>
+            <span id="editAddFilesDetail" style="display:none;font-size:13px;color:#5A5651;margin-top:4px;"></span>
           </div>
         </div>
       </div>
@@ -1914,6 +1916,8 @@
     document.getElementById('uploadProgressPct').textContent = '0%';
     var lbl = document.getElementById('uploadProgressLabel');
     lbl.textContent = 'Uploading…'; lbl.style.color = '';
+    var dtl = document.getElementById('uploadProgressDetail');
+    if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; }
     _selectedFiles = [];
     document.getElementById('fileList').style.display = 'none';
     document.getElementById('fileItems').innerHTML = '';
@@ -2259,6 +2263,16 @@
     if (el) el.click();
   }
 
+  function buildDetail(stage, status, code) {
+    var steps = { presign: 'step 1 of 3 (presign)', storage: 'step 2 of 3 (storage)', complete: 'step 3 of 3 (complete)' };
+    var step = steps[stage];
+    if (!step) return '';
+    if (code === 'S3_NETWORK') {
+      return 'Details: step 2 of 3 (storage), network error. This usually means the storage bucket rejected the request.';
+    }
+    return 'Details: ' + step + (status ? ', status ' + status : '') + '.';
+  }
+
   function uploadEditFiles(files, inputEl) {
     if (!files || !files.length) return;
     var f = _currentFolders[_editFolderIdx];
@@ -2271,11 +2285,13 @@
     var bar    = document.getElementById('editAddFilesBar');
     var pct    = document.getElementById('editAddFilesPct');
     var lbl    = document.getElementById('editAddFilesLabel');
+    var dtl    = document.getElementById('editAddFilesDetail');
     status.style.display = 'block';
     lbl.textContent = 'Uploading ' + fileArr.length + ' file' + (fileArr.length !== 1 ? 's' : '') + '…';
     lbl.style.color = '';
     bar.style.width = '0%';
     pct.textContent = '0%';
+    if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; }
 
     DropSubUpload.uploadBatch(fileArr, {
       folderId:      f.id,
@@ -2304,7 +2320,9 @@
         var errCode  = firstErr.code || '';
         lbl.textContent = 'Upload failed';
         lbl.style.color = 'var(--error)';
-        setTimeout(function () { status.style.display = 'none'; }, 3000);
+        var detailTxt = buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
+        if (dtl && detailTxt) { dtl.textContent = detailTxt; dtl.style.display = ''; }
+        setTimeout(function () { status.style.display = 'none'; if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; } }, 5000);
         if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
           _editRights.handleBackendError(errCode);
         } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
@@ -2317,8 +2335,10 @@
       if (inputEl) inputEl.value = '';
       lbl.textContent = 'Upload failed';
       lbl.style.color = 'var(--error)';
-      setTimeout(function () { status.style.display = 'none'; }, 3000);
-      var errCode = err.code || '';
+      var errCode  = err.code  || '';
+      var detailTxt = buildDetail(err.stage || '', err.status || '', errCode);
+      if (dtl && detailTxt) { dtl.textContent = detailTxt; dtl.style.display = ''; }
+      setTimeout(function () { status.style.display = 'none'; if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; } }, 5000);
       if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
         _editRights.handleBackendError(errCode);
       } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
@@ -2537,15 +2557,17 @@
     var rightsPayload = _uploadRights.getPayload();
     var files         = _selectedFiles.slice();
 
-    var progressWrap = document.getElementById('uploadProgress');
-    var progressBar  = document.getElementById('uploadProgressBar');
-    var progressPct  = document.getElementById('uploadProgressPct');
-    var progressLbl  = document.getElementById('uploadProgressLabel');
+    var progressWrap   = document.getElementById('uploadProgress');
+    var progressBar    = document.getElementById('uploadProgressBar');
+    var progressPct    = document.getElementById('uploadProgressPct');
+    var progressLbl    = document.getElementById('uploadProgressLabel');
+    var progressDetail = document.getElementById('uploadProgressDetail');
     progressWrap.classList.add('show');
     progressLbl.textContent = 'Uploading ' + files.length + ' file' + (files.length !== 1 ? 's' : '') + '…';
     progressLbl.style.color = '';
     progressBar.style.width = '0%';
     progressPct.textContent = '0%';
+    if (progressDetail) { progressDetail.style.display = 'none'; progressDetail.textContent = ''; }
 
     var btn = document.getElementById('submitUploadBtn');
     btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed';
@@ -2577,6 +2599,8 @@
         progressLbl.style.color = '#ff4f6a';
         progressLbl.textContent = 'Upload failed';
         btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+        var detailTxt = buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
+        if (progressDetail && detailTxt) { progressDetail.textContent = detailTxt; progressDetail.style.display = ''; }
         if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
           _uploadRights.handleBackendError(errCode);
         } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
@@ -2589,7 +2613,9 @@
       progressLbl.style.color = '#ff4f6a';
       progressLbl.textContent = 'Upload failed';
       btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
-      var errCode = err.code || '';
+      var errCode   = err.code  || '';
+      var detailTxt = buildDetail(err.stage || '', err.status || '', errCode);
+      if (progressDetail && detailTxt) { progressDetail.textContent = detailTxt; progressDetail.style.display = ''; }
       if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
         _uploadRights.handleBackendError(errCode);
       } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {

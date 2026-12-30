@@ -20,7 +20,7 @@
     return localStorage.getItem('access_token') || sessionStorage.getItem('access_token') || '';
   }
 
-  // POST to the backend with JSON body, returns parsed JSON or throws { code, message, status }.
+  // POST to the backend with JSON body, returns parsed JSON or throws { code, status, responseText }.
   function apiPost(path, body) {
     var token = getToken();
     return fetch(API + path, {
@@ -31,12 +31,15 @@
       },
       body: JSON.stringify(body)
     }).then(function (r) {
-      return r.json().then(function (d) {
+      return r.text().then(function (text) {
+        var d;
+        try { d = JSON.parse(text); } catch (_) { d = {}; }
         if (!r.ok) {
-          var err = new Error(d.error || 'Request failed');
-          err.code   = d.code   || '';
-          err.status = r.status;
-          err.body   = d;
+          var err = new Error((d && d.error) || 'Request failed');
+          err.code         = (d && d.code) || '';
+          err.status       = r.status;
+          err.body         = d;
+          err.responseText = text.slice(0, 200);
           throw err;
         }
         return d;
@@ -65,9 +68,11 @@
       presignBody.batch_id              = rightsPayload.batch_id;
     }
 
-    return apiPost('/api/upload/presign', presignBody).then(function (presign) {
-      // 2. Send directly to S3 via FormData POST.
-      // The presigned POST requires all fields appended first, then the file named "file" last.
+    return apiPost('/api/upload/presign', presignBody).catch(function (err) {
+      err.stage = 'presign';
+      console.error('[dropsub-upload]', 'presign', err.status || 'network', err.responseText || err.message);
+      throw err;
+    }).then(function (presign) {
       return new Promise(function (resolve, reject) {
         var fd = new FormData();
         var fields = presign.fields || {};
@@ -86,33 +91,42 @@
         }
 
         xhr.onload = function () {
-          // S3 returns 204 on success for presigned POST.
           if (xhr.status === 204 || xhr.status === 200) {
             resolve(presign.key);
           } else {
+            var body = xhr.responseText ? xhr.responseText.slice(0, 200) : '';
+            console.error('[dropsub-upload]', 'storage', xhr.status, body);
             var err = new Error('The upload could not reach storage. Check your connection and try again.');
-            err.code   = 'S3_ERROR';
-            err.status = xhr.status;
+            err.code         = 'S3_ERROR';
+            err.stage        = 'storage';
+            err.status       = xhr.status;
+            err.responseText = body;
             reject(err);
           }
         };
 
         xhr.onerror = function () {
+          console.error('[dropsub-upload]', 'storage', 'network', '');
           var err = new Error('The upload could not reach storage. Check your connection and try again.');
-          err.code = 'S3_NETWORK';
+          err.code   = 'S3_NETWORK';
+          err.stage  = 'storage';
+          err.status = 'network';
           reject(err);
         };
 
         xhr.send(fd);
       });
     }).then(function (key) {
-      // 3. Notify backend that S3 upload is complete.
       if (onProgress) onProgress(98);
       return apiPost('/api/upload/complete', {
         key:           key,
         folder_id:     folderId || undefined,
         batch_id:      (rightsPayload && rightsPayload.batch_id) || undefined,
         original_name: file.name
+      }).catch(function (err) {
+        err.stage = 'complete';
+        console.error('[dropsub-upload]', 'complete', err.status || 'network', err.responseText || err.message);
+        throw err;
       });
     }).then(function (result) {
       if (onProgress) onProgress(100);
@@ -162,7 +176,7 @@
         completed++;
         filePcts[i] = 0;
         reportProgress();
-        errors.push({ name: file.name, error: err.message, code: err.code || '' });
+        errors.push({ name: file.name, error: err.message, code: err.code || '', stage: err.stage || '', status: err.status || '' });
         return next();
       });
     }
