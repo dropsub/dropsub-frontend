@@ -909,6 +909,7 @@
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script src="dropsub-rights.js"></script>
+<script src="dropsub-upload.js"></script>
 <script>
   (function() {
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
@@ -2264,68 +2265,68 @@
     if (!f || !f.id) { showToast('No folder selected'); return; }
     var editPayload = _editRights.getPayload();
     if (!editPayload) { showToast('Please confirm rights before uploading'); return; }
-    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
-    var formData = new FormData();
-    Array.from(files).forEach(function(file) { formData.append('files', file); });
-    formData.append('folder_id', f.id);
-    formData.append('rights_confirmed', String(editPayload.rights_confirmed));
-    formData.append('attestation_version', editPayload.attestation_version);
-    formData.append('batch_id', editPayload.batch_id);
+    var fileArr = Array.from(files);
 
     var status = document.getElementById('editAddFilesStatus');
     var bar    = document.getElementById('editAddFilesBar');
     var pct    = document.getElementById('editAddFilesPct');
     var lbl    = document.getElementById('editAddFilesLabel');
     status.style.display = 'block';
-    lbl.textContent = 'Uploading ' + files.length + ' file' + (files.length !== 1 ? 's' : '') + '…';
+    lbl.textContent = 'Uploading ' + fileArr.length + ' file' + (fileArr.length !== 1 ? 's' : '') + '…';
     lbl.style.color = '';
     bar.style.width = '0%';
     pct.textContent = '0%';
 
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'https://api.dropsub.com/api/upload');
-    if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-
-    xhr.upload.onprogress = function(e) {
-      if (e.lengthComputable) {
-        var p = Math.round((e.loaded / e.total) * 100);
+    DropSubUpload.uploadBatch(fileArr, {
+      folderId:      f.id,
+      rightsPayload: editPayload,
+      concurrency:   2,
+      onProgress: function (p) {
         bar.style.width = p + '%';
         pct.textContent = p + '%';
       }
-    };
-
-    xhr.onload = function() {
+    }).then(function (result) {
       bar.style.width = '100%';
       pct.textContent = '100%';
       if (inputEl) inputEl.value = '';
-      if (xhr.status >= 200 && xhr.status < 300) {
-        var count = files.length;
-        setTimeout(function() {
+      if (result.uploaded.length > 0) {
+        var count = result.uploaded.length;
+        setTimeout(function () {
           status.style.display = 'none';
           fetchArtistFolders();
-          showToast('' + count + ' file' + (count !== 1 ? 's' : '') + ' added to folder');
+          showToast(count + ' file' + (count !== 1 ? 's' : '') + ' added to folder');
         }, 600);
+        if (result.errors.length > 0) {
+          showToast(result.errors.length + ' file' + (result.errors.length !== 1 ? 's' : '') + ' failed to upload.');
+        }
       } else {
-        var _ec = '';
-        try { _ec = JSON.parse(xhr.responseText).code || ''; } catch(e) {}
+        var firstErr = result.errors[0] || {};
+        var errCode  = firstErr.code || '';
         lbl.textContent = 'Upload failed';
         lbl.style.color = 'var(--error)';
-        setTimeout(function() { status.style.display = 'none'; }, 3000);
-        if (_ec === 'RIGHTS_CONFIRMATION_REQUIRED' || _ec === 'ATTESTATION_VERSION_MISMATCH') {
-          _editRights.handleBackendError(_ec);
+        setTimeout(function () { status.style.display = 'none'; }, 3000);
+        if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
+          _editRights.handleBackendError(errCode);
+        } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
+          showToast('The upload could not reach storage. Check your connection and try again.');
         } else {
-          showToast('Upload failed — please try again');
+          showToast('Upload failed. Please try again.');
         }
       }
-    };
-
-    xhr.onerror = function() {
+    }).catch(function (err) {
       if (inputEl) inputEl.value = '';
-      status.style.display = 'none';
-      showToast('Upload failed — check your connection');
-    };
-
-    xhr.send(formData);
+      lbl.textContent = 'Upload failed';
+      lbl.style.color = 'var(--error)';
+      setTimeout(function () { status.style.display = 'none'; }, 3000);
+      var errCode = err.code || '';
+      if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
+        _editRights.handleBackendError(errCode);
+      } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
+        showToast('The upload could not reach storage. Check your connection and try again.');
+      } else {
+        showToast('Upload failed. Please try again.');
+      }
+    });
   }
 
   function saveEditFolder() {
@@ -2533,23 +2534,15 @@
   }
 
   function _performUpload(folderId) {
-    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
-    var formData = new FormData();
-    _selectedFiles.forEach(function(f) { formData.append('files', f); });
-    if (folderId) formData.append('folder_id', folderId);
     var rightsPayload = _uploadRights.getPayload();
-    if (rightsPayload) {
-      formData.append('rights_confirmed', String(rightsPayload.rights_confirmed));
-      formData.append('attestation_version', rightsPayload.attestation_version);
-      formData.append('batch_id', rightsPayload.batch_id);
-    }
+    var files         = _selectedFiles.slice();
 
     var progressWrap = document.getElementById('uploadProgress');
     var progressBar  = document.getElementById('uploadProgressBar');
     var progressPct  = document.getElementById('uploadProgressPct');
     var progressLbl  = document.getElementById('uploadProgressLabel');
     progressWrap.classList.add('show');
-    progressLbl.textContent = 'Uploading ' + _selectedFiles.length + ' file' + (_selectedFiles.length !== 1 ? 's' : '') + '…';
+    progressLbl.textContent = 'Uploading ' + files.length + ' file' + (files.length !== 1 ? 's' : '') + '…';
     progressLbl.style.color = '';
     progressBar.style.width = '0%';
     progressPct.textContent = '0%';
@@ -2557,50 +2550,54 @@
     var btn = document.getElementById('submitUploadBtn');
     btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed';
 
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'https://api.dropsub.com/api/upload');
-    if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-
-    xhr.upload.onprogress = function(e) {
-      if (e.lengthComputable) {
-        var pct = Math.round((e.loaded / e.total) * 100);
+    DropSubUpload.uploadBatch(files, {
+      folderId:      folderId,
+      rightsPayload: rightsPayload,
+      concurrency:   2,
+      onProgress: function (pct) {
         progressBar.style.width = pct + '%';
         progressPct.textContent = pct + '%';
       }
-    };
-
-    xhr.onload = function() {
+    }).then(function (result) {
       progressBar.style.width = '100%';
       progressPct.textContent = '100%';
-      if (xhr.status >= 200 && xhr.status < 300) {
-        var count = _selectedFiles.length;
-        setTimeout(function() {
+      if (result.uploaded.length > 0) {
+        var count = result.uploaded.length;
+        setTimeout(function () {
           closeUploadModal();
           fetchArtistFolders();
-          showToast('' + count + ' file' + (count !== 1 ? 's' : '') + ' uploaded successfully!');
+          showToast(count + ' file' + (count !== 1 ? 's' : '') + ' uploaded successfully!');
         }, 400);
+        if (result.errors.length > 0) {
+          showToast(result.errors.length + ' file' + (result.errors.length !== 1 ? 's' : '') + ' failed to upload.');
+        }
       } else {
-        var _errCode = '';
-        try { var _errBody = JSON.parse(xhr.responseText); _errCode = _errBody.code || ''; } catch(e) {}
+        var firstErr = result.errors[0] || {};
+        var errCode  = firstErr.code || '';
         progressLbl.style.color = '#ff4f6a';
-        progressLbl.textContent = 'Upload failed' + (_errCode ? '' : ' (HTTP ' + xhr.status + ')');
+        progressLbl.textContent = 'Upload failed';
         btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
-        if (_errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || _errCode === 'ATTESTATION_VERSION_MISMATCH') {
-          _uploadRights.handleBackendError(_errCode);
+        if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
+          _uploadRights.handleBackendError(errCode);
+        } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
+          showToast('The upload could not reach storage. Check your connection and try again.');
         } else {
-          showToast('Upload failed — please try again');
+          showToast('Upload failed. Please try again.');
         }
       }
-    };
-
-    xhr.onerror = function() {
+    }).catch(function (err) {
       progressLbl.style.color = '#ff4f6a';
-      progressLbl.textContent = 'Upload failed — network error';
-      showToast('Upload failed — check your connection');
+      progressLbl.textContent = 'Upload failed';
       btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
-    };
-
-    xhr.send(formData);
+      var errCode = err.code || '';
+      if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
+        _uploadRights.handleBackendError(errCode);
+      } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
+        showToast('The upload could not reach storage. Check your connection and try again.');
+      } else {
+        showToast('Upload failed. Please try again.');
+      }
+    });
   }
 
   // ── QR Modal ─────────────────────────────────────
