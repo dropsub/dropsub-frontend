@@ -1358,7 +1358,7 @@
 <div class="qr-modal-overlay" id="qrModal">
   <div class="qr-modal">
     <div class="qr-modal-title"><i data-lucide="smartphone"></i> Upload from Your Phone</div>
-    <div class="qr-modal-sub">Scan this code with your phone camera to access the mobile upload page for your MIYAVI archive.</div>
+    <div class="qr-modal-sub" id="qrModalSub">Scan this code with your phone camera to access the mobile upload page for your archive.</div>
     <div class="qr-modal-code" onclick="showToast('QR code enlarged')">
       <div id="qrcode-modal" style="width:180px;height:180px;border-radius:8px;overflow:hidden;"></div>
     </div>
@@ -2784,8 +2784,17 @@
       }
     }
 
-    // Store artist ID so folder creation is scoped to this account
+    // Store artist info for QR modal and other dynamic references
     window._currentArtistId = artistId;
+    window._currentArtistName = artistName;
+    var qrSub = document.getElementById('qrModalSub');
+    if (qrSub) {
+      var displayName = artistName
+        ? artistName.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        : '';
+      qrSub.textContent = 'Scan this code with your phone camera to access the mobile upload page for your '
+        + (displayName || 'archive') + ' archive.';
+    }
     if (artistId) {
       fetchDashboardStats();
       fetchTaxStatus();

@@ -264,6 +264,22 @@
       display: none;
     }
     #errorMsg.show { display: block; }
+    #folderCreateWrap { margin-top: 10px; display: none; }
+    #folderCreateWrap input {
+      width: 100%; box-sizing: border-box;
+      background: #0E0E0E; border: 1px solid #2B2B2B; border-radius: 8px;
+      color: #fff; font-size: .88rem; padding: 10px 12px;
+      outline: none; font-family: inherit;
+    }
+    #folderCreateWrap input:focus { border-color: #4B6BFB; }
+    #folderCreateBtn {
+      margin-top: 8px; width: 100%; padding: 11px;
+      background: #4B6BFB; border: none; color: #fff;
+      border-radius: 8px; font-size: .88rem; font-weight: 700;
+      cursor: pointer; letter-spacing: .02em;
+    }
+    #folderCreateBtn:disabled { opacity: .45; cursor: not-allowed; }
+    #folderCreateErr { margin-top: 6px; font-size: .78rem; color: #ff8080; display: none; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="dropsub-rights.js?v=20261229b"></script>
@@ -390,9 +406,35 @@
           opt.textContent = f.name;
           sel.appendChild(opt);
         });
-        sel.addEventListener('change', function() { updateUploadBtn(); });
+        var optCreate = document.createElement('option');
+        optCreate.value = '__create__';
+        optCreate.textContent = '+ Create new folder';
+        sel.appendChild(optCreate);
+        sel.addEventListener('change', function() {
+          var cw = document.getElementById('folderCreateWrap');
+          if (cw) cw.style.display = sel.value === '__create__' ? '' : 'none';
+          updateUploadBtn();
+        });
+        var createWrap = document.createElement('div');
+        createWrap.id = 'folderCreateWrap';
+        var createInput = document.createElement('input');
+        createInput.type = 'text';
+        createInput.id = 'folderCreateInput';
+        createInput.placeholder = 'New folder name';
+        createInput.maxLength = 80;
+        var createBtn = document.createElement('button');
+        createBtn.id = 'folderCreateBtn';
+        createBtn.type = 'button';
+        createBtn.textContent = 'Create folder';
+        createBtn.onclick = function() { createFolder(); };
+        var createErr = document.createElement('div');
+        createErr.id = 'folderCreateErr';
+        createWrap.appendChild(createInput);
+        createWrap.appendChild(createBtn);
+        createWrap.appendChild(createErr);
         wrap.appendChild(lbl);
         wrap.appendChild(sel);
+        wrap.appendChild(createWrap);
         if (folderInfoEl) {
           folderInfoEl.parentNode.insertBefore(wrap, folderInfoEl);
           folderInfoEl.style.display = 'none';
@@ -414,11 +456,50 @@
     document.getElementById('invalidCard').style.display = '';
   }
 
+  function createFolder() {
+    var inp = document.getElementById('folderCreateInput');
+    var btn = document.getElementById('folderCreateBtn');
+    var errEl = document.getElementById('folderCreateErr');
+    var name = inp ? inp.value.trim() : '';
+    if (!name) {
+      if (errEl) { errEl.textContent = 'Enter a folder name.'; errEl.style.display = ''; }
+      return;
+    }
+    if (errEl) errEl.style.display = 'none';
+    if (btn) btn.disabled = true;
+    fetch('https://api.dropsub.com/api/upload/mobile/' + encodeURIComponent(_uploadToken) + '/folder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name })
+    })
+    .then(function(r) { return r.ok ? r.json() : r.json().then(function(d) { throw new Error(d.error || 'Failed to create folder'); }); })
+    .then(function(data) {
+      var sel = document.getElementById('folderSelect');
+      if (sel && data && data.id) {
+        var opt = document.createElement('option');
+        opt.value = data.id;
+        opt.textContent = data.name || name;
+        var createOpt = sel.querySelector('option[value="__create__"]');
+        if (createOpt) sel.insertBefore(opt, createOpt);
+        else sel.appendChild(opt);
+        sel.value = data.id;
+      }
+      var cw = document.getElementById('folderCreateWrap');
+      if (cw) cw.style.display = 'none';
+      if (inp) inp.value = '';
+      updateUploadBtn();
+    })
+    .catch(function(err) {
+      if (errEl) { errEl.textContent = err.message || 'Could not create folder.'; errEl.style.display = ''; }
+      if (btn) btn.disabled = false;
+    });
+  }
+
   function updateUploadBtn() {
     var btn = document.getElementById('uploadBtn');
     var folderOk = !_hasFolderDropdown || (function() {
       var sel = document.getElementById('folderSelect');
-      return sel && sel.value !== '';
+      return sel && sel.value !== '' && sel.value !== '__create__';
     })();
     if (btn) btn.disabled = !(_files.length > 0 && _rights && _rights.isConfirmed() && folderOk);
   }

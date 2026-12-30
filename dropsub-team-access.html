@@ -210,6 +210,7 @@
     .invite-error.show { display: block; }
     .invite-success { margin-top: 12px; padding: 10px 14px; background: rgba(31,122,74,.1); border: 1px solid rgba(31,122,74,.3); border-radius: 8px; font-size: .78rem; color: var(--success); display: none; }
     .invite-success.show { display: block; }
+    .invite-copy-btn { margin-top: 8px; display: inline-block; padding: 6px 12px; background: rgba(31,122,74,.18); border: 1px solid rgba(31,122,74,.35); border-radius: 6px; font-size: .75rem; color: var(--success); cursor: pointer; font-family: inherit; font-weight: 600; }
 
     .form-hint { font-size: .72rem; color: #5A5651; margin-top: 4px; }
 
@@ -498,6 +499,7 @@
 <script>
   var _artistId  = null;
   var _myUserId  = null;
+  var _pendingInviteUrl = null;
   var _myRole    = null; // role in artist_team: owner, artist, manager
   var _canEdit   = false;
   var _teamData  = [];
@@ -761,7 +763,16 @@
           return;
         }
         var memberName = (result.data.member && result.data.member.name) || email;
-        okEl.textContent = memberName + ' has been added to your team.';
+        _pendingInviteUrl = result.data.invite_url || null;
+        var emailSent = result.data.email_sent !== false;
+        var copyBtn = _pendingInviteUrl
+          ? '<br><button class="invite-copy-btn" onclick="copyInviteLink()">Copy invite link</button>'
+          : '';
+        if (!emailSent && _pendingInviteUrl) {
+          okEl.innerHTML = memberName + ' was added but the invite email could not be sent. Share the invite link manually.' + copyBtn;
+        } else {
+          okEl.innerHTML = memberName + ' has been added to your team.' + copyBtn;
+        }
         okEl.classList.add('show');
         document.getElementById('inviteEmail').value = '';
         loadTeam();
@@ -773,6 +784,13 @@
         errEl.textContent = 'Network error. Please try again.';
         errEl.classList.add('show');
       });
+  }
+
+  function copyInviteLink() {
+    if (!_pendingInviteUrl) return;
+    navigator.clipboard.writeText(_pendingInviteUrl)
+      .then(function() { showToast('Invite link copied.'); })
+      .catch(function() { showToast('Could not copy. Please copy the link manually.', 'error'); });
   }
 
   // ── Fetch user profile ──────────────────────────────────────────
