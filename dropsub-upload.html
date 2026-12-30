@@ -164,6 +164,8 @@
     select:disabled { background: #DFDDDA; border-color: #DFDDDA; color: #5A5651; }
     select option { background: #F0EEE9; color: #0E0E0E; }
     .folder-field { margin-top: 16px; }
+    .rights-wrap { margin-top: 16px; }
+    .upload-detail { display:none; font-size:13px; color:#5A5651; margin-top:4px; }
     .progress-wrap {
       margin-top: 16px;
       display: none;
@@ -259,6 +261,8 @@
     #errorMsg.show { display: block; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="dropsub-rights.js"></script>
+  <script src="dropsub-upload.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -307,6 +311,8 @@
         </select>
       </div>
 
+      <div class="rights-wrap" id="rightsWrap"></div>
+
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-label">
           <span id="progressText">Uploading…</span>
@@ -318,6 +324,7 @@
       </div>
 
       <div id="errorMsg"></div>
+      <span class="upload-detail" id="uploadDetail"></span>
 
       <button class="upload-btn" id="uploadBtn" disabled onclick="startUpload()">
         Upload Files
@@ -337,17 +344,18 @@
 <script>
   var _uploadToken = null;
   var _files       = [];
+  var _rights      = null;
 
   function init() {
     var params = new URLSearchParams(window.location.search);
     _uploadToken = params.get('upload_token');
-
     if (!_uploadToken) {
       document.getElementById('invalidCard').style.display = '';
       return;
     }
-
     document.getElementById('uploadSection').style.display = '';
+    _rights = DropSubRights.create();
+    _rights.onChange(function() { updateUploadBtn(); });
     validateToken();
   }
 
@@ -364,12 +372,12 @@
         var sel = document.getElementById('folderSelect');
         data.folders.forEach(function(f) {
           var opt = document.createElement('option');
-          opt.value = f.id;
-          opt.textContent = f.name;
+          opt.value = f.id; opt.textContent = f.name;
           sel.appendChild(opt);
         });
         document.getElementById('folderField').style.display = '';
       }
+      _rights.mountWithData(document.getElementById('rightsWrap'), data.attestation || {});
     })
     .catch(function() { showInvalid(); });
   }
@@ -379,19 +387,22 @@
     document.getElementById('invalidCard').style.display = '';
   }
 
+  function updateUploadBtn() {
+    var btn = document.getElementById('uploadBtn');
+    if (btn) btn.disabled = !(_files.length > 0 && _rights && _rights.isConfirmed());
+  }
+
   var dropZone = document.getElementById('dropZone');
   var fileInput = document.getElementById('fileInput');
 
   dropZone.addEventListener('dragover',  function(e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
   dropZone.addEventListener('dragleave', function()  { dropZone.classList.remove('drag-over'); });
   dropZone.addEventListener('drop', function(e) {
-    e.preventDefault();
-    dropZone.classList.remove('drag-over');
+    e.preventDefault(); dropZone.classList.remove('drag-over');
     addFiles(Array.from(e.dataTransfer.files));
   });
   fileInput.addEventListener('change', function() {
-    addFiles(Array.from(fileInput.files));
-    fileInput.value = '';
+    addFiles(Array.from(fileInput.files)); fileInput.value = '';
   });
 
   function fileIcon(mime) {
@@ -412,15 +423,12 @@
     newFiles.forEach(function(f) { _files.push(f); });
     renderFileList();
   }
-
   function removeFile(idx) {
-    _files.splice(idx, 1);
-    renderFileList();
+    _files.splice(idx, 1); renderFileList();
   }
-
   function renderFileList() {
     var list = document.getElementById('fileList');
-    if (!_files.length) { list.innerHTML = ''; document.getElementById('uploadBtn').disabled = true; return; }
+    if (!_files.length) { list.innerHTML = ''; updateUploadBtn(); return; }
     list.innerHTML = _files.map(function(f, i) {
       return '<div class="file-item">'
         + '<span class="file-item-icon">' + fileIcon(f.type) + '</span>'
@@ -429,9 +437,8 @@
         + '<button class="file-item-remove" onclick="removeFile(' + i + ')" title="Remove"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
         + '</div>';
     }).join('');
-    document.getElementById('uploadBtn').disabled = false;
+    updateUploadBtn();
   }
-
   function escHtml(s) {
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
@@ -441,63 +448,75 @@
     document.getElementById('progressPct').textContent  = pct + '%';
     if (label) document.getElementById('progressText').textContent = label;
   }
-
-  function showError(msg) {
+  function showError(msg, detail) {
     var el = document.getElementById('errorMsg');
-    el.textContent = msg;
-    el.classList.add('show');
+    el.textContent = msg; el.classList.add('show');
+    var dtl = document.getElementById('uploadDetail');
+    if (dtl) { dtl.textContent = detail || ''; dtl.style.display = detail ? '' : 'none'; }
   }
   function clearError() {
     document.getElementById('errorMsg').classList.remove('show');
+    var dtl = document.getElementById('uploadDetail');
+    if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; }
+  }
+  function buildDetail(stage, status, code) {
+    var steps = { presign: 'step 1 of 3 (presign)', storage: 'step 2 of 3 (storage)', complete: 'step 3 of 3 (complete)' };
+    var step = steps[stage];
+    if (!step) return '';
+    if (code === 'S3_NETWORK') return 'Details: step 2 of 3 (storage), network error. This usually means the storage bucket rejected the request.';
+    return 'Details: ' + step + (status ? ', status ' + status : '') + '.';
   }
 
   function startUpload() {
-    if (!_files.length) return;
+    if (!_files.length || !_rights || !_rights.isConfirmed()) return;
     clearError();
+    var rightsPayload = _rights.getPayload();
+    if (!rightsPayload) { _rights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED'); return; }
 
     var btn = document.getElementById('uploadBtn');
     btn.disabled = true;
-
     var progressWrap = document.getElementById('progressWrap');
     progressWrap.classList.add('show');
     setProgress(0, 'Uploading…');
 
-    var folderId = document.getElementById('folderSelect').value;
-    var form = new FormData();
-    _files.forEach(function(f) { form.append('files', f); });
-    if (folderId) form.append('folder_id', folderId);
-
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'https://api.dropsub.com/api/upload/mobile/' + encodeURIComponent(_uploadToken));
-
-    xhr.upload.onprogress = function(e) {
-      if (e.lengthComputable) setProgress(Math.round(e.loaded / e.total * 90), 'Uploading…');
-    };
-
-    xhr.onload = function() {
+    DropSubUpload.uploadBatch(_files.slice(), {
+      rightsPayload: rightsPayload,
+      mode:          'mobile',
+      mobileToken:   _uploadToken,
+      concurrency:   2,
+      onProgress:    function(pct) { setProgress(pct, 'Uploading…'); }
+    }).then(function(result) {
       setProgress(100, 'Done!');
-      var resp;
-      try { resp = JSON.parse(xhr.responseText); } catch(e) { resp = {}; }
-      if (xhr.status >= 200 && xhr.status < 300 && resp.uploaded && resp.uploaded.length) {
-        var sub = resp.uploaded.length + ' file' + (resp.uploaded.length !== 1 ? 's' : '') + ' uploaded successfully.';
-        if (resp.errors && resp.errors.length) sub += ' ' + resp.errors.length + ' file(s) failed.';
+      if (result.uploaded.length > 0) {
+        var count = result.uploaded.length;
+        var sub   = count + ' file' + (count !== 1 ? 's' : '') + ' uploaded successfully.';
+        if (result.errors.length) sub += ' ' + result.errors.length + ' file' + (result.errors.length !== 1 ? 's' : '') + ' failed.';
         document.getElementById('successSub').textContent = sub + ' Your artist will review and publish them.';
-        document.getElementById('uploadSection').style.display  = 'none';
-        document.getElementById('successCard').style.display = '';
+        document.getElementById('uploadSection').style.display = 'none';
+        document.getElementById('successCard').style.display   = '';
       } else {
         progressWrap.classList.remove('show');
         btn.disabled = false;
-        showError(resp.error || 'Upload failed. Please try again.');
+        var fe = result.errors[0] || {};
+        var ec = fe.code || '';
+        if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
+          _rights.handleBackendError(ec);
+          showError('Please confirm the upload agreement and try again.', '');
+        } else {
+          showError(fe.error || 'Upload failed. Please try again.', buildDetail(fe.stage || '', fe.status || '', ec));
+        }
       }
-    };
-
-    xhr.onerror = function() {
+    }).catch(function(err) {
       progressWrap.classList.remove('show');
       btn.disabled = false;
-      showError('Network error — check your connection and try again.');
-    };
-
-    xhr.send(form);
+      var ec = err.code || '';
+      if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
+        _rights.handleBackendError(ec);
+        showError('Please confirm the upload agreement and try again.', '');
+      } else {
+        showError(err.message || 'Upload failed. Please try again.', buildDetail(err.stage || '', err.status || '', ec));
+      }
+    });
   }
 
   function resetUpload() {
@@ -507,6 +526,7 @@
     document.getElementById('successCard').style.display   = 'none';
     document.getElementById('uploadSection').style.display = '';
     clearError();
+    if (_rights) _rights.reset();
   }
 
   init();

@@ -124,6 +124,52 @@
     this._callbacks.forEach(function (cb) { try { cb(confirmed); } catch (e) {} });
   };
 
+  // Like mount() but uses pre-fetched version/text instead of calling the API.
+  // Use on unauthenticated pages that receive attestation data from another endpoint.
+  RightsInstance.prototype.mountWithData = function (containerEl, data) {
+    this._batchId   = crypto.randomUUID();
+    this._version   = null;
+    this._loadError = false;
+
+    containerEl.innerHTML = [
+      '<label class="dsr-label">',
+        '<input type="checkbox" class="dsr-checkbox">',
+        ' I confirm the statement below for this upload.',
+      '</label>',
+      '<div class="dsr-box">',
+        '<p class="dsr-text"></p>',
+        '<p class="dsr-policy">DropSub has a strict no-adult-content policy. Uploads are subject to AI content moderation review.</p>',
+        '<a class="dsr-tos" href="dropsub-terms.html">Terms of Service</a>',
+      '</div>',
+      '<div class="dsr-loaderr" style="display:none;">We could not load the upload agreement. Refresh the page and try again.</div>',
+      '<div class="dsr-err" style="display:none;"></div>'
+    ].join('');
+
+    this._checkbox  = containerEl.querySelector('.dsr-checkbox');
+    this._textEl    = containerEl.querySelector('.dsr-text');
+    this._boxEl     = containerEl.querySelector('.dsr-box');
+    this._loadErrEl = containerEl.querySelector('.dsr-loaderr');
+    this._errEl     = containerEl.querySelector('.dsr-err');
+
+    var self = this;
+    this._checkbox.addEventListener('change', function () {
+      if (self._errEl) self._errEl.style.display = 'none';
+      self._notify();
+    });
+
+    _injectStyles();
+
+    if (data && data.version && data.text) {
+      this._version = data.version;
+      if (this._textEl) this._textEl.textContent = data.text;
+    } else {
+      this._loadError = true;
+      if (this._boxEl)     this._boxEl.style.display = 'none';
+      if (this._loadErrEl) this._loadErrEl.style.display = '';
+    }
+    this._notify();
+  };
+
   RightsInstance.prototype._fetch = function () {
     var self = this;
     this._loadError = false;

@@ -690,6 +690,7 @@
   <script src="dropsub-auth.js"></script>
   <script src="dropsub-notifications.js"></script>
   <script src="dropsub-rights.js"></script>
+  <script src="dropsub-upload.js"></script>
 </head>
 <body>
 <script>
@@ -948,6 +949,7 @@
       <div class="cu-progress" id="cuProgress">
         <div class="cu-progress-bar-track"><div class="cu-progress-bar" id="cuProgressBar"></div></div>
         <div class="cu-progress-label" id="cuProgressLabel">Uploading…</div>
+        <span id="cuDetail" style="display:none;font-size:13px;color:#5A5651;margin-top:4px;"></span>
       </div>
       <button class="btn-submit-collab" id="cuSubmitBtn" disabled onclick="submitContribution()">Upload Files</button>
     </div>
@@ -1753,6 +1755,8 @@
     document.getElementById('cuFileList').classList.remove('show');
     document.getElementById('cuProgress').classList.remove('show');
     document.getElementById('cuSubmitBtn').disabled = true;
+    var cuDtl = document.getElementById('cuDetail');
+    if (cuDtl) { cuDtl.style.display = 'none'; cuDtl.textContent = ''; }
     _collabRights.reset();
     document.getElementById('contributeModal').classList.add('open');
     if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -1761,6 +1765,8 @@
   function closeContributeModal() {
     document.getElementById('contributeModal').classList.remove('open');
     _collabFiles = [];
+    var cuDtl = document.getElementById('cuDetail');
+    if (cuDtl) { cuDtl.style.display = 'none'; cuDtl.textContent = ''; }
   }
 
   function addCollabFiles(fileList) {
@@ -1792,6 +1798,14 @@
     document.getElementById('cuSubmitBtn').disabled = !ok;
   }
 
+  function _collabDetail(stage, status, code) {
+    var steps = { presign: 'step 1 of 3 (presign)', storage: 'step 2 of 3 (storage)', complete: 'step 3 of 3 (complete)' };
+    var step = steps[stage];
+    if (!step) return '';
+    if (code === 'S3_NETWORK') return 'Details: step 2 of 3 (storage), network error. This usually means the storage bucket rejected the request.';
+    return 'Details: ' + step + (status ? ', status ' + status : '') + '.';
+  }
+
   function submitContribution() {
     if (!_folderId || _collabFiles.length === 0) return;
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
@@ -1799,60 +1813,55 @@
     var rightsPayload = _collabRights.getPayload();
     if (!rightsPayload) { _collabRights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED'); return; }
 
-    var btn = document.getElementById('cuSubmitBtn');
+    var btn    = document.getElementById('cuSubmitBtn');
+    var bar    = document.getElementById('cuProgressBar');
+    var label  = document.getElementById('cuProgressLabel');
+    var detail = document.getElementById('cuDetail');
     btn.disabled = true;
-    var progress = document.getElementById('cuProgress');
-    var bar      = document.getElementById('cuProgressBar');
-    var label    = document.getElementById('cuProgressLabel');
-    progress.classList.add('show');
+    document.getElementById('cuProgress').classList.add('show');
     bar.style.width = '0%';
     label.textContent = 'Uploading…';
+    label.style.color = '';
+    if (detail) { detail.style.display = 'none'; detail.textContent = ''; }
 
-    var formData = new FormData();
-    _collabFiles.forEach(function(f) { formData.append('files', f); });
-    formData.append('rights_confirmed', String(rightsPayload.rights_confirmed));
-    formData.append('attestation_version', rightsPayload.attestation_version);
-    formData.append('batch_id', rightsPayload.batch_id);
-
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'https://api.dropsub.com/api/collab/' + _folderId + '/upload');
-    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-
-    xhr.upload.onprogress = function(e) {
-      if (e.lengthComputable) {
-        var pct = Math.round((e.loaded / e.total) * 100);
+    DropSubUpload.uploadBatch(_collabFiles.slice(), {
+      rightsPayload: rightsPayload,
+      mode:         'collab',
+      collabPath:   '/api/collab/' + _folderId + '/upload',
+      concurrency:  2,
+      onProgress: function(pct) {
         bar.style.width = pct + '%';
         label.textContent = 'Uploading… ' + pct + '%';
       }
-    };
-
-    xhr.onload = function() {
-      if (xhr.status === 201) {
+    }).then(function(result) {
+      if (result.uploaded.length > 0) {
         bar.style.width = '100%';
         label.textContent = 'Upload complete!';
         showToast('Files contributed successfully!');
-        setTimeout(function() {
-          closeContributeModal();
-          loadFolder();
-        }, 1200);
+        setTimeout(function() { closeContributeModal(); loadFolder(); }, 1200);
       } else {
-        var _ec = '';
-        try { var _eb = JSON.parse(xhr.responseText); _ec = _eb.code || ''; label.textContent = _eb.error || 'Upload failed'; } catch(e) { label.textContent = 'Upload failed'; }
+        var fe = result.errors[0] || {};
+        var ec = fe.code || '';
+        label.textContent = fe.error || 'Upload failed';
         label.style.color = '#B91C1C';
         btn.disabled = false;
-        if (_ec === 'RIGHTS_CONFIRMATION_REQUIRED' || _ec === 'ATTESTATION_VERSION_MISMATCH') {
-          _collabRights.handleBackendError(_ec);
+        var dtxt = _collabDetail(fe.stage || '', fe.status || '', ec);
+        if (detail && dtxt) { detail.textContent = dtxt; detail.style.display = ''; }
+        if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
+          _collabRights.handleBackendError(ec);
         }
       }
-    };
-
-    xhr.onerror = function() {
-      label.textContent = 'Connection error';
+    }).catch(function(err) {
+      var ec = err.code || '';
+      label.textContent = err.message || 'Upload failed';
       label.style.color = '#B91C1C';
       btn.disabled = false;
-    };
-
-    xhr.send(formData);
+      var dtxt = _collabDetail(err.stage || '', err.status || '', ec);
+      if (detail && dtxt) { detail.textContent = dtxt; detail.style.display = ''; }
+      if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
+        _collabRights.handleBackendError(ec);
+      }
+    });
   }
 
   // Drag-and-drop on the collab drop zone

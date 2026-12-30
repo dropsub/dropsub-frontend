@@ -1,15 +1,16 @@
 /*
  * dropsub-upload.js
- * Direct-to-S3 upload helper for authenticated artist pages.
+ * Direct-to-S3 upload helper.
+ *
+ * Modes (opts.mode): "artist" (default), "mobile", "collab"
+ *   artist — POST /api/upload/presign + /complete, bearer auth
+ *   mobile — POST /api/upload/mobile/:token/presign + /complete, no auth
+ *   collab — POST opts.collabPath/presign + /complete, bearer auth
  *
  * Usage:
- *   DropSubUpload.uploadFile(file, { folderId, rightsPayload, onProgress })
- *     -> Promise<fileRecord>
- *
- *   DropSubUpload.uploadBatch(files, { folderId, rightsPayload, onProgress, concurrency })
+ *   DropSubUpload.uploadBatch(files, { folderId, rightsPayload, mode,
+ *     mobileToken, collabPath, onProgress, concurrency })
  *     -> Promise<{ uploaded: [], errors: [] }>
- *
- * onProgress(pct, fileIndex, total) is called with 0-100 for each file.
  */
 (function (global) {
   'use strict';
@@ -21,14 +22,16 @@
   }
 
   // POST to the backend with JSON body, returns parsed JSON or throws { code, status, responseText }.
-  function apiPost(path, body) {
-    var token = getToken();
+  // skipAuth=true omits the Authorization header (mobile uploads are unauthenticated).
+  function apiPost(path, body, skipAuth) {
+    var headers = { 'Content-Type': 'application/json' };
+    if (!skipAuth) {
+      var token = getToken();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+    }
     return fetch(API + path, {
       method:  'POST',
-      headers: {
-        'Content-Type':  'application/json',
-        'Authorization': 'Bearer ' + token
-      },
+      headers: headers,
       body: JSON.stringify(body)
     }).then(function (r) {
       return r.text().then(function (text) {
@@ -51,24 +54,42 @@
   // onProgress(pct) receives 0-100 as the S3 PUT progresses.
   function uploadFile(file, opts) {
     opts = opts || {};
-    var folderId     = opts.folderId     || null;
-    var rightsPayload = opts.rightsPayload || null;
-    var onProgress   = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+    var folderId      = opts.folderId      || null;
+    var rightsPayload = opts.rightsPayload  || null;
+    var onProgress    = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+    var mode          = opts.mode          || 'artist';
+    var mobileToken   = opts.mobileToken   || null;
+    var collabPath    = opts.collabPath    || null;
+
+    var presignPath, completePath, skipAuth;
+    if (mode === 'mobile' && mobileToken) {
+      presignPath  = '/api/upload/mobile/' + encodeURIComponent(mobileToken) + '/presign';
+      completePath = '/api/upload/mobile/' + encodeURIComponent(mobileToken) + '/complete';
+      skipAuth     = true;
+    } else if (mode === 'collab' && collabPath) {
+      presignPath  = collabPath + '/presign';
+      completePath = collabPath + '/complete';
+      skipAuth     = false;
+    } else {
+      presignPath  = '/api/upload/presign';
+      completePath = '/api/upload/complete';
+      skipAuth     = false;
+    }
 
     // 1. Presign
     var presignBody = {
       filename:     file.name,
       content_type: file.type || 'application/octet-stream',
-      size:         file.size,
-      folder_id:    folderId || undefined
+      size:         file.size
     };
+    if (mode === 'artist') presignBody.folder_id = folderId || undefined;
     if (rightsPayload) {
       presignBody.rights_confirmed      = rightsPayload.rights_confirmed;
       presignBody.attestation_version   = rightsPayload.attestation_version;
       presignBody.batch_id              = rightsPayload.batch_id;
     }
 
-    return apiPost('/api/upload/presign', presignBody).catch(function (err) {
+    return apiPost(presignPath, presignBody, skipAuth).catch(function (err) {
       err.stage = 'presign';
       console.error('[dropsub-upload]', 'presign', err.status || 'network', err.responseText || err.message);
       throw err;
@@ -118,12 +139,10 @@
       });
     }).then(function (key) {
       if (onProgress) onProgress(98);
-      return apiPost('/api/upload/complete', {
-        key:           key,
-        folder_id:     folderId || undefined,
-        batch_id:      (rightsPayload && rightsPayload.batch_id) || undefined,
-        original_name: file.name
-      }).catch(function (err) {
+      var completeBody = { key: key, original_name: file.name };
+      if (rightsPayload && rightsPayload.batch_id) completeBody.batch_id = rightsPayload.batch_id;
+      if (mode === 'artist') completeBody.folder_id = folderId || undefined;
+      return apiPost(completePath, completeBody, skipAuth).catch(function (err) {
         err.stage = 'complete';
         console.error('[dropsub-upload]', 'complete', err.status || 'network', err.responseText || err.message);
         throw err;
@@ -162,6 +181,9 @@
       return uploadFile(file, {
         folderId:      opts.folderId,
         rightsPayload: opts.rightsPayload,
+        mode:          opts.mode,
+        mobileToken:   opts.mobileToken,
+        collabPath:    opts.collabPath,
         onProgress: function (pct) {
           filePcts[i] = pct;
           reportProgress();
