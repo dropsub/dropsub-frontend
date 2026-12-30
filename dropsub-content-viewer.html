@@ -677,6 +677,59 @@
     .file-grid { grid-template-columns: repeat(2, 1fr); }
     .folder-header { padding: 12px 16px; }
   }
+    /* ── MANAGE MODE ──────────────────────────────────────────── */
+    .manage-btn { font:600 .78rem/1 'Plus Jakarta Sans',sans-serif; padding:6px 12px; border-radius:7px; border:1px solid #0E0E0E; background:#0E0E0E; color:#F0EEE9; cursor:pointer; flex-shrink:0; transition:background .12s; }
+    .manage-btn:hover { background:#2B2B2B; border-color:#2B2B2B; }
+    .manage-btn.active { background:#50C878; border-color:#50C878; color:#0E0E0E; }
+    .manage-btn:focus-visible { outline:2px solid #0E0E0E; outline-offset:2px; }
+    .manage-toolbar { display:none; align-items:center; flex-wrap:wrap; gap:10px; padding:8px 16px; background:#F0EEE9; border-bottom:1px solid #C9C6C0; font-size:.78rem; }
+    .manage-toolbar.show { display:flex; }
+    .manage-note { font-size:.75rem; color:#5A5651; }
+    .manage-status { font-size:.72rem; color:#5A5651; }
+    .mgtb-right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+    .mg-ctrl-btn { font:600 .75rem/1 'Plus Jakarta Sans',sans-serif; padding:5px 10px; border-radius:6px; cursor:pointer; border:1px solid #C9C6C0; background:#DFDDDA; color:#0E0E0E; transition:background .12s; }
+    .mg-ctrl-btn:hover { background:#C9C6C0; }
+    .mg-ctrl-btn.danger { background:#B91C1C; border-color:#B91C1C; color:#FFF; }
+    .mg-ctrl-btn.danger:hover { background:#991B1B; }
+    .fc-menu-btn { width:24px; height:24px; border-radius:5px; border:1px solid rgba(14,14,14,.15); background:rgba(240,238,233,.92); display:flex; align-items:center; justify-content:center; cursor:pointer; color:#0E0E0E; flex-shrink:0; }
+    .fc-menu-btn:hover { background:#DFDDDA; }
+    .fc-menu-btn:focus-visible { outline:2px solid #0E0E0E; outline-offset:2px; }
+    .fc-menu { position:fixed; z-index:500; background:#F0EEE9; border:1px solid #C9C6C0; border-radius:8px; min-width:150px; box-shadow:0 8px 24px rgba(0,0,0,.18); overflow:hidden; }
+    .fc-menu-item { padding:9px 14px; font-size:.78rem; color:#0E0E0E; cursor:pointer; white-space:nowrap; }
+    .fc-menu-item:hover { background:#DFDDDA; }
+    .fc-menu-item.fc-mi-dis { color:#C9C6C0; cursor:default; pointer-events:none; }
+    .fc-menu-item.fc-mi-danger { color:#B91C1C; }
+    .fc-menu-item.fc-mi-danger:hover { background:rgba(185,28,28,.07); }
+    .fc-sep { border:none; border-top:1px solid #C9C6C0; margin:2px 0; }
+    .fc-sel-check { position:absolute; top:6px; left:6px; z-index:4; width:20px; height:20px; border-radius:5px; border:2px solid #C9C6C0; background:rgba(240,238,233,.92); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .fc-sel-check.checked { background:#50C878; border-color:#50C878; }
+    .file-card.mg-selected { outline:2px solid #50C878; outline-offset:-2px; }
+    .fc-drag-src { opacity:.4; }
+    .file-cell.fc-drop-before { box-shadow:-3px 0 0 #0E0E0E; }
+    .file-grid.list-mode .file-cell.fc-drop-before { box-shadow:0 -3px 0 #0E0E0E; }
+    .file-cell.fc-drop-after { box-shadow:3px 0 0 #0E0E0E; }
+    .file-grid.list-mode .file-cell.fc-drop-after { box-shadow:0 3px 0 #0E0E0E; }
+    .del-confirm-overlay { display:none; position:fixed; inset:0; z-index:400; background:rgba(14,14,14,.7); align-items:center; justify-content:center; }
+    .del-confirm-overlay.open { display:flex; }
+    .del-confirm-modal { background:#F0EEE9; border-radius:12px; padding:24px 24px 20px; width:320px; max-width:calc(100vw - 40px); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+    .del-confirm-title { font-size:1rem; font-weight:700; color:#0E0E0E; margin-bottom:8px; }
+    .del-confirm-body  { font-size:.82rem; color:#5A5651; line-height:1.5; }
+    .del-confirm-btns  { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
+    .del-cancel-btn { font:600 .78rem/1 'Plus Jakarta Sans',sans-serif; padding:8px 14px; border-radius:7px; cursor:pointer; background:#DFDDDA; color:#0E0E0E; border:1px solid #C9C6C0; }
+    .del-cancel-btn:hover { background:#C9C6C0; }
+    .del-ok-btn { font:600 .78rem/1 'Plus Jakarta Sans',sans-serif; padding:8px 14px; border-radius:7px; cursor:pointer; background:#B91C1C; color:#FFF; border:1px solid #B91C1C; }
+    .del-ok-btn:hover { background:#991B1B; }
+    /* ── File cell + caption (grid) ─────────────────────────────── */
+    .file-cell { display:flex; flex-direction:column; }
+    .file-cell-caption { font-size:.78rem; color:#0E0E0E; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:5px 2px 2px; line-height:1.2; }
+    .file-grid.list-mode .file-cell { display:block; }
+    .file-grid.list-mode .file-cell-caption { display:none; }
+    .fc-ren-input { font:500 .78rem/1.2 'Plus Jakarta Sans',sans-serif; width:100%; padding:3px 5px; border:1px solid #C9C6C0; border-radius:5px; background:#FFF; color:#0E0E0E; outline:none; box-sizing:border-box; margin-top:2px; }
+    .fc-ren-input:focus { border-color:#0E0E0E; }
+    .fc-ren-err { font-size:.68rem; color:#B91C1C; margin-top:2px; }
+    .list-ren-input { font:600 .82rem/1 'Plus Jakarta Sans',sans-serif; width:100%; padding:2px 4px; border:1px solid #0E0E0E; border-radius:4px; background:#FFF; color:#0E0E0E; outline:none; box-sizing:border-box; }
+    /* ── List overlap fix ───────────────────────────────────────── */
+    .file-grid.list-mode .card-actions { position:static; flex-shrink:0; order:10; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="dropsub-auth.js"></script>
@@ -827,6 +880,17 @@
         <div class="view-btn active" id="gridViewBtn" title="Grid view" onclick="setView('grid')">⊞</div>
         <div class="view-btn" id="listViewBtn" title="List view" onclick="setView('list')"><i data-lucide="menu"></i></div>
       </div>
+      <button class="manage-btn" id="manageModeBtn" style="display:none" onclick="toggleManageMode()">Manage files</button>
+    </div>
+    <div class="manage-toolbar" id="manageToolbar">
+      <span class="manage-note" id="manageNote"></span>
+      <div class="mgtb-right">
+        <span class="manage-status" id="manageStatus"></span>
+        <button class="mg-ctrl-btn" id="manageSelBtn" onclick="toggleSelectMode()">Select</button>
+        <span id="manageSelCount" style="display:none;font-size:.78rem;color:#0E0E0E;font-weight:600;"></span>
+        <button class="mg-ctrl-btn" id="manageSelAllBtn" style="display:none" onclick="mgSelectAll()">Select all</button>
+        <button class="mg-ctrl-btn danger" id="manageDelSelBtn" style="display:none" onclick="confirmDeleteSelected()">Delete selected</button>
+      </div>
     </div>
 
     <!-- Scroll area -->
@@ -961,6 +1025,14 @@
   var _canModerate = false;
   var _collabFiles = [];
   var _openFlagMenu = null;
+  var _manageMode   = false;
+  var _selectMode   = false;
+  var _selectedIds  = {};
+  var _openMenuFid  = null;
+  var _mgOrderTimer = null;
+  var _mgServerOrder = null;
+  var _mgDragSrc    = -1;
+  var _delConfirmCb = null;
 
   // ── Collab rights instance ───────────────────────
   var _collabRights = DropSubRights.create();
@@ -1004,6 +1076,7 @@
       var fdd = document.getElementById('fanUserDropdown');
       if (fdd) fdd.classList.remove('open');
     }
+    if (_openMenuFid && !e.target.closest('.fc-menu-btn') && !e.target.closest('.fc-menu')) closeFcMenu();
   });
 
   // ── Toast ────────────────────────────────────────────────────
@@ -1066,6 +1139,10 @@
     document.getElementById('toolbar').style.display      = 'flex';
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
     document.getElementById('collabBar').classList.toggle('show', _isCollab && !!token);
+    if (_canModerate) { document.getElementById('manageModeBtn').style.display = ''; _mgCheckUrl(); }
+  }
+  function _mgCheckUrl() {
+    if (new URLSearchParams(window.location.search).get('manage') === '1' && !_manageMode) toggleManageMode();
   }
 
   // ── File type detection ──────────────────────────────────────
@@ -1147,7 +1224,10 @@
       var card = document.createElement('div');
       card.className = 'file-card' + (file.is_flagged ? ' flagged' : '');
       card.dataset.fileId = file.id;
-      card.onclick = function() { openLightbox(idx); };
+      card.onclick = function() {
+        if (_selectMode && _manageMode) { mgToggleSelect(file.id); return; }
+        openLightbox(idx);
+      };
 
       var mediaHtml = '';
 
@@ -1208,7 +1288,7 @@
       // Flagged badge
       var flaggedBadgeHtml = file.is_flagged ? '<div class="flagged-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> Flagged</div>' : '';
 
-      // Action buttons (flag + remove)
+      // Action buttons (flag + remove + manage)
       var actionsHtml = '';
       if (_myUserId) {
         var flagBtn = '<div class="card-action-btn" title="Flag" onclick="event.stopPropagation();toggleFlagMenu(\'' + file.id + '\',this)">' +
@@ -1223,9 +1303,42 @@
           : '';
         actionsHtml = '<div class="card-actions">' + flagBtn + removeBtn + '</div>';
       }
-
+      if (_manageMode) {
+        var menub = '<button class="fc-menu-btn" aria-label="File options" onclick="event.stopPropagation();toggleFileMenu(event,\'' + file.id + '\',' + idx + ',' + files.length + ')">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>' +
+        '</button>';
+        if (actionsHtml) {
+          var li = actionsHtml.lastIndexOf('</div>');
+          actionsHtml = actionsHtml.slice(0, li) + menub + '</div>';
+        } else {
+          actionsHtml = '<div class="card-actions">' + menub + '</div>';
+        }
+        if (_selectMode) {
+          var checked = !!_selectedIds[file.id];
+          var chkSvg = checked ? '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+          actionsHtml += '<div class="fc-sel-check' + (checked ? ' checked' : '') + '" onclick="event.stopPropagation();mgToggleSelect(\'' + file.id + '\')" aria-label="Select file">' + chkSvg + '</div>';
+          if (checked) card.classList.add('mg-selected');
+        }
+        if (currentSort === 'artist') {
+          card.setAttribute('draggable', 'true');
+          card.dataset.mgIdx = String(idx);
+          card.addEventListener('dragstart', _mgDragStart);
+          card.addEventListener('dragover',  _mgDragOver);
+          card.addEventListener('dragleave', _mgDragLeave);
+          card.addEventListener('drop',      _mgDrop);
+          card.addEventListener('dragend',   _mgDragEnd);
+        }
+      }
       card.innerHTML = flaggedBadgeHtml + actionsHtml + mediaHtml + listInfo + contribHtml;
-      grid.appendChild(card);
+      var cell = document.createElement('div');
+      cell.className = 'file-cell';
+      cell.dataset.fileId = file.id;
+      cell.appendChild(card);
+      var cap = document.createElement('div');
+      cap.className = 'file-cell-caption';
+      cap.title = name; cap.textContent = name;
+      cell.appendChild(cap);
+      grid.appendChild(cell);
     });
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
@@ -1241,7 +1354,345 @@
 
   function setSort(val) {
     currentSort = val;
+    _mgUpdateNote();
     applyFilterSort();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function toggleManageMode() {
+    _manageMode = !_manageMode;
+    _selectMode = false;
+    _selectedIds = {};
+    var btn = document.getElementById('manageModeBtn');
+    var tb  = document.getElementById('manageToolbar');
+    btn.classList.toggle('active', _manageMode);
+    tb.classList.toggle('show', _manageMode);
+    if (!_manageMode) {
+      closeFcMenu();
+      document.getElementById('manageSelBtn').textContent = 'Select';
+      document.getElementById('manageSelCount').style.display   = 'none';
+      document.getElementById('manageSelAllBtn').style.display  = 'none';
+      document.getElementById('manageDelSelBtn').style.display  = 'none';
+      document.getElementById('manageStatus').textContent = '';
+    }
+    _mgUpdateNote();
+    renderGrid(filteredFiles.length ? filteredFiles : allFiles);
+  }
+
+  function toggleSelectMode() {
+    _selectMode = !_selectMode;
+    _selectedIds = {};
+    document.getElementById('manageSelBtn').textContent = _selectMode ? 'Cancel' : 'Select';
+    document.getElementById('manageSelCount').style.display  = _selectMode ? '' : 'none';
+    document.getElementById('manageSelAllBtn').style.display = _selectMode ? '' : 'none';
+    document.getElementById('manageDelSelBtn').style.display = 'none';
+    _mgUpdateSelCount();
+    renderGrid(filteredFiles.length ? filteredFiles : allFiles);
+  }
+
+  function mgSelectAll() {
+    var files = filteredFiles.length ? filteredFiles : allFiles;
+    files.forEach(function(f) { _selectedIds[f.id] = true; });
+    _mgUpdateSelCount();
+    renderGrid(files);
+  }
+
+  function mgToggleSelect(fid) {
+    if (_selectedIds[fid]) { delete _selectedIds[fid]; } else { _selectedIds[fid] = true; }
+    _mgUpdateSelCount();
+    var card = document.querySelector('.file-card[data-file-id="' + fid + '"]');
+    if (card) {
+      card.classList.toggle('mg-selected', !!_selectedIds[fid]);
+      var chk = card.querySelector('.fc-sel-check');
+      if (chk) {
+        chk.classList.toggle('checked', !!_selectedIds[fid]);
+        chk.innerHTML = _selectedIds[fid] ? '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+      }
+    }
+  }
+
+  function _mgUpdateSelCount() {
+    var n  = Object.keys(_selectedIds).length;
+    var el = document.getElementById('manageSelCount');
+    if (el) el.textContent = n + ' selected';
+    var del = document.getElementById('manageDelSelBtn');
+    if (del) del.style.display = (n > 0 && _selectMode) ? '' : 'none';
+  }
+
+  function _mgUpdateNote() {
+    var note = document.getElementById('manageNote');
+    if (!note) return;
+    note.textContent = (_manageMode && currentSort !== 'artist') ? 'Switch to Artist order to rearrange files.' : '';
+  }
+
+  function toggleFileMenu(e, fid, idx, len) {
+    e.stopPropagation();
+    var menu = document.getElementById('globalFcMenu');
+    if (_openMenuFid === fid) { closeFcMenu(); return; }
+    closeFcMenu();
+    _openMenuFid = fid;
+    var canUp   = currentSort === 'artist' && idx > 0;
+    var canDown = currentSort === 'artist' && idx < len - 1;
+    document.getElementById('fcmiRename').onclick = function() { closeFcMenu(); mgRenameFile(fid); };
+    var up = document.getElementById('fcmiUp');
+    up.className = 'fc-menu-item' + (canUp ? '' : ' fc-mi-dis');
+    up.onclick   = canUp   ? function() { closeFcMenu(); mgMoveFile(fid, 'up');   } : null;
+    var dn = document.getElementById('fcmiDown');
+    dn.className = 'fc-menu-item' + (canDown ? '' : ' fc-mi-dis');
+    dn.onclick   = canDown ? function() { closeFcMenu(); mgMoveFile(fid, 'down'); } : null;
+    document.getElementById('fcmiDelete').onclick = function() { closeFcMenu(); confirmDeleteFile(fid); };
+    var r = e.currentTarget.getBoundingClientRect();
+    menu.style.top   = (r.bottom + window.scrollY + 4) + 'px';
+    menu.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+    menu.style.left  = 'auto';
+    menu.style.display = 'block';
+  }
+
+  function closeFcMenu() {
+    _openMenuFid = null;
+    var menu = document.getElementById('globalFcMenu');
+    if (menu) menu.style.display = 'none';
+  }
+
+  function mgRenameFile(fid) {
+    var files = filteredFiles.length ? filteredFiles : allFiles;
+    var file  = files.find(function(f) { return f.id === fid; });
+    if (!file) return;
+    var origName = fileName(file);
+    if (currentView === 'list') {
+      var target = document.querySelector('.file-card[data-file-id="' + fid + '"] .list-file-name');
+      if (!target) return;
+      var origHtml = target.innerHTML;
+      var inp = document.createElement('input');
+      inp.className = 'list-ren-input'; inp.value = origName;
+      var err = document.createElement('div'); err.className = 'fc-ren-err';
+      target.textContent = ''; target.appendChild(inp); target.appendChild(err);
+      inp.focus(); inp.select();
+      var committed = false;
+      function listCommit() {
+        if (committed) return; committed = true;
+        var v = inp.value.trim();
+        if (!v || v === origName) { target.innerHTML = origHtml; return; }
+        var ext = origName.includes('.') ? origName.split('.').pop() : '';
+        if (ext && !v.toLowerCase().endsWith('.' + ext.toLowerCase())) v += '.' + ext;
+        _mgCommitRename(fid, v, function(ok, msg) {
+          if (!ok) { committed = false; err.textContent = msg || 'Could not rename'; return; }
+          target.innerHTML = origHtml;
+        });
+      }
+      inp.onkeydown = function(e) { if (e.key === 'Enter') listCommit(); if (e.key === 'Escape') { target.innerHTML = origHtml; } };
+      inp.onblur = function() { setTimeout(listCommit, 100); };
+    } else {
+      var cell = document.querySelector('.file-cell[data-file-id="' + fid + '"]');
+      if (!cell) return;
+      var cap = cell.querySelector('.file-cell-caption');
+      if (!cap) return;
+      var wrap = document.createElement('div');
+      var inp2 = document.createElement('input');
+      inp2.className = 'fc-ren-input'; inp2.value = origName;
+      var err2 = document.createElement('div'); err2.className = 'fc-ren-err';
+      wrap.appendChild(inp2); wrap.appendChild(err2);
+      cap.style.display = 'none'; cap.after(wrap);
+      inp2.focus(); inp2.select();
+      var committed2 = false;
+      function gridCommit() {
+        if (committed2) return; committed2 = true;
+        var v = inp2.value.trim();
+        if (!v || v === origName) { wrap.remove(); cap.style.display = ''; return; }
+        var ext = origName.includes('.') ? origName.split('.').pop() : '';
+        if (ext && !v.toLowerCase().endsWith('.' + ext.toLowerCase())) v += '.' + ext;
+        _mgCommitRename(fid, v, function(ok, msg) {
+          if (!ok) { committed2 = false; err2.textContent = msg || 'Could not rename'; return; }
+          wrap.remove(); cap.style.display = '';
+        });
+      }
+      inp2.onkeydown = function(e) { if (e.key === 'Enter') gridCommit(); if (e.key === 'Escape') { wrap.remove(); cap.style.display = ''; } };
+      inp2.onblur = function() { setTimeout(gridCommit, 120); };
+    }
+  }
+
+  function _mgCommitRename(fid, newName, cb) {
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    fetch('https://api.dropsub.com/api/folders/' + encodeURIComponent(_folderId) + '/files/' + encodeURIComponent(fid), {
+      method: 'PATCH', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: newName })
+    })
+    .then(function(r) { return r.ok ? r.json() : r.json().then(function(d) { throw new Error(d.error || 'Error'); }); })
+    .then(function(d) {
+      var n = (d.file || d).name || newName;
+      allFiles      = allFiles.map(function(f)      { return f.id === fid ? Object.assign({}, f, { name: n }) : f; });
+      filteredFiles = filteredFiles.map(function(f) { return f.id === fid ? Object.assign({}, f, { name: n }) : f; });
+      cb(true);
+      renderGrid(filteredFiles.length ? filteredFiles : allFiles);
+    })
+    .catch(function(e) { cb(false, e.message); });
+  }
+
+  function mgMoveFile(fid, dir) {
+    var files = (filteredFiles.length ? filteredFiles : allFiles).slice();
+    var idx   = files.findIndex(function(f) { return f.id === fid; });
+    if (idx < 0) return;
+    var swap = dir === 'up' ? idx - 1 : idx + 1;
+    if (swap < 0 || swap >= files.length) return;
+    var tmp = files[idx]; files[idx] = files[swap]; files[swap] = tmp;
+    _mgApplyOrder(files);
+  }
+
+  function _mgApplyOrder(newOrder) {
+    var ids = newOrder.map(function(f) { return f.id; });
+    if (filteredFiles.length) {
+      filteredFiles = newOrder;
+      var rest = allFiles.filter(function(f) { return ids.indexOf(f.id) < 0; });
+      allFiles = newOrder.concat(rest);
+    } else {
+      allFiles = newOrder;
+    }
+    _mgScheduleOrderSave();
+    renderGrid(newOrder);
+  }
+
+  function _mgScheduleOrderSave() {
+    if (_mgOrderTimer) clearTimeout(_mgOrderTimer);
+    if (!_mgServerOrder) {
+      _mgServerOrder = (filteredFiles.length ? filteredFiles : allFiles).map(function(f) { return f.id; });
+    }
+    _mgOrderTimer = setTimeout(function() {
+      _mgOrderTimer = null;
+      _mgSaveOrder((filteredFiles.length ? filteredFiles : allFiles).map(function(f) { return f.id; }));
+    }, 600);
+  }
+
+  function _mgSaveOrder(ids) {
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    _mgShowStatus('Saving...');
+    fetch('https://api.dropsub.com/api/folders/' + encodeURIComponent(_folderId) + '/files/order', {
+      method: 'PUT', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file_ids: ids })
+    })
+    .then(function(r) { if (!r.ok) throw new Error(); _mgShowStatus('Saved'); _mgServerOrder = null; })
+    .catch(function() {
+      _mgShowStatus('Could not save order. Retry.');
+      if (_mgServerOrder) {
+        var prev = _mgServerOrder.slice(); _mgServerOrder = null;
+        var map = {}; allFiles.forEach(function(f) { map[f.id] = f; });
+        var restored = prev.map(function(id) { return map[id]; }).filter(Boolean);
+        if (filteredFiles.length) {
+          filteredFiles = filteredFiles.slice().sort(function(a,b) { return prev.indexOf(a.id) - prev.indexOf(b.id); });
+          allFiles = restored;
+        } else { allFiles = restored; }
+        renderGrid(filteredFiles.length ? filteredFiles : allFiles);
+      }
+    });
+  }
+
+  function _mgShowStatus(msg) {
+    var el = document.getElementById('manageStatus');
+    if (!el) return;
+    el.textContent = msg;
+    if (msg === 'Saved') setTimeout(function() { if (el.textContent === 'Saved') el.textContent = ''; }, 2500);
+  }
+
+  function confirmDeleteFile(fid) {
+    document.getElementById('delConfirmTitle').textContent = 'Delete this file?';
+    document.getElementById('delConfirmBody').textContent  = 'Fans will lose access right away. This cannot be undone.';
+    document.getElementById('delConfirmOkBtn').textContent = 'Delete file';
+    _delConfirmCb = function() { _mgDoDelete([fid]); };
+    document.getElementById('delConfirmOverlay').classList.add('open');
+  }
+
+  function confirmDeleteSelected() {
+    var ids = Object.keys(_selectedIds);
+    if (!ids.length) return;
+    var n = ids.length;
+    document.getElementById('delConfirmTitle').textContent = 'Delete ' + n + ' file' + (n !== 1 ? 's' : '') + '?';
+    document.getElementById('delConfirmBody').textContent  = 'Fans will lose access right away. This cannot be undone.';
+    document.getElementById('delConfirmOkBtn').textContent = 'Delete ' + n + ' file' + (n !== 1 ? 's' : '');
+    _delConfirmCb = function() { _mgDoDeleteBulk(ids.slice()); };
+    document.getElementById('delConfirmOverlay').classList.add('open');
+  }
+
+  function closeDelConfirm() {
+    document.getElementById('delConfirmOverlay').classList.remove('open');
+    _delConfirmCb = null;
+  }
+
+  function _mgDoDeleteBulk(ids) { _mgShowStatus('Deleting...'); _mgDoDelete(ids); }
+
+  function _mgDoDelete(ids) {
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    var failed = [], pending = ids.length;
+    ids.forEach(function(fid) {
+      fetch('https://api.dropsub.com/api/folders/' + encodeURIComponent(_folderId) + '/files/' + encodeURIComponent(fid), {
+        method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(function(r) { if (!r.ok) throw new Error(); })
+      .then(function() {
+        allFiles      = allFiles.filter(function(f)      { return f.id !== fid; });
+        filteredFiles = filteredFiles.filter(function(f) { return f.id !== fid; });
+        delete _selectedIds[fid];
+      })
+      .catch(function() { failed.push(fid); })
+      .finally(function() {
+        pending--;
+        if (pending > 0) return;
+        populateCounts(allFiles);
+        _mgUpdateSelCount();
+        if (allFiles.length === 0) { showState('stateEmpty'); return; }
+        renderGrid(filteredFiles.length ? filteredFiles : allFiles);
+        if (failed.length) _mgShowStatus(failed.length + ' file(s) could not be deleted.');
+        else _mgShowStatus('');
+      });
+    });
+  }
+
+  function _mgDragStart(e) {
+    if (currentSort !== 'artist' || !_manageMode) { e.preventDefault(); return; }
+    _mgDragSrc = parseInt(this.dataset.mgIdx);
+    e.dataTransfer.effectAllowed = 'move';
+    this.classList.add('fc-drag-src');
+  }
+
+  function _mgDragOver(e) {
+    if (_mgDragSrc < 0) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    var isList = currentView === 'list';
+    var cell = this.closest('.file-cell');
+    if (!cell) return;
+    document.querySelectorAll('.fc-drop-before,.fc-drop-after').forEach(function(el) { el.classList.remove('fc-drop-before','fc-drop-after'); });
+    var r = this.getBoundingClientRect();
+    var mid = isList ? r.top + r.height / 2 : r.left + r.width / 2;
+    var pos = isList ? e.clientY : e.clientX;
+    cell.classList.add(pos < mid ? 'fc-drop-before' : 'fc-drop-after');
+  }
+
+  function _mgDragLeave(e) {
+    if (!this.contains(e.relatedTarget)) {
+      var cell = this.closest('.file-cell');
+      if (cell) cell.classList.remove('fc-drop-before','fc-drop-after');
+    }
+  }
+
+  function _mgDrop(e) {
+    e.preventDefault();
+    var destIdx = parseInt(this.dataset.mgIdx);
+    if (_mgDragSrc < 0 || isNaN(destIdx) || destIdx === _mgDragSrc) { _mgDragEnd.call(this); return; }
+    var cell   = this.closest('.file-cell');
+    var before = cell && cell.classList.contains('fc-drop-before');
+    var files  = (filteredFiles.length ? filteredFiles : allFiles).slice();
+    var item   = files.splice(_mgDragSrc, 1)[0];
+    var ni     = destIdx > _mgDragSrc ? destIdx - (before ? 1 : 0) : destIdx + (before ? 0 : 1);
+    files.splice(Math.max(0, Math.min(ni, files.length)), 0, item);
+    document.querySelectorAll('.fc-drop-before,.fc-drop-after').forEach(function(el) { el.classList.remove('fc-drop-before','fc-drop-after'); });
+    _mgApplyOrder(files);
+  }
+
+  function _mgDragEnd() {
+    _mgDragSrc = -1;
+    this.classList.remove('fc-drag-src');
+    document.querySelectorAll('.fc-drop-before,.fc-drop-after').forEach(function(el) { el.classList.remove('fc-drop-before','fc-drop-after'); });
   }
 
   function setView(view) {
@@ -1440,6 +1891,8 @@
           fetchCollabModerators(folderId).then(function(mods) {
             if (mods.some(function(m) { return m.id === _myUserId; })) {
               _canModerate = true;
+              document.getElementById('manageModeBtn').style.display = '';
+              _mgCheckUrl();
               renderGrid(filteredFiles.length ? filteredFiles : allFiles);
             }
           });
@@ -1618,6 +2071,7 @@
 
   // ── Keyboard nav ─────────────────────────────────────────────
   document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && _openMenuFid) { closeFcMenu(); return; }
     if (!document.getElementById('lightbox').classList.contains('open')) return;
     if (e.key === 'Escape')     closeLightbox();
     if (e.key === 'ArrowLeft')  lbNav(-1);
@@ -1950,5 +2404,22 @@
   });
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<div class="del-confirm-overlay" id="delConfirmOverlay" onclick="if(event.target===this)closeDelConfirm()">
+  <div class="del-confirm-modal">
+    <div class="del-confirm-title" id="delConfirmTitle">Delete this file?</div>
+    <div class="del-confirm-body" id="delConfirmBody">Fans will lose access right away. This cannot be undone.</div>
+    <div class="del-confirm-btns">
+      <button class="del-cancel-btn" onclick="closeDelConfirm()">Cancel</button>
+      <button class="del-ok-btn" id="delConfirmOkBtn" onclick="if(_delConfirmCb){_delConfirmCb();closeDelConfirm();}">Delete file</button>
+    </div>
+  </div>
+</div>
+<div class="fc-menu" id="globalFcMenu" style="display:none">
+  <div class="fc-menu-item" id="fcmiRename">Rename</div>
+  <div class="fc-menu-item" id="fcmiUp">Move up</div>
+  <div class="fc-menu-item" id="fcmiDown">Move down</div>
+  <hr class="fc-sep"/>
+  <div class="fc-menu-item fc-mi-danger" id="fcmiDelete">Delete</div>
+</div>
 </body>
 </html>
