@@ -444,6 +444,7 @@
   </div>
 </div>
 
+<script src="dropsub-session.js?v=20261230a"></script>
 <script src="dropsub-supabase-config.js"></script>
 <script>
   const GOOGLE_ENABLED = true;
@@ -586,12 +587,8 @@
       .then(function({ ok, data }) {
         btn.classList.remove('loading');
         if (ok) {
-          const storage = document.getElementById('rememberMe').checked ? localStorage : sessionStorage;
-          storage.setItem('access_token', data.access_token);
-          storage.setItem('user', JSON.stringify(data.user));
-          if (data.refresh_token) storage.setItem('refresh_token', data.refresh_token);
-          if (data.expires_at)    storage.setItem('expires_at',    String(data.expires_at));
-          storage.setItem('ds_profile', JSON.stringify(data.user));
+          var remember = document.getElementById('rememberMe').checked;
+          DropSubSession.save(data, remember);
           var role = data.user && data.user.role;
           window.location.href = role !== 'fan' ? 'dropsub-artist-dashboard.html' : 'dropsub-fan-dashboard.html';
         } else {

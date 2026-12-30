@@ -237,6 +237,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+<script src="dropsub-session.js?v=20261230a"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -527,9 +528,7 @@
   });
 
   function signOut() {
-    localStorage.removeItem('access_token');
-    sessionStorage.removeItem('access_token');
-    sessionStorage.removeItem('ds_profile');
+    DropSubSession.clear();
     window.location.replace('dropsub-login.html');
   }
 
@@ -761,8 +760,7 @@
     })
     .then(function(r) {
       if (r.status === 401) {
-        localStorage.removeItem('access_token');
-        sessionStorage.removeItem('access_token');
+        DropSubSession.clear();
         window.location.replace('dropsub-login.html');
         return null;
       }

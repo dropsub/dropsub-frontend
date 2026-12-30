@@ -149,9 +149,10 @@
 
 </div>
 
+<script src="dropsub-session.js?v=20261230a"></script>
 <script>
   function getAuthToken() {
-    return localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    return DropSubSession.getToken();
   }
 
   function showState(id) {
@@ -188,8 +189,7 @@
     fetch(url, { headers: { 'Authorization': 'Bearer ' + token } })
       .then(function(res) {
         if (res.status === 401) {
-          localStorage.removeItem('access_token');
-          sessionStorage.removeItem('access_token');
+          DropSubSession.clear();
           window.location.replace('dropsub-login.html');
           return null;
         }

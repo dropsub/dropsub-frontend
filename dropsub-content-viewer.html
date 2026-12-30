@@ -732,6 +732,7 @@
     .file-grid.list-mode .card-actions { position:static; flex-shrink:0; order:10; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="dropsub-session.js?v=20261230a"></script>
   <script src="dropsub-auth.js"></script>
   <script src="dropsub-notifications.js"></script>
   <script src="dropsub-rights.js?v=20261229b"></script>
@@ -1815,8 +1816,7 @@
     })
       .then(function(res) {
         if (res.status === 401) {
-          localStorage.removeItem('access_token');
-          sessionStorage.removeItem('access_token');
+          DropSubSession.clear();
           window.location.replace('dropsub-login.html');
           return null;
         }

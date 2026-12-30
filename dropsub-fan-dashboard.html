@@ -738,6 +738,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+<script src="dropsub-session.js?v=20261230a"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -773,7 +774,7 @@
         </div>
         <div class="user-dropdown-item" onclick="window.location.href='dropsub-account-settings.html'; closeUserMenu()"><span class="dd-icon"><i data-lucide="settings"></i></span>Settings</div>
         <div class="user-dropdown-divider"></div>
-        <div class="user-dropdown-item signout" onclick="window.location.href='dropsub-login.html'"><span class="dd-icon"><i data-lucide="log-out"></i></span>Sign out</div>
+        <div class="user-dropdown-item signout" onclick="DropSubSession.clear();window.location.replace('dropsub-login.html')"><span class="dd-icon"><i data-lucide="log-out"></i></span>Sign out</div>
       </div>
     </div>
   </div>
@@ -1486,8 +1487,7 @@
     })
       .then(function(res) {
         if (res.status === 401) {
-          localStorage.removeItem('access_token');
-          sessionStorage.removeItem('access_token');
+          DropSubSession.clear();
           window.location.replace('dropsub-login.html');
           return null;
         }

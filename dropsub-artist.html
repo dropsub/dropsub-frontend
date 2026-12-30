@@ -184,6 +184,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+<script src="dropsub-session.js?v=20261230a"></script>
 <script src="dropsub-auth.js"></script>
 
 <!-- ── TOP NAV ────────────────────────────────────────────── -->
@@ -311,9 +312,7 @@
     if (dd && !e.target.closest('.user-menu-wrap')) dd.classList.remove('open');
   });
   function signOut() {
-    localStorage.removeItem('access_token');
-    sessionStorage.removeItem('access_token');
-    sessionStorage.removeItem('ds_profile');
+    DropSubSession.clear();
     window.location.replace('dropsub-login.html');
   }
 

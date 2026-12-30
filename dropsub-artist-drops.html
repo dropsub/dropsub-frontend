@@ -374,6 +374,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+<script src="dropsub-session.js?v=20261230a"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -756,6 +757,11 @@
     document.getElementById('dropsMobOverlay').classList.remove('open');
   }
 
+  function signOut() {
+    DropSubSession.clear();
+    window.location.replace('dropsub-login.html');
+  }
+
   // ── User profile + role guard ─────────────────────────────────
   function fetchUserProfile() {
     var cached = sessionStorage.getItem('ds_profile');
@@ -765,7 +771,7 @@
     })
       .then(function(res) {
         if (res.status === 401) {
-          localStorage.removeItem('access_token'); sessionStorage.removeItem('access_token');
+          DropSubSession.clear();
           window.location.replace('dropsub-login.html'); return null;
         }
         return res.json();
@@ -1357,7 +1363,7 @@
     var name = (document.getElementById('newFolderName') || {}).value || '';
     name = name.trim(); if (!name) { showToast('Enter a folder name'); return; }
     var desc = (document.getElementById('newFolderDesc') || {}).value || '';
-    var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    var tok  = DropSubSession.getToken();
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
       body: JSON.stringify({ name: name, description: desc, access_type: _createTier, allow_downloads: document.getElementById('newFolderAllowDownloads').checked })
@@ -1394,7 +1400,7 @@
     var name = (document.getElementById('editFolderName') || {}).value || '';
     name = name.trim(); if (!name) { showToast('Enter a name'); return; }
     var desc = (document.getElementById('editFolderDesc') || {}).value || '';
-    var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    var tok  = DropSubSession.getToken();
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
       body: JSON.stringify({ name: name, description: desc, access_type: _editTier, allow_downloads: (document.getElementById('editFolderAllowDownloads') || {}).checked || false })
@@ -1443,7 +1449,7 @@
   }
   function removeModerator(modId) {
     var f = _currentFolders[_modFolderIdx]; if (!f) return;
-    var tok = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
+    var tok = DropSubSession.getToken();
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id + '/moderators/' + modId, {
       method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok }
     }).then(function(r) { if (!r.ok) throw new Error(); }).then(function() {

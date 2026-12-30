@@ -14,7 +14,9 @@
   }
 
   function _clearAll() {
-    ['access_token', 'refresh_token', 'expires_at', 'user', 'ds_profile'].forEach(function (k) {
+    if (window.DropSubSession) { DropSubSession.clear(); return; }
+    ['access_token', 'refresh_token', 'expires_at', 'user', 'ds_profile',
+     'dropsub_token', 'ds_oauth_intent', 'ds_shell_v1'].forEach(function (k) {
       localStorage.removeItem(k);
       sessionStorage.removeItem(k);
     });

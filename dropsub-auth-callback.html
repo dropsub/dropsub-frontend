@@ -183,6 +183,7 @@
   </div>
 </div>
 
+<script src="dropsub-session.js?v=20261230a"></script>
 <script>
   var API = 'https://api.dropsub.com';
   var _accessToken = null;
@@ -278,14 +279,13 @@
 
       var user = result.data.user;
 
-      // Store session
-      localStorage.setItem('access_token', accessToken);
-      if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
-      if (expiresAt)    localStorage.setItem('expires_at', String(expiresAt));
-      localStorage.setItem('user', JSON.stringify({ id: user.id, email: user.email }));
-      localStorage.setItem('ds_profile', JSON.stringify(user));
-
-      localStorage.removeItem('ds_oauth_intent');
+      // Store session (clear any stale session first; OAuth always persists)
+      DropSubSession.save({
+        access_token:  accessToken,
+        refresh_token: refreshToken || null,
+        expires_at:    expiresAt    || null,
+        user:          user
+      }, true);
 
       // Show username step if missing
       if (!user.username) {
@@ -349,7 +349,9 @@
         return;
       }
       var updated = result.data.profile;
-      localStorage.setItem('ds_profile', JSON.stringify(updated));
+      var _store = localStorage.getItem('access_token') ? localStorage : sessionStorage;
+      _store.setItem('ds_profile', JSON.stringify(updated));
+      _store.setItem('user', JSON.stringify(updated));
       routeByRole(updated.role);
     })
     .catch(function(err) {
