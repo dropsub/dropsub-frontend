@@ -689,8 +689,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="dropsub-auth.js"></script>
   <script src="dropsub-notifications.js"></script>
-  <script src="dropsub-rights.js"></script>
-  <script src="dropsub-upload.js"></script>
+  <script src="dropsub-rights.js?v=20261229b"></script>
+  <script src="dropsub-upload.js?v=20261229b"></script>
 </head>
 <body>
 <script>
@@ -979,7 +979,7 @@
 
   // ── Collab rights instance ───────────────────────
   var _collabRights = DropSubRights.create();
-  _collabRights.mount(document.getElementById('cuRightsWrap'));
+  _collabRights.mount(document.getElementById('cuRightsWrap'), { type: 'collab' });
   _collabRights.onChange(function (ok) {
     var btn = document.getElementById('cuSubmitBtn');
     if (!btn) return;
@@ -1767,6 +1767,7 @@
     _collabFiles = [];
     var cuDtl = document.getElementById('cuDetail');
     if (cuDtl) { cuDtl.style.display = 'none'; cuDtl.textContent = ''; }
+    _collabRights.reset();
   }
 
   function addCollabFiles(fileList) {
@@ -1845,7 +1846,7 @@
         label.textContent = fe.error || 'Upload failed';
         label.style.color = '#B91C1C';
         btn.disabled = false;
-        var dtxt = _collabDetail(fe.stage || '', fe.status || '', ec);
+        var dtxt = DropSubUpload.describeError(fe);
         if (detail && dtxt) { detail.textContent = dtxt; detail.style.display = ''; }
         if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
           _collabRights.handleBackendError(ec);
@@ -1856,7 +1857,7 @@
       label.textContent = err.message || 'Upload failed';
       label.style.color = '#B91C1C';
       btn.disabled = false;
-      var dtxt = _collabDetail(err.stage || '', err.status || '', ec);
+      var dtxt = DropSubUpload.describeError(err);
       if (detail && dtxt) { detail.textContent = dtxt; detail.style.display = ''; }
       if (ec === 'RIGHTS_CONFIRMATION_REQUIRED' || ec === 'ATTESTATION_VERSION_MISMATCH') {
         _collabRights.handleBackendError(ec);

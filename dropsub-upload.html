@@ -260,8 +260,8 @@
     #errorMsg.show { display: block; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="dropsub-rights.js"></script>
-  <script src="dropsub-upload.js"></script>
+  <script src="dropsub-rights.js?v=20261229b"></script>
+  <script src="dropsub-upload.js?v=20261229b"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -336,9 +336,10 @@
 
 </div>
 <script>
-  var _uploadToken = null;
-  var _files       = [];
-  var _rights      = null;
+  var _uploadToken        = null;
+  var _files              = [];
+  var _rights             = null;
+  var _hasFolderDropdown  = false;
 
   function init() {
     var params = new URLSearchParams(window.location.search);
@@ -363,9 +364,39 @@
         document.getElementById('artistBadge').style.display = 'flex';
       }
       var folderInfoEl = document.getElementById('folderInfo');
-      if (folderInfoEl) {
-        folderInfoEl.textContent = 'Uploading to the folder chosen on the dashboard';
-        folderInfoEl.style.display = '';
+      if (data.folders && data.folders.length > 0) {
+        _hasFolderDropdown = true;
+        var wrap = document.createElement('div');
+        wrap.style.marginTop = '14px';
+        var lbl = document.createElement('label');
+        lbl.className = 'field-label';
+        lbl.setAttribute('for', 'folderSelect');
+        lbl.textContent = 'Upload to folder';
+        var sel = document.createElement('select');
+        sel.id = 'folderSelect';
+        var opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = 'Choose a folder';
+        sel.appendChild(opt0);
+        data.folders.forEach(function(f) {
+          var opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = f.name;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', function() { updateUploadBtn(); });
+        wrap.appendChild(lbl);
+        wrap.appendChild(sel);
+        if (folderInfoEl) {
+          folderInfoEl.parentNode.insertBefore(wrap, folderInfoEl);
+          folderInfoEl.style.display = 'none';
+        }
+      } else {
+        _hasFolderDropdown = false;
+        if (folderInfoEl) {
+          folderInfoEl.textContent = 'Uploading to the folder chosen on the dashboard';
+          folderInfoEl.style.display = '';
+        }
       }
       _rights.mountWithData(document.getElementById('rightsWrap'), data.attestation || {});
     })
@@ -379,7 +410,11 @@
 
   function updateUploadBtn() {
     var btn = document.getElementById('uploadBtn');
-    if (btn) btn.disabled = !(_files.length > 0 && _rights && _rights.isConfirmed());
+    var folderOk = !_hasFolderDropdown || (function() {
+      var sel = document.getElementById('folderSelect');
+      return sel && sel.value !== '';
+    })();
+    if (btn) btn.disabled = !(_files.length > 0 && _rights && _rights.isConfirmed() && folderOk);
   }
 
   var dropZone = document.getElementById('dropZone');
@@ -463,6 +498,13 @@
     var rightsPayload = _rights.getPayload();
     if (!rightsPayload) { _rights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED'); return; }
 
+    var folderId = null;
+    if (_hasFolderDropdown) {
+      var sel = document.getElementById('folderSelect');
+      folderId = sel ? sel.value : null;
+      if (!folderId) { showError('Please choose a folder before uploading.', ''); return; }
+    }
+
     var btn = document.getElementById('uploadBtn');
     btn.disabled = true;
     var progressWrap = document.getElementById('progressWrap');
@@ -470,6 +512,7 @@
     setProgress(0, 'Uploading…');
 
     DropSubUpload.uploadBatch(_files.slice(), {
+      folderId:      folderId,
       rightsPayload: rightsPayload,
       mode:          'mobile',
       mobileToken:   _uploadToken,
@@ -493,7 +536,7 @@
           _rights.handleBackendError(ec);
           showError('Please confirm the upload agreement and try again.', '');
         } else {
-          showError(fe.error || 'Upload failed. Please try again.', buildDetail(fe.stage || '', fe.status || '', ec));
+          showError(fe.error || 'Upload failed. Please try again.', DropSubUpload.describeError(fe));
         }
       }
     }).catch(function(err) {
@@ -504,7 +547,7 @@
         _rights.handleBackendError(ec);
         showError('Please confirm the upload agreement and try again.', '');
       } else {
-        showError(err.message || 'Upload failed. Please try again.', buildDetail(err.stage || '', err.status || '', ec));
+        showError(err.message || 'Upload failed. Please try again.', DropSubUpload.describeError(err));
       }
     });
   }

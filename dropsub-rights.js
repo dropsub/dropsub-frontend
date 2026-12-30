@@ -40,6 +40,7 @@
     this._version    = null;
     this._batchId    = crypto.randomUUID();
     this._loadError  = false;
+    this._type       = '';
     this._checkbox   = null;
     this._textEl     = null;
     this._boxEl      = null;
@@ -48,7 +49,9 @@
     this._callbacks  = [];
   }
 
-  RightsInstance.prototype.mount = function (containerEl) {
+  RightsInstance.prototype.mount = function (containerEl, opts) {
+    opts = opts || {};
+    this._type      = opts.type || '';
     this._batchId   = crypto.randomUUID();
     this._version   = null;
     this._loadError = false;
@@ -178,7 +181,8 @@
     if (this._boxEl)     this._boxEl.style.display = '';
     if (this._loadErrEl) this._loadErrEl.style.display = 'none';
 
-    fetch(API_BASE + '/api/rights-attestation')
+    var url = API_BASE + '/api/rights-attestation' + (this._type === 'collab' ? '?type=collab' : '');
+    fetch(url)
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (data) {
         self._version = data.version;

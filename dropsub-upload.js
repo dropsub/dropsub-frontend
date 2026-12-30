@@ -83,6 +83,7 @@
       size:         file.size
     };
     if (mode === 'artist') presignBody.folder_id = folderId || undefined;
+    if (mode === 'mobile' && folderId) presignBody.folder_id = folderId;
     if (rightsPayload) {
       presignBody.rights_confirmed      = rightsPayload.rights_confirmed;
       presignBody.attestation_version   = rightsPayload.attestation_version;
@@ -142,6 +143,7 @@
       var completeBody = { key: key, original_name: file.name };
       if (rightsPayload && rightsPayload.batch_id) completeBody.batch_id = rightsPayload.batch_id;
       if (mode === 'artist') completeBody.folder_id = folderId || undefined;
+      if (mode === 'mobile' && folderId) completeBody.folder_id = folderId;
       return apiPost(completePath, completeBody, skipAuth).catch(function (err) {
         err.stage = 'complete';
         console.error('[dropsub-upload]', 'complete', err.status || 'network', err.responseText || err.message);
@@ -213,5 +215,19 @@
     });
   }
 
-  global.DropSubUpload = { uploadFile: uploadFile, uploadBatch: uploadBatch };
+  function describeError(err) {
+    var stages = { presign: 'step 1 of 3 (presign)', storage: 'step 2 of 3 (storage)', complete: 'step 3 of 3 (complete)' };
+    var step = stages[err && err.stage];
+    if (!step) return '';
+    var base;
+    if (err.code === 'S3_NETWORK' || err.status === 'network') {
+      base = 'Details: step 2 of 3 (storage), network error.';
+    } else {
+      base = 'Details: ' + step + (err.status ? ', status ' + err.status : '') + '.';
+    }
+    if (err.body && err.body.pg) base += ' Database code ' + err.body.pg + '.';
+    return base;
+  }
+
+  global.DropSubUpload = { uploadFile: uploadFile, uploadBatch: uploadBatch, describeError: describeError };
 })(window);
