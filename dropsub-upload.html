@@ -215,15 +215,21 @@
     .success-sub { font-size: .83rem; color: #5A5651; line-height: 1.6; }
     .upload-more-btn {
       margin-top: 20px;
-      background: #2B2B2B;
-      border: 1px solid #DFDDDA;
-      color: var(--text-main);
+      width: 100%;
+      padding: 14px;
+      background: #0E0E0E;
+      border: none;
+      color: #FFFFFF;
       border-radius: 10px;
-      padding: 11px 24px;
-      font-size: .88rem;
-      font-weight: 600;
+      font-size: .95rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background .15s, transform .1s;
+      letter-spacing: .02em;
     }
+    .upload-more-btn:hover { background: #2B2B2B; }
+    .upload-more-btn:active { transform: scale(.98); }
+    .upload-more-btn:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
     .error-card {
       text-align: center;
       padding: 32px 20px;
