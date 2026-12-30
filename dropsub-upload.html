@@ -412,7 +412,7 @@
         sel.appendChild(optCreate);
         sel.addEventListener('change', function() {
           var cw = document.getElementById('folderCreateWrap');
-          if (cw) cw.style.display = sel.value === '__create__' ? '' : 'none';
+          if (cw) cw.style.display = sel.value === '__create__' ? 'block' : 'none';
           updateUploadBtn();
         });
         var createWrap = document.createElement('div');
