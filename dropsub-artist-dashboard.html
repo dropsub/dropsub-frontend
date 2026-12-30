@@ -640,6 +640,48 @@
     .cover-change-btn:hover { background: #DFDDDA; }
     .folder-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid #DFDDDA; display:block; }
 
+    /* ── FILE MANAGER IN EDIT MODAL ─────────────── */
+    .ef-file-list { display:flex; flex-direction:column; gap:4px; min-height:20px; }
+    .ef-file-row {
+      display:flex; align-items:center; gap:7px;
+      background:#F0EEE9; border:1px solid #C9C6C0; border-radius:8px;
+      padding:5px 7px; user-select:none; transition:opacity .15s;
+    }
+    .ef-file-row.ef-dragging { opacity:.35; }
+    .ef-file-row.ef-drag-over { border-color:#0E0E0E; box-shadow:0 0 0 1px #0E0E0E; }
+    .ef-drag-handle { cursor:grab; color:#C9C6C0; flex-shrink:0; display:flex; align-items:center; padding:2px; }
+    .ef-drag-handle:active { cursor:grabbing; }
+    .ef-thumb {
+      width:32px; height:32px; border-radius:5px; flex-shrink:0;
+      background:#DFDDDA; border:1px solid #C9C6C0;
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+    }
+    .ef-thumb img { width:32px; height:32px; object-fit:cover; display:block; }
+    .ef-name-wrap { flex:1; min-width:0; }
+    .ef-name { font-size:.78rem; font-weight:600; color:#0E0E0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ef-name-input {
+      width:100%; font-size:.78rem; font-family:inherit; font-weight:600;
+      border:1.5px solid #C9C6C0; border-radius:5px; padding:2px 6px;
+      background:#fff; color:#0E0E0E; box-sizing:border-box;
+    }
+    .ef-name-input:focus { outline:2px solid #0E0E0E; outline-offset:2px; border-color:#0E0E0E; }
+    .ef-name-err { font-size:.68rem; color:#B91C1C; margin-top:2px; }
+    .ef-controls { display:flex; align-items:center; gap:2px; flex-shrink:0; }
+    .ef-btn {
+      background:none; border:none; cursor:pointer; padding:4px 5px; border-radius:4px;
+      color:#5A5651; display:flex; align-items:center; justify-content:center;
+      font-family:inherit; font-size:.7rem; font-weight:700; line-height:1;
+      transition:color .12s, background .12s; flex-shrink:0;
+    }
+    .ef-btn:hover { color:#0E0E0E; background:rgba(14,14,14,.07); }
+    .ef-btn.ef-danger:hover { color:#B91C1C; background:rgba(185,28,28,.08); }
+    .ef-btn:focus-visible { outline:2px solid #0E0E0E; outline-offset:2px; }
+    .ef-btn:disabled { opacity:.35; cursor:default; }
+    .ef-order-status { font-size:.7rem; min-height:1.1em; }
+    .ef-order-ok { color:#50C878; }
+    .ef-order-err { color:#B91C1C; cursor:pointer; }
+    .ef-loading-msg { font-size:.78rem; color:#5A5651; padding:8px 2px; }
+
     /* ── QR MODAL ─────────────────────────────── */
     .qr-modal-overlay {
       display: none; position: fixed; inset: 0; z-index: 300;
@@ -1545,6 +1587,11 @@
           </div>
           <button type="button" class="cover-change-btn" onclick="openCoverUploaderFromEdit()">Change cover</button>
         </div>
+        <div class="mfield" id="efFilesField">
+          <label>FILES IN THIS FOLDER</label>
+          <div id="efFileList" class="ef-file-list"><div class="ef-loading-msg">Loading files&#8230;</div></div>
+          <div id="efOrderStatus" class="ef-order-status"></div>
+        </div>
         <div class="mfield">
           <label>ADD FILES</label>
           <div style="font-size:.75rem;color:#5A5651;margin-bottom:8px;">Add more files to this folder</div>
@@ -2233,13 +2280,256 @@
     updateCoverPreview(_editCoverUrl);
     _editRights.reset();
     document.getElementById('editFolderModal').classList.add('open');
+    loadEditFolderFiles(f.id);
   }
   function closeEditModal() {
     document.getElementById('editFolderModal').classList.remove('open');
     _editFolderIdx = -1;
     ['editAddPhoto','editAddVideo','editAddAudio'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
     document.getElementById('editAddFilesStatus').style.display = 'none';
+    clearTimeout(_efOrderTimer);
+    _editFilesList = [];
+    var efL = document.getElementById('efFileList');
+    if (efL) efL.innerHTML = '<div class="ef-loading-msg">Loading files…</div>';
+    var efS = document.getElementById('efOrderStatus');
+    if (efS) { efS.textContent = ''; efS.className = 'ef-order-status'; }
   }
+
+  // ── File manager in edit modal ────────────────
+  var _editFilesList = [];
+  var _efOrderTimer  = null;
+  var _efDragSrcIdx  = -1;
+  var _efServerOrder = null;
+  var EF_DRAG  = '<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true"><circle cx="2" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="2" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>';
+  var EF_UP    = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+  var EF_DOWN  = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  var EF_TRASH = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  var EF_MUSIC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#5A5651"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  var EF_VIDEO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#5A5651"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>';
+  var EF_FILE  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#5A5651"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>';
+
+  function _efTypeIcon(file) {
+    var t = file.file_type || '', m = file.mime_type || '';
+    if (t === 'audio' || m.indexOf('audio') === 0) return EF_MUSIC;
+    if (t === 'video' || m.indexOf('video') === 0) return EF_VIDEO;
+    return EF_FILE;
+  }
+
+  function loadEditFolderFiles(folderId) {
+    _editFilesList = []; _efServerOrder = null;
+    clearTimeout(_efOrderTimer);
+    var list = document.getElementById('efFileList');
+    var status = document.getElementById('efOrderStatus');
+    if (!list) return;
+    list.innerHTML = '<div class="ef-loading-msg">Loading files…</div>';
+    if (status) { status.textContent = ''; status.className = 'ef-order-status'; }
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    fetch('https://api.dropsub.com/api/folders/' + folderId + '/files', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(data) {
+      _editFilesList = (data.folder && data.folder.files) || [];
+      _efServerOrder = _editFilesList.slice();
+      renderEditFilesList();
+    })
+    .catch(function() {
+      if (list) list.innerHTML = '<div class="ef-loading-msg" style="color:#B91C1C;">Could not load files.</div>';
+    });
+  }
+
+  function renderEditFilesList() {
+    var list = document.getElementById('efFileList');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!_editFilesList.length) {
+      list.innerHTML = '<div class="ef-loading-msg">No files in this folder yet.</div>';
+      return;
+    }
+    _editFilesList.forEach(function(file, idx) {
+      var isFirst = (idx === 0), isLast = (idx === _editFilesList.length - 1);
+      var row = document.createElement('div');
+      row.className = 'ef-file-row';
+      row.draggable = true;
+      row.dataset.fileid = file.id;
+      row.dataset.idx = String(idx);
+      row.innerHTML =
+        '<div class="ef-drag-handle">' + EF_DRAG + '</div>' +
+        '<div class="ef-thumb"></div>' +
+        '<div class="ef-name-wrap">' +
+          '<div class="ef-name"></div>' +
+          '<input class="ef-name-input" type="text" aria-label="Rename file" style="display:none">' +
+          '<div class="ef-name-err"></div>' +
+        '</div>' +
+        '<div class="ef-controls">' +
+          '<button type="button" class="ef-btn ef-ren-btn">Rename</button>' +
+          '<button type="button" class="ef-btn ef-sav-btn" style="display:none">Save</button>' +
+          '<button type="button" class="ef-btn ef-can-btn" style="display:none">Cancel</button>' +
+          '<button type="button" class="ef-btn" aria-label="Move up"' + (isFirst ? ' disabled' : '') + '>' + EF_UP + '</button>' +
+          '<button type="button" class="ef-btn" aria-label="Move down"' + (isLast ? ' disabled' : '') + '>' + EF_DOWN + '</button>' +
+          '<button type="button" class="ef-btn ef-danger" aria-label="Delete file">' + EF_TRASH + '</button>' +
+        '</div>';
+      row.querySelector('.ef-name').textContent = file.name;
+      row.querySelector('.ef-name-input').value = file.name;
+      var thumb = row.querySelector('.ef-thumb');
+      if (file.thumbnail_url) {
+        var img = document.createElement('img');
+        img.src = file.thumbnail_url; img.alt = '';
+        img.onerror = function() { thumb.innerHTML = _efTypeIcon(file); };
+        thumb.appendChild(img);
+      } else { thumb.innerHTML = _efTypeIcon(file); }
+      var fid = file.id, fidx = idx;
+      var ns = row.querySelector('.ef-name'), ni = row.querySelector('.ef-name-input'), ne = row.querySelector('.ef-name-err');
+      var rb = row.querySelector('.ef-ren-btn'), sb = row.querySelector('.ef-sav-btn'), cb = row.querySelector('.ef-can-btn');
+      rb.onclick = function() { _efStartRen(ns,ni,ne,rb,sb,cb); };
+      sb.onclick = function() { _efCommitRen(fid,ns,ni,ne,rb,sb,cb); };
+      cb.onclick = function() { _efCancelRen(ns,ni,ne,rb,sb,cb); };
+      ni.onkeydown = function(e) { if (e.key==='Enter') sb.onclick(); else if (e.key==='Escape') cb.onclick(); };
+      row.querySelector('[aria-label="Move up"]').onclick    = function() { _efMove(fidx, -1); };
+      row.querySelector('[aria-label="Move down"]').onclick  = function() { _efMove(fidx,  1); };
+      row.querySelector('[aria-label="Delete file"]').onclick = function() { _efDeleteFile(fid); };
+      row.addEventListener('dragstart', function(e) { _efDragSrcIdx=fidx; row.classList.add('ef-dragging'); e.dataTransfer.effectAllowed='move'; });
+      row.addEventListener('dragend',   function()  { row.classList.remove('ef-dragging'); list.querySelectorAll('.ef-drag-over').forEach(function(r){r.classList.remove('ef-drag-over');}); });
+      row.addEventListener('dragover',  function(e) { e.preventDefault(); list.querySelectorAll('.ef-drag-over').forEach(function(r){r.classList.remove('ef-drag-over');}); row.classList.add('ef-drag-over'); });
+      row.addEventListener('dragleave', function()  { row.classList.remove('ef-drag-over'); });
+      row.addEventListener('drop', function(e) {
+        e.preventDefault(); row.classList.remove('ef-drag-over');
+        if (_efDragSrcIdx < 0 || _efDragSrcIdx === fidx) return;
+        var m = _editFilesList.splice(_efDragSrcIdx, 1)[0];
+        _editFilesList.splice(fidx, 0, m);
+        _efDragSrcIdx = -1; renderEditFilesList(); _efScheduleOrderSave();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function _efStartRen(ns,ni,ne,rb,sb,cb) {
+    ns.style.display='none'; ni.style.display=''; ne.textContent='';
+    rb.style.display='none'; sb.style.display=''; cb.style.display='';
+    ni.focus(); ni.select();
+  }
+  function _efCancelRen(ns,ni,ne,rb,sb,cb) {
+    ni.value = ns.textContent;
+    ns.style.display=''; ni.style.display='none'; ne.textContent='';
+    rb.style.display=''; sb.style.display='none'; cb.style.display='none';
+  }
+  function _efCommitRen(fid, ns, ni, ne, rb, sb, cb) {
+    var newName = ni.value.trim();
+    if (!newName) { ne.textContent = 'Name is required.'; return; }
+    if (newName === ns.textContent) { _efCancelRen(ns,ni,ne,rb,sb,cb); return; }
+    var folder = _currentFolders[_editFolderIdx];
+    if (!folder) return;
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    sb.disabled = true; cb.disabled = true;
+    fetch('https://api.dropsub.com/api/folders/' + folder.id + '/files/' + fid, {
+      method: 'PATCH',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: newName })
+    })
+    .then(function(r) { return r.json().then(function(d){ return {ok:r.ok,data:d}; }); })
+    .then(function(res) {
+      sb.disabled=false; cb.disabled=false;
+      if (!res.ok) { ne.textContent = res.data.error || 'Could not rename.'; return; }
+      var file = _editFilesList.find(function(x){ return x.id === fid; });
+      if (file) file.name = newName;
+      ns.textContent = newName;
+      _efCancelRen(ns,ni,ne,rb,sb,cb);
+    })
+    .catch(function() { sb.disabled=false; cb.disabled=false; ne.textContent='Network error. Try again.'; });
+  }
+
+  function _efMove(idx, dir) {
+    var target = idx + dir;
+    if (target < 0 || target >= _editFilesList.length) return;
+    var tmp = _editFilesList[idx]; _editFilesList[idx]=_editFilesList[target]; _editFilesList[target]=tmp;
+    renderEditFilesList(); _efScheduleOrderSave();
+  }
+
+  function _efScheduleOrderSave() {
+    clearTimeout(_efOrderTimer);
+    var efS = document.getElementById('efOrderStatus');
+    if (efS) { efS.textContent=''; efS.className='ef-order-status'; }
+    var snapNow = _editFilesList.slice();
+    _efOrderTimer = setTimeout(function() {
+      var folder = _currentFolders[_editFolderIdx];
+      if (folder) _efSaveOrder(folder.id, snapNow);
+    }, 600);
+  }
+
+  function _efSaveOrder(folderId, orderSnap) {
+    var ids = (orderSnap || _editFilesList).map(function(f){ return f.id; });
+    var efS = document.getElementById('efOrderStatus');
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    fetch('https://api.dropsub.com/api/folders/' + folderId + '/files/order', {
+      method: 'PUT',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file_ids: ids })
+    })
+    .then(function(r) { return r.json().then(function(d){ return {ok:r.ok,data:d}; }); })
+    .then(function(res) {
+      if (!efS) return;
+      if (res.ok) {
+        _efServerOrder = _editFilesList.slice();
+        efS.textContent='Order saved'; efS.className='ef-order-status ef-order-ok';
+        setTimeout(function(){ if(efS){efS.textContent='';efS.className='ef-order-status';} }, 2500);
+      } else {
+        efS.textContent='Could not save order. Retry'; efS.className='ef-order-status ef-order-err';
+        efS.onclick = function(){ _efSaveOrder(folderId); };
+      }
+    })
+    .catch(function() {
+      if (_efServerOrder) { _editFilesList=_efServerOrder.slice(); renderEditFilesList(); }
+      if (efS) {
+        efS.textContent='Could not save order. Retry'; efS.className='ef-order-status ef-order-err';
+        efS.onclick = function(){ _efSaveOrder(folderId); };
+      }
+    });
+  }
+
+  function _efDeleteFile(fid) {
+    var file = _editFilesList.find(function(f){ return f.id === fid; });
+    document.getElementById('confirmTitle').textContent = 'Delete this file?';
+    document.getElementById('confirmDesc').textContent  = 'Fans will lose access right away. This cannot be undone.';
+    document.getElementById('confirmActionBtn').textContent = 'Delete file';
+    var folder = _currentFolders[_editFolderIdx];
+    document.getElementById('confirmActionBtn').onclick = function() {
+      closeConfirm();
+      _efDoDelete(fid, folder ? folder.id : null, file);
+    };
+    document.getElementById('confirmDialog').classList.add('open');
+  }
+
+  function _efDoDelete(fid, folderId, file) {
+    if (!folderId) { showToast('No folder selected'); return; }
+    var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+    var prevList = _editFilesList.slice();
+    _editFilesList = _editFilesList.filter(function(f){ return f.id !== fid; });
+    renderEditFilesList();
+    var folder = _currentFolders[_editFolderIdx];
+    if (folder && file) {
+      folder.file_count  = Math.max(0, (folder.file_count  || 1) - 1);
+      folder.total_bytes = Math.max(0, (folder.total_bytes || 0) - (file.size_bytes || 0));
+      renderFolders(_currentFolders);
+    }
+    fetch('https://api.dropsub.com/api/folders/' + folderId + '/files/' + fid, {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    })
+    .then(function(r) { return r.json().then(function(d){ return {ok:r.ok,data:d}; }); })
+    .then(function(res) {
+      if (!res.ok) {
+        _editFilesList = prevList; renderEditFilesList();
+        if (folder && file) { folder.file_count++; folder.total_bytes += (file.size_bytes||0); renderFolders(_currentFolders); }
+        showToast(res.data.error || 'Could not delete file');
+      } else { showToast('File deleted'); }
+    })
+    .catch(function() {
+      _editFilesList = prevList; renderEditFilesList();
+      if (folder && file) { folder.file_count++; folder.total_bytes += (file.size_bytes||0); renderFolders(_currentFolders); }
+      showToast('Could not delete file');
+    });
+  }
+
   function selectEditTier(tier) {
     _editTier = tier;
     var map = { free: 'etierFree', subscription: 'etierSub', premium: 'etierPremium' };
@@ -2331,6 +2621,9 @@
         setTimeout(function () {
           status.style.display = 'none';
           fetchArtistFolders();
+          if (_editFolderIdx >= 0 && _currentFolders[_editFolderIdx]) {
+            loadEditFolderFiles(_currentFolders[_editFolderIdx].id);
+          }
           showToast(count + ' file' + (count !== 1 ? 's' : '') + ' added to folder');
         }, 600);
         if (result.errors.length > 0) {

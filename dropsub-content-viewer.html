@@ -816,7 +816,8 @@
         </div>
       </div>
       <div class="toolbar-spacer"></div>
-      <select class="sort-select" onchange="setSort(this.value)">
+      <select class="sort-select" id="sortSelect" onchange="setSort(this.value)">
+        <option value="artist" selected>Artist order</option>
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
         <option value="name">Name A–Z</option>
@@ -948,7 +949,7 @@
   var allFiles      = [];
   var filteredFiles = [];
   var currentFilter = 'all';
-  var currentSort   = 'newest';
+  var currentSort   = 'artist';
   var currentView   = 'grid';
   var lbIndex       = 0;
 
@@ -1261,7 +1262,11 @@
 
     // Sort
     files.sort(function(a, b) {
-      if (currentSort === 'newest') {
+      if (currentSort === 'artist') {
+        var so_a = a.sort_order != null ? a.sort_order : 999999;
+        var so_b = b.sort_order != null ? b.sort_order : 999999;
+        return so_a - so_b || (new Date(a.created_at || 0) - new Date(b.created_at || 0));
+      } else if (currentSort === 'newest') {
         return new Date(b.created_at || 0) - new Date(a.created_at || 0);
       } else if (currentSort === 'oldest') {
         return new Date(a.created_at || 0) - new Date(b.created_at || 0);
