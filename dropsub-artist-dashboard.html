@@ -893,13 +893,13 @@
       .topnav-right { gap: 12px; }
       .user-avatar { width: 36px; height: 36px; min-height: 36px; border-radius: 50%; }
     }
-    #rightsCheck:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
+<script src="dropsub-rights.js"></script>
 <script>
   (function() {
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
@@ -1314,25 +1314,7 @@
         </div>
       </div>
     </div>
-    <div id="uploadPolicyWrap" style="margin:12px 20px 0;padding:12px 14px;background:rgba(255,79,106,.06);border:1px solid rgba(255,79,106,.25);border-radius:8px;">
-      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.78rem;color:#5A5651;line-height:1.5;">
-        <input type="checkbox" id="contentPolicyCheck" onchange="onPolicyCheck()" style="margin-top:2px;accent-color:#0E0E0E;width:15px;height:15px;flex-shrink:0;outline:2px solid #ff4f6a;outline-offset:2px;cursor:pointer;"/>
-        I confirm this upload does NOT contain adult material, nudity, or explicit content. DropSub has a strict no-adult-content policy. Uploads are subject to AI content moderation review.
-      </label>
-      <div id="policyError" style="display:none;color:#ff4f6a;font-size:.73rem;font-weight:600;margin-top:8px;">&#9888; You must confirm the content policy before uploading.</div>
-    </div>
-    <div id="rightsWrap" style="margin:12px 20px 0;">
-      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.82rem;color:#0E0E0E;line-height:1.5;font-weight:600;margin-bottom:10px;">
-        <input type="checkbox" id="rightsCheck" onchange="onRightsCheck()" style="margin-top:2px;accent-color:#0E0E0E;width:18px;height:18px;flex-shrink:0;cursor:pointer;"/>
-        I confirm the statement below for this upload.
-      </label>
-      <div id="rightsBox" style="background:#DFDDDA;border:1px solid #C9C6C0;border-radius:12px;padding:16px;">
-        <p id="rightsAgreementText" style="font-size:.875rem;color:#2B2B2B;line-height:1.6;margin:0;">Loading agreement&#8230;</p>
-        <a href="dropsub-terms.html" style="display:inline-block;margin-top:8px;font-size:.8rem;color:#1F7A4A;text-decoration:underline;">Terms of Service</a>
-      </div>
-      <div id="rightsLoadError" style="display:none;padding:10px 12px;background:rgba(255,79,106,.06);border:1px solid rgba(255,79,106,.25);border-radius:8px;color:#ff4f6a;font-size:.73rem;font-weight:600;margin-top:8px;">We could not load the upload agreement. Refresh the page and try again.</div>
-      <div id="rightsError" style="display:none;color:#ff4f6a;font-size:.73rem;font-weight:600;margin-top:8px;"></div>
-    </div>
+    <div id="rightsWrap" style="margin:12px 20px 0;"></div>
     <div class="modal-footer">
       <button class="mfooter-btn cancel" onclick="closeUploadModal()">Cancel</button>
       <button class="mfooter-btn submit" id="submitUploadBtn" onclick="doUpload()" disabled style="opacity:.45;cursor:not-allowed;"><i data-lucide="upload"></i> Upload & Archive</button>
@@ -1508,10 +1490,11 @@
           <input type="file" id="editAddPhoto" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic" style="display:none" onchange="uploadEditFiles(this.files,this)"/>
           <input type="file" id="editAddVideo" multiple accept="video/*,.mp4,.mov,.avi,.mkv,.webm" style="display:none" onchange="uploadEditFiles(this.files,this)"/>
           <input type="file" id="editAddAudio" multiple accept="audio/*,.mp3,.wav,.aac,.flac,.m4a" style="display:none" onchange="uploadEditFiles(this.files,this)"/>
+          <div id="editRightsWrap" style="margin-bottom:12px;"></div>
           <div class="media-pick-btns" style="justify-content:flex-start;">
-            <button class="media-pick-btn" type="button" onclick="document.getElementById('editAddPhoto').click()"><i data-lucide="camera"></i> Photos</button>
-            <button class="media-pick-btn" type="button" onclick="document.getElementById('editAddVideo').click()"><i data-lucide="video"></i> Video</button>
-            <button class="media-pick-btn" type="button" onclick="document.getElementById('editAddAudio').click()"><i data-lucide="music"></i> Audio</button>
+            <button class="media-pick-btn" type="button" id="editFilePhotoBtn" onclick="editPickFile('editAddPhoto')"><i data-lucide="camera"></i> Photos</button>
+            <button class="media-pick-btn" type="button" id="editFileVideoBtn" onclick="editPickFile('editAddVideo')"><i data-lucide="video"></i> Video</button>
+            <button class="media-pick-btn" type="button" id="editFileAudioBtn" onclick="editPickFile('editAddAudio')"><i data-lucide="music"></i> Audio</button>
           </div>
           <div id="editAddFilesStatus" style="display:none;margin-top:8px;">
             <div class="progress-item">
@@ -1667,12 +1650,12 @@
       var type = f.access_type || f.type || 'sub';
       var fileCount = f.file_count || f.files || 0;
       var dateStr = f.created_at || f.event_date || f.date || null;
-      var icon = type === 'premium' ? '<i data-lucide="star"></i>' : '<i data-lucide="folder"></i>';
+      var icon = '<i data-lucide="folder"></i>';
       var accessBadge = type === 'sub' || type === 'subscription'
         ? '<span class="access-badge sub">SUBSCRIPTION</span>'
         : type === 'free'
         ? '<span class="access-badge free">FREE</span>'
-        : '<span class="access-badge premium"><i data-lucide="star"></i> PREMIUM</span>';
+        : '<span class="access-badge premium">PREMIUM</span>';
       var d = dateStr ? new Date(dateStr) : null;
       var date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '—';
       var collabOn = f.is_collab === true;
@@ -1875,9 +1858,7 @@
   function openUploadModal() {
     document.getElementById('uploadModal').classList.add('open');
     populateFolderSelect();
-    _currentBatchId = crypto.randomUUID();
-    _resetRightsCheck();
-    _fetchAttestation();
+    _uploadRights.reset();
   }
   function closeUploadModal() {
     document.getElementById('uploadModal').classList.remove('open');
@@ -1903,21 +1884,8 @@
     if (pb) { pb.className = 'priv-btn pub'; pb.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Public'; }
     var pd = document.getElementById('uploadPrivDesc');
     if (pd) pd.textContent = 'Visible to anyone browsing your page';
-    var cb = document.getElementById('contentPolicyCheck');
-    if (cb) cb.checked = false;
     var btn = document.getElementById('submitUploadBtn');
     if (btn) { btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed'; }
-    var err = document.getElementById('policyError');
-    if (err) err.style.display = 'none';
-    _currentBatchId = null;
-    _attestationVersion = null;
-    _attestationLoadError = false;
-    var rcb = document.getElementById('rightsCheck');
-    if (rcb) rcb.checked = false;
-    var re = document.getElementById('rightsError');
-    if (re) re.style.display = 'none';
-    var le = document.getElementById('rightsLoadError');
-    if (le) le.style.display = 'none';
   }
   document.getElementById('uploadModal').addEventListener('click', function(e) {
     if (e.target === this) closeUploadModal();
@@ -1956,9 +1924,29 @@
 
   // ── File selection & list ────────────────────────
   var _selectedFiles = [];
-  var _attestationVersion = null;
-  var _attestationLoadError = false;
-  var _currentBatchId = null;
+
+  // ── Rights instances (shared module) ─────────────
+  var _uploadRights = DropSubRights.create();
+  _uploadRights.mount(document.getElementById('rightsWrap'));
+  _uploadRights.onChange(function (ok) {
+    var btn = document.getElementById('submitUploadBtn');
+    if (!btn) return;
+    btn.disabled = !ok;
+    btn.style.opacity = ok ? '1' : '.45';
+    btn.style.cursor  = ok ? 'pointer' : 'not-allowed';
+  });
+
+  var _editRights = DropSubRights.create();
+  _editRights.mount(document.getElementById('editRightsWrap'));
+  _editRights.onChange(function (ok) {
+    ['editFilePhotoBtn', 'editFileVideoBtn', 'editFileAudioBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = !ok;
+      b.style.opacity = ok ? '1' : '.45';
+      b.style.cursor  = ok ? 'pointer' : 'not-allowed';
+    });
+  });
 
   var _ACCEPTED_EXTS = {
     image: ['jpg','jpeg','png','gif','webp','heic','avif','bmp'],
@@ -2053,69 +2041,6 @@
     e.stopPropagation();
     document.getElementById('dropZone').classList.remove('dragover');
     processFiles(e.dataTransfer.files);
-  }
-
-  // ── Content policy checkbox ──────────────────────
-  function onPolicyCheck() {
-    if (document.getElementById('contentPolicyCheck').checked) {
-      document.getElementById('policyError').style.display = 'none';
-    }
-    _updateSubmitBtn();
-  }
-
-  // ── Rights attestation ───────────────────────────
-  function _updateSubmitBtn() {
-    if (_attestationLoadError) return;
-    var policyOk = document.getElementById('contentPolicyCheck').checked;
-    var rightsOk  = document.getElementById('rightsCheck').checked;
-    var btn = document.getElementById('submitUploadBtn');
-    var on = policyOk && rightsOk;
-    btn.disabled = !on;
-    btn.style.opacity = on ? '1' : '.45';
-    btn.style.cursor  = on ? 'pointer' : 'not-allowed';
-  }
-
-  function onRightsCheck() {
-    var re = document.getElementById('rightsError');
-    if (re) re.style.display = 'none';
-    _updateSubmitBtn();
-  }
-
-  function _resetRightsCheck() {
-    var cb = document.getElementById('rightsCheck');
-    if (cb) cb.checked = false;
-    var re = document.getElementById('rightsError');
-    if (re) re.style.display = 'none';
-    var le = document.getElementById('rightsLoadError');
-    if (le) le.style.display = 'none';
-    _attestationLoadError = false;
-    var btn = document.getElementById('submitUploadBtn');
-    if (btn) { btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed'; }
-  }
-
-  function _fetchAttestation() {
-    var textEl  = document.getElementById('rightsAgreementText');
-    var box     = document.getElementById('rightsBox');
-    var loadErr = document.getElementById('rightsLoadError');
-    var btn     = document.getElementById('submitUploadBtn');
-    _attestationVersion   = null;
-    _attestationLoadError = false;
-    if (textEl) textEl.textContent = 'Loading agreement…';
-    if (box)    box.style.display = '';
-    if (loadErr) loadErr.style.display = 'none';
-    fetch('https://api.dropsub.com/api/rights-attestation')
-      .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function(data) {
-        _attestationVersion = data.version;
-        if (textEl) textEl.textContent = data.text;
-      })
-      .catch(function() {
-        _attestationLoadError = true;
-        _attestationVersion   = null;
-        if (box)    box.style.display = 'none';
-        if (loadErr) loadErr.style.display = '';
-        if (btn) { btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed'; }
-      });
   }
 
   // ── Folder selector ──────────────────────────────
@@ -2231,6 +2156,7 @@
     // Cover
     _editCoverUrl = f.cover_url || null;
     updateCoverPreview(_editCoverUrl);
+    _editRights.reset();
     document.getElementById('editFolderModal').classList.add('open');
   }
   function closeEditModal() {
@@ -2274,14 +2200,28 @@
     }
   }
 
+  function editPickFile(inputId) {
+    if (!_editRights.isConfirmed()) {
+      _editRights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED');
+      return;
+    }
+    var el = document.getElementById(inputId);
+    if (el) el.click();
+  }
+
   function uploadEditFiles(files, inputEl) {
     if (!files || !files.length) return;
     var f = _currentFolders[_editFolderIdx];
     if (!f || !f.id) { showToast('No folder selected'); return; }
+    var editPayload = _editRights.getPayload();
+    if (!editPayload) { showToast('Please confirm rights before uploading'); return; }
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
     var formData = new FormData();
     Array.from(files).forEach(function(file) { formData.append('files', file); });
     formData.append('folder_id', f.id);
+    formData.append('rights_confirmed', String(editPayload.rights_confirmed));
+    formData.append('attestation_version', editPayload.attestation_version);
+    formData.append('batch_id', editPayload.batch_id);
 
     var status = document.getElementById('editAddFilesStatus');
     var bar    = document.getElementById('editAddFilesBar');
@@ -2317,10 +2257,16 @@
           showToast('' + count + ' file' + (count !== 1 ? 's' : '') + ' added to folder');
         }, 600);
       } else {
+        var _ec = '';
+        try { _ec = JSON.parse(xhr.responseText).code || ''; } catch(e) {}
         lbl.textContent = 'Upload failed';
         lbl.style.color = 'var(--error)';
         setTimeout(function() { status.style.display = 'none'; }, 3000);
-        showToast('Upload failed — please try again');
+        if (_ec === 'RIGHTS_CONFIRMATION_REQUIRED' || _ec === 'ATTESTATION_VERSION_MISMATCH') {
+          _editRights.handleBackendError(_ec);
+        } else {
+          showToast('Upload failed — please try again');
+        }
       }
     };
 
@@ -2486,8 +2432,8 @@
 
   // ── Upload ───────────────────────────────────────
   function doUpload() {
-    if (!document.getElementById('contentPolicyCheck').checked) {
-      document.getElementById('policyError').style.display = 'block';
+    if (!_uploadRights.isConfirmed()) {
+      _uploadRights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED');
       return;
     }
     if (!_selectedFiles.length) {
@@ -2541,9 +2487,12 @@
     var formData = new FormData();
     _selectedFiles.forEach(function(f) { formData.append('files', f); });
     if (folderId) formData.append('folder_id', folderId);
-    formData.append('rights_confirmed', 'true');
-    formData.append('attestation_version', _attestationVersion || '');
-    if (_currentBatchId) formData.append('batch_id', _currentBatchId);
+    var rightsPayload = _uploadRights.getPayload();
+    if (rightsPayload) {
+      formData.append('rights_confirmed', String(rightsPayload.rights_confirmed));
+      formData.append('attestation_version', rightsPayload.attestation_version);
+      formData.append('batch_id', rightsPayload.batch_id);
+    }
 
     var progressWrap = document.getElementById('uploadProgress');
     var progressBar  = document.getElementById('uploadProgressBar');
@@ -2583,27 +2532,13 @@
       } else {
         var _errCode = '';
         try { var _errBody = JSON.parse(xhr.responseText); _errCode = _errBody.code || ''; } catch(e) {}
-        var re = document.getElementById('rightsError');
-        if (_errCode === 'RIGHTS_CONFIRMATION_REQUIRED') {
-          if (re) { re.textContent = 'Please confirm you have the rights to upload this content.'; re.style.display = ''; }
-          progressLbl.style.color = '#ff4f6a';
-          progressLbl.textContent = 'Upload failed';
-          btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
-        } else if (_errCode === 'ATTESTATION_VERSION_MISMATCH') {
-          _attestationVersion = null;
-          var rcb = document.getElementById('rightsCheck');
-          if (rcb) rcb.checked = false;
-          _updateSubmitBtn();
-          _fetchAttestation();
-          if (re) { re.textContent = 'The upload agreement has changed. Please review and confirm again.'; re.style.display = ''; }
-          progressLbl.style.color = '#ff4f6a';
-          progressLbl.textContent = 'Upload failed';
-          btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+        progressLbl.style.color = '#ff4f6a';
+        progressLbl.textContent = 'Upload failed' + (_errCode ? '' : ' (HTTP ' + xhr.status + ')');
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+        if (_errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || _errCode === 'ATTESTATION_VERSION_MISMATCH') {
+          _uploadRights.handleBackendError(_errCode);
         } else {
-          progressLbl.style.color = '#ff4f6a';
-          progressLbl.textContent = 'Upload failed (HTTP ' + xhr.status + ')';
           showToast('Upload failed — please try again');
-          btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
         }
       }
     };

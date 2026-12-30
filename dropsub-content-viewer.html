@@ -622,12 +622,6 @@
       border: none; color: #B91C1C; font-size: .7rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .cu-checkboxes { display: flex; flex-direction: column; gap: 10px; }
-    .cu-checkbox-label {
-      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
-      font-size: .8rem; color: #5A5651; line-height: 1.5;
-    }
-    .cu-checkbox-label input[type=checkbox] { margin-top: 2px; flex-shrink: 0; accent-color: #0E0E0E; }
     .cu-progress { display: none; }
     .cu-progress.show { display: block; }
     .cu-progress-bar-track {
@@ -695,6 +689,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="dropsub-auth.js"></script>
   <script src="dropsub-notifications.js"></script>
+  <script src="dropsub-rights.js"></script>
 </head>
 <body>
 <script>
@@ -949,16 +944,7 @@
       <div class="cu-file-list" id="cuFileList">
         <div id="cuFileItems"></div>
       </div>
-      <div class="cu-checkboxes">
-        <label class="cu-checkbox-label">
-          <input type="checkbox" id="cuCheckAdult" onchange="updateContributeBtn()">
-          I confirm this content does not contain nudity, sexual content, or graphic violence
-        </label>
-        <label class="cu-checkbox-label">
-          <input type="checkbox" id="cuCheckRelevant" onchange="updateContributeBtn()">
-          This content is relevant to this folder and I have the rights to share it
-        </label>
-      </div>
+      <div id="cuRightsWrap" style="margin:12px 0 4px;"></div>
       <div class="cu-progress" id="cuProgress">
         <div class="cu-progress-bar-track"><div class="cu-progress-bar" id="cuProgressBar"></div></div>
         <div class="cu-progress-label" id="cuProgressLabel">Uploading…</div>
@@ -988,6 +974,16 @@
   var _canModerate = false;
   var _collabFiles = [];
   var _openFlagMenu = null;
+
+  // ── Collab rights instance ───────────────────────
+  var _collabRights = DropSubRights.create();
+  _collabRights.mount(document.getElementById('cuRightsWrap'));
+  _collabRights.onChange(function (ok) {
+    var btn = document.getElementById('cuSubmitBtn');
+    if (!btn) return;
+    var hasFiles = _collabFiles.length > 0;
+    btn.disabled = !(ok && hasFiles);
+  });
 
   // ── Nav init (optimistic from cached profile) ────────────────
   (function() {
@@ -1736,10 +1732,9 @@
     _collabFiles = [];
     document.getElementById('cuFileItems').innerHTML = '';
     document.getElementById('cuFileList').classList.remove('show');
-    document.getElementById('cuCheckAdult').checked   = false;
-    document.getElementById('cuCheckRelevant').checked = false;
     document.getElementById('cuProgress').classList.remove('show');
     document.getElementById('cuSubmitBtn').disabled = true;
+    _collabRights.reset();
     document.getElementById('contributeModal').classList.add('open');
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
@@ -1774,9 +1769,7 @@
   }
 
   function updateContributeBtn() {
-    var ok = _collabFiles.length > 0 &&
-      document.getElementById('cuCheckAdult').checked &&
-      document.getElementById('cuCheckRelevant').checked;
+    var ok = _collabFiles.length > 0 && _collabRights.isConfirmed();
     document.getElementById('cuSubmitBtn').disabled = !ok;
   }
 
@@ -1784,6 +1777,8 @@
     if (!_folderId || _collabFiles.length === 0) return;
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
     if (!token) return;
+    var rightsPayload = _collabRights.getPayload();
+    if (!rightsPayload) { _collabRights.handleBackendError('RIGHTS_CONFIRMATION_REQUIRED'); return; }
 
     var btn = document.getElementById('cuSubmitBtn');
     btn.disabled = true;
@@ -1796,6 +1791,9 @@
 
     var formData = new FormData();
     _collabFiles.forEach(function(f) { formData.append('files', f); });
+    formData.append('rights_confirmed', String(rightsPayload.rights_confirmed));
+    formData.append('attestation_version', rightsPayload.attestation_version);
+    formData.append('batch_id', rightsPayload.batch_id);
 
     var xhr = new XMLHttpRequest();
     xhr.open('POST', 'https://api.dropsub.com/api/collab/' + _folderId + '/upload');
@@ -1819,11 +1817,13 @@
           loadFolder();
         }, 1200);
       } else {
-        var msg = 'Upload failed';
-        try { msg = JSON.parse(xhr.responseText).error || msg; } catch(e) {}
-        label.textContent = msg;
+        var _ec = '';
+        try { var _eb = JSON.parse(xhr.responseText); _ec = _eb.code || ''; label.textContent = _eb.error || 'Upload failed'; } catch(e) { label.textContent = 'Upload failed'; }
         label.style.color = '#B91C1C';
         btn.disabled = false;
+        if (_ec === 'RIGHTS_CONFIRMATION_REQUIRED' || _ec === 'ATTESTATION_VERSION_MISMATCH') {
+          _collabRights.handleBackendError(_ec);
+        }
       }
     };
 

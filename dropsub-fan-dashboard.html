@@ -1299,7 +1299,7 @@
       var atype       = f.access_type || 'subscription';
       var accessLabel = atype === 'free' ? 'Free' : atype === 'premium' ? 'Premium' : 'Subscription';
       var fileCount   = f.file_count || 0;
-      var iconName    = atype === 'premium' ? 'star' : 'folder';
+      var iconName    = 'folder';
       return '<div class="pinned-item" onclick="window.location.href=\'dropsub-content-viewer.html?folder_id=' + f.id + '\'">' +
         '<div class="pinned-icon"><i data-lucide="' + iconName + '"></i></div>' +
         '<div>' +

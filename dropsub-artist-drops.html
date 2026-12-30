@@ -911,11 +911,11 @@
       var type = f.access_type || f.type || 'sub';
       var fc   = f.file_count || f.files || 0;
       var meta = (fc === 1 ? '1 file' : fc.toLocaleString() + ' files') + (f.size ? ' \xB7 ' + f.size : '');
-      var icon = type === 'premium' ? '<i data-lucide="star"></i>' : '<i data-lucide="folder"></i>';
+      var icon = '<i data-lucide="folder"></i>';
       var badge = type === 'free'
         ? '<span class="access-badge free">FREE</span>'
         : type === 'premium'
-        ? '<span class="access-badge premium"><i data-lucide="star"></i> PREMIUM</span>'
+        ? '<span class="access-badge premium">PREMIUM</span>'
         : '<span class="access-badge sub">SUBSCRIPTION</span>';
       var rawRev = f.revenue_cents != null ? f.revenue_cents / 100 : (typeof f.revenue === 'number' ? f.revenue : 0);
       var rev  = '$' + rawRev.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
