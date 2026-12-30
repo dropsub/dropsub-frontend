@@ -353,12 +353,16 @@
     .mod-remove-btn:hover { background:#0E0E0E; color:#fff; border-color:#0E0E0E; }
 
     /* ── DOWNLOAD TOGGLE SWITCH (in create/edit modals) ── */
-    .collab-switch { position:relative; display:inline-block; width:42px; height:24px; cursor:pointer; flex-shrink:0; }
+    .collab-switch { position:relative; display:inline-flex; align-items:center; gap:6px; cursor:pointer; flex-shrink:0; }
     .collab-switch input { opacity:0; width:0; height:0; position:absolute; }
-    .collab-switch-track { position:absolute; inset:0; border-radius:12px; background:#DFDDDA; transition:background .2s; }
-    .collab-switch-track::after { content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .2s; }
-    .collab-switch input:checked + .collab-switch-track { background:#50C878; }
-    .collab-switch input:checked + .collab-switch-track::after { transform:translateX(18px); }
+    .collab-switch-track { position:relative; display:block; flex-shrink:0; width:42px; height:24px; border-radius:12px; background:#B5B1AA; box-shadow:inset 0 0 0 1.5px #5A5651; transition:background .2s, box-shadow .2s; }
+    .collab-switch-track::after { content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px #5A5651; transition:transform .2s, box-shadow .2s; }
+    .collab-switch:hover .collab-switch-track { background:#A8A49C; }
+    .collab-switch:has(input:checked):hover .collab-switch-track { background:#0E0E0E; }
+    .collab-switch input:focus-visible + .collab-switch-track { outline:2px solid #0E0E0E; outline-offset:2px; }
+    .collab-switch input:checked + .collab-switch-track { background:#0E0E0E; box-shadow:inset 0 0 0 1.5px #0E0E0E; }
+    .collab-switch input:checked + .collab-switch-track::after { transform:translateX(18px); box-shadow:0 0 0 1px #0E0E0E; }
+    .collab-switch-lbl { font-size:13px; font-weight:700; color:#5A5651; line-height:1; pointer-events:none; user-select:none; }
 
     /* ── RESPONSIVE ─────────────────────────────────── */
     @media (max-width: 768px) {
@@ -616,8 +620,9 @@
         <div style="font-size:.72rem;color:#5A5651;margin-top:2px;">Fans can save files from this folder to their device.</div>
       </div>
       <label class="collab-switch">
-        <input type="checkbox" id="newFolderAllowDownloads">
+        <input type="checkbox" id="newFolderAllowDownloads" role="switch" aria-checked="false">
         <span class="collab-switch-track"></span>
+        <span class="collab-switch-lbl">Off</span>
       </label>
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -650,8 +655,9 @@
         <div style="font-size:.72rem;color:#5A5651;margin-top:2px;">Fans can save files from this folder to their device.</div>
       </div>
       <label class="collab-switch">
-        <input type="checkbox" id="editFolderAllowDownloads">
+        <input type="checkbox" id="editFolderAllowDownloads" role="switch" aria-checked="false">
         <span class="collab-switch-track"></span>
+        <span class="collab-switch-lbl">Off</span>
       </label>
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -1360,7 +1366,7 @@
     var en = m.querySelector('#editFolderName'); if (en) en.value = f.name || '';
     var ed = m.querySelector('#editFolderDesc'); if (ed) ed.value = f.description || '';
     selectEditTier(f.access_type || 'free');
-    var dl = m.querySelector('#editFolderAllowDownloads'); if (dl) dl.checked = f.allow_downloads === true;
+    var dl = m.querySelector('#editFolderAllowDownloads'); if (dl) { dl.checked = f.allow_downloads === true; _syncToggleLabel(dl); }
     var ci = m.querySelector('#editCoverPreview');
     if (ci) ci.src = f.cover_image || '';
     m.style.display = 'flex';
@@ -1455,6 +1461,22 @@
   readUrlState();
   fetchUserProfile();
   fetchArtistFolders();
+
+  // ── Toggle label sync ────────────────────────────
+  function _syncToggleLabel(cb) {
+    if (!cb) return;
+    var sw = cb.closest && cb.closest('.collab-switch');
+    if (!sw) return;
+    var lbl = sw.querySelector('.collab-switch-lbl');
+    if (lbl) { lbl.textContent = cb.checked ? 'On' : 'Off'; lbl.style.color = cb.checked ? '#0E0E0E' : '#5A5651'; }
+    cb.setAttribute('aria-checked', cb.checked ? 'true' : 'false');
+  }
+  (function () {
+    document.querySelectorAll('.collab-switch input[type="checkbox"]').forEach(function (cb) {
+      _syncToggleLabel(cb);
+      cb.addEventListener('change', function () { _syncToggleLabel(this); });
+    });
+  }());
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
 <script src="dropsub-cover-uploader.js"></script>
