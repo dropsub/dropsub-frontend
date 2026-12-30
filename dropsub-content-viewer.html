@@ -1502,7 +1502,7 @@
     document.getElementById('lbCounter').textContent  =
       (lbIndex + 1) + ' / ' + filteredFiles.length;
 
-    document.getElementById('lbDownloadBtn').style.display = url ? 'flex' : 'none';
+    document.getElementById('lbDownloadBtn').style.display = (url && file.allow_downloads) ? 'flex' : 'none';
 
     // Pause previous media
     document.querySelectorAll('#lbContent video, #lbContent audio').forEach(function(m) { m.pause(); });
@@ -1527,6 +1527,7 @@
       vid.controls = true;
       vid.autoplay = true;
       vid.style.maxHeight = '70vh';
+      if (!file.allow_downloads) { vid.controlsList = 'nodownload'; vid.disablePictureInPicture = true; }
       wrap.appendChild(vid);
       content.appendChild(wrap);
 
@@ -1546,6 +1547,7 @@
       aud.src = url;
       aud.controls = true;
       aud.autoplay = true;
+      if (!file.allow_downloads) { aud.controlsList = 'nodownload'; }
       wrap.appendChild(iconEl);
       wrap.appendChild(titleEl);
       wrap.appendChild(waveEl);
@@ -1561,7 +1563,7 @@
         '<div class="lb-other-icon">' + extIcon + '</div>' +
         '<div class="lb-other-name">' + name + '</div>' +
         '<div class="lb-other-size">' + (size !== '—' ? size : ext) + '</div>' +
-        (url ? '<a class="lb-download-btn" href="' + url + '" download="' + name + '"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download file</a>' : '');
+        (url && file.allow_downloads ? '<a class="lb-download-btn" href="' + url + '" download="' + name + '"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download file</a>' : '');
       content.appendChild(wrap);
     }
 
@@ -1583,6 +1585,7 @@
   function lbDownload() {
     var file = filteredFiles[lbIndex];
     if (!file) return;
+    if (!file.allow_downloads) return;
     var url  = fileUrl(file);
     var name = fileName(file);
     if (!url) return;

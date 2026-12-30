@@ -1399,6 +1399,19 @@
           <label>Description <span style="font-size:.68rem;color:#5A5651;font-weight:400;">(optional)</span></label>
           <textarea id="cFolderDesc" placeholder="Tell fans what's in this folder…"></textarea>
         </div>
+        <div class="mfield">
+          <label>ALLOW DOWNLOADS</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#DFDDDA;border:1px solid #DFDDDA;border-radius:8px;padding:12px 14px;">
+            <div>
+              <div style="font-size:.82rem;font-weight:600;color:#0E0E0E;">Allow fans to download files</div>
+              <div style="font-size:.72rem;color:#5A5651;margin-top:3px;">Fans can save files from this folder to their device.</div>
+            </div>
+            <label class="collab-switch">
+              <input type="checkbox" id="cFolderAllowDownloads">
+              <span class="collab-switch-track"></span>
+            </label>
+          </div>
+        </div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1473,6 +1486,19 @@
             </div>
             <label class="collab-switch">
               <input type="checkbox" id="editFolderCollab">
+              <span class="collab-switch-track"></span>
+            </label>
+          </div>
+        </div>
+        <div class="mfield">
+          <label>ALLOW DOWNLOADS</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#DFDDDA;border:1px solid #DFDDDA;border-radius:8px;padding:12px 14px;">
+            <div>
+              <div style="font-size:.82rem;font-weight:600;color:#0E0E0E;">Allow fans to download files</div>
+              <div style="font-size:.72rem;color:#5A5651;margin-top:3px;">Fans can save files from this folder to their device.</div>
+            </div>
+            <label class="collab-switch">
+              <input type="checkbox" id="editFolderAllowDownloads">
               <span class="collab-switch-track"></span>
             </label>
           </div>
@@ -2152,6 +2178,7 @@
     document.getElementById('editFolderPrice').value = existingCents ? (existingCents / 100).toFixed(2) : '';
     document.getElementById('editFolderVisibility').value = f.is_public !== false ? 'true' : 'false';
     document.getElementById('editFolderCollab').checked = f.is_collab === true;
+    document.getElementById('editFolderAllowDownloads').checked = f.allow_downloads === true;
     selectEditTier(_editTier);
     // Cover
     _editCoverUrl = f.cover_url || null;
@@ -2297,6 +2324,7 @@
       access_type: _editTier,
       is_public: document.getElementById('editFolderVisibility').value === 'true',
       is_collab: document.getElementById('editFolderCollab').checked,
+      allow_downloads: document.getElementById('editFolderAllowDownloads').checked,
       tags: tags
     };
     var editPrice = parseFloat(document.getElementById('editFolderPrice').value || '');
@@ -2929,6 +2957,7 @@
 
   // ── Create folder modal ──────────────────────────
   function openCreateModal() {
+    document.getElementById('cFolderAllowDownloads').checked = false;
     document.getElementById('createModal').classList.add('open');
   }
   function submitCreateFolder() {
@@ -2949,7 +2978,8 @@
       is_published: true,
       description: (document.getElementById('cFolderDesc').value || '').trim(),
       tags: (document.getElementById('cFolderTags').value || '')
-              .split(',').map(function(t) { return t.trim().replace(/^#/, ''); }).filter(Boolean)
+              .split(',').map(function(t) { return t.trim().replace(/^#/, ''); }).filter(Boolean),
+      allow_downloads: document.getElementById('cFolderAllowDownloads').checked
     };
     if (window._currentArtistId) payload.artist_id = window._currentArtistId;
     if (_selectedCreateTier !== 'free' && price) {

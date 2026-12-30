@@ -352,6 +352,14 @@
     .mod-remove-btn { padding:4px 10px; border-radius:6px; border:1px solid #DFDDDA; background:#DFDDDA; color:#5A5651; font-size:.74rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; }
     .mod-remove-btn:hover { background:#0E0E0E; color:#fff; border-color:#0E0E0E; }
 
+    /* ── DOWNLOAD TOGGLE SWITCH (in create/edit modals) ── */
+    .collab-switch { position:relative; display:inline-block; width:42px; height:24px; cursor:pointer; flex-shrink:0; }
+    .collab-switch input { opacity:0; width:0; height:0; position:absolute; }
+    .collab-switch-track { position:absolute; inset:0; border-radius:12px; background:#DFDDDA; transition:background .2s; }
+    .collab-switch-track::after { content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .2s; }
+    .collab-switch input:checked + .collab-switch-track { background:#50C878; }
+    .collab-switch input:checked + .collab-switch-track::after { transform:translateX(18px); }
+
     /* ── RESPONSIVE ─────────────────────────────────── */
     @media (max-width: 768px) {
       .drops-controls { flex-direction:column; align-items:stretch; }
@@ -597,10 +605,20 @@
     <label class="form-label">Description (optional)</label>
     <textarea id="newFolderDesc" class="form-input" placeholder="Short description" rows="2" style="resize:none;margin-bottom:14px;"></textarea>
     <label class="form-label" style="margin-bottom:6px;">Access</label>
-    <div style="display:flex;gap:8px;margin-bottom:20px;">
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
       <button class="tier-opt active" data-tier="free" onclick="selectCreateTier('free')">Free</button>
       <button class="tier-opt" data-tier="subscription" onclick="selectCreateTier('subscription')">Subscription</button>
       <button class="tier-opt" data-tier="premium" onclick="selectCreateTier('premium')">Premium</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#DFDDDA;border-radius:8px;padding:11px 13px;margin-bottom:20px;">
+      <div>
+        <div style="font-size:.82rem;font-weight:600;color:#0E0E0E;">Allow fans to download files</div>
+        <div style="font-size:.72rem;color:#5A5651;margin-top:2px;">Fans can save files from this folder to their device.</div>
+      </div>
+      <label class="collab-switch">
+        <input type="checkbox" id="newFolderAllowDownloads">
+        <span class="collab-switch-track"></span>
+      </label>
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;">
       <button class="dtb-btn" onclick="closeCreateModal()">Cancel</button>
@@ -621,10 +639,20 @@
     <label class="form-label">Description (optional)</label>
     <textarea id="editFolderDesc" class="form-input" placeholder="Short description" rows="2" style="resize:none;margin-bottom:14px;"></textarea>
     <label class="form-label" style="margin-bottom:6px;">Access</label>
-    <div style="display:flex;gap:8px;margin-bottom:20px;">
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
       <button class="tier-opt active" data-tier="free" onclick="selectEditTier('free')">Free</button>
       <button class="tier-opt" data-tier="subscription" onclick="selectEditTier('subscription')">Subscription</button>
       <button class="tier-opt" data-tier="premium" onclick="selectEditTier('premium')">Premium</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#DFDDDA;border-radius:8px;padding:11px 13px;margin-bottom:20px;">
+      <div>
+        <div style="font-size:.82rem;font-weight:600;color:#0E0E0E;">Allow fans to download files</div>
+        <div style="font-size:.72rem;color:#5A5651;margin-top:2px;">Fans can save files from this folder to their device.</div>
+      </div>
+      <label class="collab-switch">
+        <input type="checkbox" id="editFolderAllowDownloads">
+        <span class="collab-switch-track"></span>
+      </label>
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;">
       <button class="dtb-btn" onclick="closeEditModal()">Cancel</button>
@@ -1318,7 +1346,7 @@
     var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
-      body: JSON.stringify({ name: name, description: desc, access_type: _createTier })
+      body: JSON.stringify({ name: name, description: desc, access_type: _createTier, allow_downloads: document.getElementById('newFolderAllowDownloads').checked })
     }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function() {
       closeCreateModal(); fetchArtistFolders(); showToast('Drop created');
     }).catch(function() { showToast('Could not create drop'); });
@@ -1332,6 +1360,7 @@
     var en = m.querySelector('#editFolderName'); if (en) en.value = f.name || '';
     var ed = m.querySelector('#editFolderDesc'); if (ed) ed.value = f.description || '';
     selectEditTier(f.access_type || 'free');
+    var dl = m.querySelector('#editFolderAllowDownloads'); if (dl) dl.checked = f.allow_downloads === true;
     var ci = m.querySelector('#editCoverPreview');
     if (ci) ci.src = f.cover_image || '';
     m.style.display = 'flex';
@@ -1354,7 +1383,7 @@
     var tok  = localStorage.getItem('dropsub_token') || sessionStorage.getItem('dropsub_token');
     fetch('https://api.dropsub.com/api/artists/' + window._currentArtistId + '/folders/' + f.id, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
-      body: JSON.stringify({ name: name, description: desc, access_type: _editTier })
+      body: JSON.stringify({ name: name, description: desc, access_type: _editTier, allow_downloads: (document.getElementById('editFolderAllowDownloads') || {}).checked || false })
     }).then(function(r) { if (!r.ok) throw new Error(); return r.json(); }).then(function(updated) {
       _currentFolders[_editIdx] = Object.assign({}, f, updated);
       closeEditModal(); applyFilters(); showToast('Saved');
