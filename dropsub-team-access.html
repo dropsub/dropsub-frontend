@@ -224,6 +224,26 @@
     .capacity-label { font-size: .72rem; color: #5A5651; white-space: nowrap; }
     .capacity-label strong { color: #0E0E0E; }
 
+    /* ── WELCOME BANNER ────────────────────────────────── */
+    .welcome-banner { background: #0E0E0E; border: 1.5px solid #50C878; border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; display: none; align-items: flex-start; gap: 12px; }
+    .welcome-banner.show { display: flex; }
+    .welcome-banner-text { flex: 1; font-size: .82rem; color: #F0EEE9; line-height: 1.6; }
+    .welcome-banner-btn { padding: 7px 14px; background: #50C878; color: #0E0E0E; border: none; border-radius: 6px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; }
+    .welcome-banner-btn:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .welcome-banner-dismiss { background: none; border: none; color: #5A5651; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 2px; flex-shrink: 0; }
+
+    /* ── MY TEAMS SECTION ───────────────────────────────── */
+    .my-teams-list { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
+    .membership-card { display: flex; align-items: center; gap: 14px; background: #F0EEE9; border: 1px solid #DFDDDA; border-radius: 10px; padding: 12px 16px; }
+    .membership-avatar { width: 40px; height: 40px; border-radius: 50%; background: #0E0E0E; color: #F0EEE9; font-size: .88rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .membership-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .membership-info { flex: 1; min-width: 0; }
+    .membership-name { font-size: .88rem; font-weight: 700; color: #0E0E0E; }
+    .membership-role { font-size: .75rem; color: #5A5651; margin-top: 1px; }
+    .membership-open-btn { padding: 7px 14px; background: #0E0E0E; color: #F0EEE9; border: none; border-radius: 6px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: opacity .15s; }
+    .membership-open-btn:hover { opacity: .8; }
+    .membership-open-btn:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+
     /* ── TOAST ──────────────────────────────────────── */
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #2B2B2B; border: 1px solid #DFDDDA; border-radius: 24px; padding: 9px 18px; font-size: .81rem; color: #0E0E0E; font-weight: 500; opacity: 0; transition: all .25s; z-index: 400; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -388,7 +408,25 @@
 
       <div class="page-header">
         <div class="page-title"><i data-lucide="user-plus"></i> Team Access</div>
-        <div class="page-sub">Manage who has access to your artist account (up to 5 members).</div>
+        <div class="page-sub">Manage your team and view the artist accounts you belong to.</div>
+      </div>
+
+      <!-- ── WELCOME BANNER ────────────────────────── -->
+      <div class="welcome-banner" id="welcomeBanner">
+        <div class="welcome-banner-text" id="welcomeBannerText"></div>
+        <button class="welcome-banner-btn" id="welcomeBannerBtn" style="display:none">Open team dashboard</button>
+        <button class="welcome-banner-dismiss" onclick="dismissWelcomeBanner()" aria-label="Dismiss">&#x2715;</button>
+      </div>
+
+      <!-- ── MY TEAM MEMBERSHIPS ───────────────────── -->
+      <div class="panel" id="myTeamsPanel" style="display:none">
+        <div class="panel-header">
+          <div class="panel-title"><i data-lucide="users-2"></i> My Team Memberships</div>
+        </div>
+        <div class="my-teams-list" id="myTeamsList"></div>
+        <div id="myTeamsEmpty" style="display:none">
+          <div class="panel-empty"><div class="panel-empty-icon"><i data-lucide="users-2"></i></div>You are not a member of any team.</div>
+        </div>
       </div>
 
       <!-- ── CURRENT TEAM ─────────────────────────── -->
@@ -456,7 +494,7 @@
             <div class="form-group">
               <label class="form-label" for="inviteEmail">Email address</label>
               <input class="form-input" type="email" id="inviteEmail" placeholder="colleague@example.com" autocomplete="off"/>
-              <div class="form-hint">They must already have a DropSub account.</div>
+              <div class="form-hint">If this person has no account yet, an invite link will be stored and sent.</div>
             </div>
           </div>
           <div class="form-row-2">
@@ -519,6 +557,10 @@
 
   function token() {
     return localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function handle401() {
@@ -762,14 +804,24 @@
           errEl.classList.add('show');
           return;
         }
-        var memberName = (result.data.member && result.data.member.name) || email;
         _pendingInviteUrl = result.data.invite_url || null;
-        var emailSent = result.data.email_sent !== false;
         var copyBtn = _pendingInviteUrl
           ? '<br><button class="invite-copy-btn" onclick="copyInviteLink()">Copy invite link</button>'
           : '';
+        if (result.data.invite_pending) {
+          if (!result.data.email_sent && _pendingInviteUrl) {
+            okEl.innerHTML = 'Invite stored. The confirmation email could not be sent. Share the link below so this person can join your team.' + copyBtn;
+          } else {
+            okEl.innerHTML = 'Invite sent. This person does not have a DropSub account yet. They will join your team automatically when they sign up with this email.' + copyBtn;
+          }
+          okEl.classList.add('show');
+          document.getElementById('inviteEmail').value = '';
+          return;
+        }
+        var memberName = (result.data.member && result.data.member.name) || email;
+        var emailSent = result.data.email_sent !== false;
         if (!emailSent && _pendingInviteUrl) {
-          okEl.innerHTML = memberName + ' was added but the invite email could not be sent. Share the invite link manually.' + copyBtn;
+          okEl.innerHTML = memberName + ' was added but the confirmation email could not be sent. Share the invite link manually.' + copyBtn;
         } else {
           okEl.innerHTML = memberName + ' has been added to your team.' + copyBtn;
         }
@@ -784,6 +836,80 @@
         errEl.textContent = 'Network error. Please try again.';
         errEl.classList.add('show');
       });
+  }
+
+  function showWelcomeBanner(newly_joined) {
+    if (!newly_joined || !newly_joined.length) return;
+    var entry = newly_joined[0];
+    var key = 'ds_wb_' + entry.artist_id;
+    if (sessionStorage.getItem(key)) return;
+    var banner = document.getElementById('welcomeBanner');
+    var text   = document.getElementById('welcomeBannerText');
+    var btn    = document.getElementById('welcomeBannerBtn');
+    if (!banner || !text) return;
+    var roleLabel = entry.role ? (entry.role.charAt(0).toUpperCase() + entry.role.slice(1)) : 'Team member';
+    text.textContent = 'You joined ' + (entry.artist_name || 'a team') + ' as ' + roleLabel + '.';
+    btn.style.display = '';
+    btn.onclick = function() { window.location.href = 'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(entry.artist_id); };
+    banner.classList.add('show');
+  }
+
+  function dismissWelcomeBanner() {
+    var banner = document.getElementById('welcomeBanner');
+    var text   = document.getElementById('welcomeBannerText');
+    if (banner) banner.classList.remove('show');
+    var artistMatch = text && text.textContent.match(/ds_wb_(.+)/);
+    // mark session-dismissed for all entries
+    var banners = document.querySelectorAll('.welcome-banner');
+    banners.forEach(function(b) { b.classList.remove('show'); });
+  }
+
+  function fetchMemberships() {
+    var tok = token();
+    if (!tok) return;
+    fetch('https://api.dropsub.com/api/team/my-memberships', {
+      headers: { 'Authorization': 'Bearer ' + tok }
+    })
+      .then(function(res) {
+        if (res.status === 401) return null;
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data) return;
+        showWelcomeBanner(data.newly_joined);
+        renderMembershipCards(data.memberships || []);
+      })
+      .catch(function() {});
+  }
+
+  function renderMembershipCards(memberships) {
+    var panel = document.getElementById('myTeamsPanel');
+    var list  = document.getElementById('myTeamsList');
+    var empty = document.getElementById('myTeamsEmpty');
+    if (!panel || !list) return;
+    panel.style.display = '';
+    if (!memberships.length) {
+      list.innerHTML = '';
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+    list.innerHTML = memberships.map(function(m) {
+      var initials = (m.artist_name || '?').split(' ').filter(Boolean).map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || '?';
+      var avatarHtml = m.artist_avatar_url
+        ? '<img src="' + m.artist_avatar_url + '" alt="" onerror="this.style.display=\'none\'">'
+        : initials;
+      var roleLabel = m.role ? (m.role.charAt(0).toUpperCase() + m.role.slice(1)) : '';
+      return '<div class="membership-card">' +
+        '<div class="membership-avatar">' + avatarHtml + '</div>' +
+        '<div class="membership-info">' +
+          '<div class="membership-name">' + escapeHtml(m.artist_name || '') + '</div>' +
+          '<div class="membership-role">' + roleLabel + '</div>' +
+        '</div>' +
+        '<button class="membership-open-btn" onclick="window.location.href=\'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(m.artist_id) + '\'">Open dashboard</button>' +
+        '</div>';
+    }).join('');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
   }
 
   function copyInviteLink() {
@@ -805,7 +931,6 @@
       .then(function(data) {
         if (!data) return;
         var user = data.user || data;
-        if (user.role === 'fan') { window.location.replace('dropsub-fan-dashboard.html'); return; }
 
         _myUserId = user.id;
 
@@ -815,16 +940,18 @@
         if (name)  document.getElementById('dropdownName').textContent  = name;
         if (email) document.getElementById('dropdownEmail').textContent = email;
 
+        // Always fetch memberships for welcome banner and membership cards
+        fetchMemberships();
+
         var artist = user.artist;
         if (artist && artist.id) {
           _artistId = artist.id;
           loadTeam();
         } else {
-          // User is on a team but not the owner — try to find their artist via team membership
-          // For now, show an error state
+          // Non-owner: hide the owner-only sections
           document.getElementById('teamSkeleton').style.display = 'none';
-          document.getElementById('teamError').style.display    = 'block';
-          showToast('No artist account linked.', 'error');
+          document.getElementById('teamPanel').style.display    = 'none';
+          document.getElementById('invitePanel').style.display  = 'none';
         }
 
         // Admin nav links (visible to admins only)

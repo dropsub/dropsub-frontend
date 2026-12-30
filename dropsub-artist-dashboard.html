@@ -845,6 +845,19 @@
     }
     .collab-modal-close:hover { color: #0E0E0E; border-color: #DFDDDA; }
 
+    /* ── WELCOME BANNER ─────────────────────────── */
+    .welcome-banner { background: #0a0f1e; border: 1.5px solid #50C878; border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; display: none; align-items: flex-start; gap: 12px; }
+    .welcome-banner.show { display: flex; }
+    .welcome-banner-text { flex: 1; font-size: .82rem; color: #F0EEE9; line-height: 1.6; }
+    .welcome-banner-btn { padding: 7px 14px; background: #50C878; color: #0E0E0E; border: none; border-radius: 6px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; }
+    .welcome-banner-btn:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+    .welcome-banner-dismiss { background: none; border: none; color: #5A5651; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 2px; flex-shrink: 0; }
+    /* ── TEAM MEMBER MODE ───────────────────────── */
+    .team-member-badge { display: inline-block; font-size: .65rem; font-weight: 700; background: #50C878; color: #0E0E0E; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: .03em; }
+    .artist-switcher-wrap { padding: 8px 16px; }
+    .artist-switcher { width: 100%; background: #DFDDDA; border: 1px solid #2B2B2B; border-radius: 6px; padding: 7px 10px; font-size: .78rem; color: #0E0E0E; font-family: inherit; cursor: pointer; outline: none; }
+    .artist-switcher:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+
     /* ── TOAST ────────────────────────────────── */
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
@@ -1046,6 +1059,13 @@
   <div class="main">
     <div class="content-scroll">
 
+      <!-- ── WELCOME BANNER ─── -->
+      <div class="welcome-banner" id="welcomeBanner">
+        <div class="welcome-banner-text" id="welcomeBannerText"></div>
+        <button class="welcome-banner-btn" id="welcomeBannerBtn" style="display:none">Open team dashboard</button>
+        <button class="welcome-banner-dismiss" onclick="dismissWelcomeBanner()" aria-label="Dismiss">&#x2715;</button>
+      </div>
+
       <!-- Stats row -->
       <div class="stats-row">
         <div class="stat-card" onclick="window.location.href='dropsub-artist-analytics.html'" style="cursor:pointer">
@@ -1148,7 +1168,7 @@
           </div>
 
           <!-- Banking & Tax -->
-          <div class="panel">
+          <div class="panel" id="bankingTaxPanel">
             <div class="panel-header">
               <div class="panel-title"><i data-lucide="landmark"></i> Banking &amp; Tax</div>
               <span id="taxStatusBadge" class="tax-status not-submitted">● Not submitted</span>
@@ -1347,6 +1367,9 @@
       </div>
     </div>
     <div id="rightsWrap" style="margin:12px 20px 0;"></div>
+    <div id="needsReviewNotice" style="display:none;margin:10px 20px 0;padding:9px 12px;background:rgba(80,200,120,.1);border:1px solid rgba(80,200,120,.3);border-radius:7px;font-size:.77rem;color:#0E0E0E;line-height:1.5;">
+      <strong>Needs review:</strong> Your uploads will be submitted for review before they are published.
+    </div>
     <div class="modal-footer">
       <button class="mfooter-btn cancel" onclick="closeUploadModal()">Cancel</button>
       <button class="mfooter-btn submit" id="submitUploadBtn" onclick="doUpload()" disabled style="opacity:.45;cursor:not-allowed;"><i data-lucide="upload"></i> Upload & Archive</button>
@@ -1653,6 +1676,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  // ── Team membership state ────────────────────────
+  var _teamMemberships = [];
+  var _activeMembership = null;
+  var _requestedArtistId = (new URLSearchParams(window.location.search)).get('artist_id') || null;
+
   // ── Folder data ──────────────────────────────────
   var _currentFolders = [];
   var _dropsView = 'active'; // 'active' | 'archived'
@@ -1962,6 +1990,8 @@
     if (pd) pd.textContent = 'Visible to anyone browsing your page';
     var btn = document.getElementById('submitUploadBtn');
     if (btn) { btn.disabled = true; btn.style.opacity = '.45'; btn.style.cursor = 'not-allowed'; }
+    var nrn = document.getElementById('needsReviewNotice');
+    if (nrn) nrn.style.display = (_activeMembership && !_activeMembership.can_publish) ? '' : 'none';
   }
   document.getElementById('uploadModal').addEventListener('click', function(e) {
     if (e.target === this) closeUploadModal();
@@ -2747,11 +2777,19 @@
   // ── Auth / user profile ──────────────────────────
   function applyProfile(user) {
     var profileName = user.full_name || user.name || user.username || '';
-    var artistName  = (user.artist && user.artist.name) || profileName;
     var email       = user.email || '';
     var role        = user.role || '';
-    var artistId    = user.artist ? user.artist.id : (user.artist_id || null);
-    var avatarUrl   = (user.artist && user.artist.avatar_url) || user.avatar_url || '';
+
+    var artistName, artistId, avatarUrl;
+    if (_activeMembership) {
+      artistId   = _activeMembership.artist_id;
+      artistName = _activeMembership.artist_name || profileName;
+      avatarUrl  = _activeMembership.artist_avatar_url || '';
+    } else {
+      artistName = (user.artist && user.artist.name) || profileName;
+      artistId   = user.artist ? user.artist.id : (user.artist_id || null);
+      avatarUrl  = (user.artist && user.artist.avatar_url) || user.avatar_url || '';
+    }
     var initials    = profileName.split(' ').filter(Boolean)
       .map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || '?';
 
@@ -2795,10 +2833,84 @@
       qrSub.textContent = 'Scan this code with your phone camera to access the mobile upload page for your '
         + (displayName || 'archive') + ' archive.';
     }
+    if (_activeMembership) {
+      applyTeamMemberMode(_activeMembership, _teamMemberships);
+    }
+
     if (artistId) {
       fetchDashboardStats();
       fetchTaxStatus();
       initQRCodes();
+    }
+  }
+
+  function applyTeamMemberMode(membership, allMemberships) {
+    // Sidebar: add "Team member" badge
+    var nameEl = document.querySelector('[data-shell="artist-name"]');
+    if (nameEl && !document.getElementById('teamMemberBadge')) {
+      nameEl.textContent = membership.artist_name || '';
+      var badge = document.createElement('span');
+      badge.id = 'teamMemberBadge';
+      badge.className = 'team-member-badge';
+      badge.textContent = 'Team member';
+      nameEl.appendChild(badge);
+    }
+
+    // Hide owner-only nav items: Payouts, Team Access
+    document.querySelectorAll('a[href="dropsub-payout-settings.html"]').forEach(function(el) {
+      el.style.display = 'none';
+    });
+    document.querySelectorAll('a[href="dropsub-team-access.html"]').forEach(function(el) {
+      el.style.display = 'none';
+    });
+
+    // Hide owner-only panels
+    var bankingPanel = document.getElementById('bankingTaxPanel');
+    if (bankingPanel) bankingPanel.style.display = 'none';
+
+    // Switcher: if more than one membership, add a dropdown under the artist name
+    if (allMemberships && allMemberships.length > 1) {
+      var sidebarMini = document.querySelector('.artist-mini-top');
+      if (sidebarMini && !document.getElementById('artistSwitcher')) {
+        var wrap = document.createElement('div');
+        wrap.className = 'artist-switcher-wrap';
+        var sel = document.createElement('select');
+        sel.className = 'artist-switcher';
+        sel.id = 'artistSwitcher';
+        allMemberships.forEach(function(m) {
+          var opt = document.createElement('option');
+          opt.value = m.artist_id;
+          opt.textContent = m.artist_name || m.artist_id;
+          if (m.artist_id === membership.artist_id) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', function() {
+          window.location.href = 'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(sel.value);
+        });
+        wrap.appendChild(sel);
+        sidebarMini.parentNode.insertBefore(wrap, sidebarMini.nextSibling);
+      }
+    }
+
+    // After the shell runs, re-apply the team artist name/avatar
+    var origLoad = window.DropSubShell && window.DropSubShell._load;
+    if (origLoad) {
+      window.DropSubShell._load = function() {
+        return origLoad.call(window.DropSubShell).then(function() {
+          var el = document.querySelector('[data-shell="artist-name"]');
+          if (el) {
+            el.textContent = membership.artist_name || '';
+            var existing = document.getElementById('teamMemberBadge');
+            if (!existing) {
+              var b = document.createElement('span');
+              b.id = 'teamMemberBadge';
+              b.className = 'team-member-badge';
+              b.textContent = 'Team member';
+              el.appendChild(b);
+            }
+          }
+        });
+      };
     }
   }
 
@@ -2950,33 +3062,77 @@
       try { applyProfile(JSON.parse(cached)); } catch (e) {}
     }
 
-    fetch('https://api.dropsub.com/api/auth/me', {
+    var meReq = fetch('https://api.dropsub.com/api/auth/me', {
       headers: { 'Authorization': 'Bearer ' + token },
-    })
-      .then(function(res) {
-        if (res.status === 401) {
-          localStorage.removeItem('access_token');
-          sessionStorage.removeItem('access_token');
-          sessionStorage.removeItem('ds_profile');
-          window.location.replace('dropsub-login.html');
-          return null;
-        }
-        return res.json();
-      })
-      .then(function(data) {
+    }).then(function(res) {
+      if (res.status === 401) {
+        localStorage.removeItem('access_token');
+        sessionStorage.removeItem('access_token');
+        sessionStorage.removeItem('ds_profile');
+        window.location.replace('dropsub-login.html');
+        return null;
+      }
+      return res.json();
+    });
+
+    var membersReq = fetch('https://api.dropsub.com/api/team/my-memberships', {
+      headers: { 'Authorization': 'Bearer ' + token },
+    }).then(function(res) { return res.ok ? res.json() : { memberships: [], newly_joined: [] }; })
+      .catch(function() { return { memberships: [], newly_joined: [] }; });
+
+    Promise.all([meReq, membersReq])
+      .then(function(results) {
+        var data  = results[0];
+        var mdata = results[1];
         if (!data) return;
         var user = data.user || data;
 
-        if (user.role === 'fan') {
+        _teamMemberships = (mdata && mdata.memberships) || [];
+
+        if (_requestedArtistId) {
+          var match = null;
+          for (var i = 0; i < _teamMemberships.length; i++) {
+            if (_teamMemberships[i].artist_id === _requestedArtistId) { match = _teamMemberships[i]; break; }
+          }
+          _activeMembership = match || null;
+        }
+
+        if (user.role === 'fan' && !_activeMembership) {
           window.location.replace('dropsub-fan-dashboard.html');
           return;
         }
 
-        // Cache for instant display on next page load
         sessionStorage.setItem('ds_profile', JSON.stringify(user));
         applyProfile(user);
+
+        var newlyJoined = (data.user && data.user.newly_joined) || (mdata && mdata.newly_joined) || [];
+        showWelcomeBanner(newlyJoined);
       })
       .catch(function() { /* network error — cached profile already applied */ });
+  }
+
+  function showWelcomeBanner(newly_joined) {
+    if (!newly_joined || !newly_joined.length) return;
+    var entry = newly_joined[0];
+    var key = 'ds_wb_' + entry.artist_id;
+    if (sessionStorage.getItem(key)) return;
+    var banner = document.getElementById('welcomeBanner');
+    var text   = document.getElementById('welcomeBannerText');
+    var btn    = document.getElementById('welcomeBannerBtn');
+    if (!banner || !text) return;
+    var roleLabel = entry.role ? (entry.role.charAt(0).toUpperCase() + entry.role.slice(1)) : 'Team member';
+    text.textContent = 'You joined ' + (entry.artist_name || 'a team') + ' as ' + roleLabel + '.';
+    btn.style.display = '';
+    btn.onclick = function() {
+      sessionStorage.setItem(key, '1');
+      window.location.href = 'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(entry.artist_id);
+    };
+    banner.classList.add('show');
+  }
+
+  function dismissWelcomeBanner() {
+    var banner = document.getElementById('welcomeBanner');
+    if (banner) banner.classList.remove('show');
   }
 
   function saveProfile(updates) {
