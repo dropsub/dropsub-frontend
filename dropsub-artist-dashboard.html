@@ -941,6 +941,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
+<script src="dropsub-nav.js?v=20261230b"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script src="dropsub-rights.js?v=20261229b"></script>
@@ -966,11 +967,7 @@
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
   <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
-    <div class="nav-tabs">
-      <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>
-      <a class="nav-tab" href="dropsub-discover.html">Discover</a>
-      <a class="nav-tab active" href="#">Dashboard</a>
-    </div>
+    <div class="nav-tabs" id="mainNav"></div>
   </div>
   <div class="topnav-right">
     <div class="notif-btn" onclick="showToast('3 new subscriber notifications')"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
@@ -2797,17 +2794,7 @@
     if (profileName) document.getElementById('dropdownName').textContent = profileName;
     if (email) document.getElementById('dropdownEmail').textContent = email;
 
-    // Admin nav tab (visible to admins only)
     if (user.is_admin) {
-      var navTabs = document.querySelector('.nav-tabs');
-      if (navTabs && !document.getElementById('adminNavTab')) {
-        var adminTab = document.createElement('a');
-        adminTab.className = 'nav-tab';
-        adminTab.id = 'adminNavTab';
-        adminTab.href = 'dropsub-admin.html';
-        adminTab.textContent = 'Admin';
-        navTabs.appendChild(adminTab);
-      }
       // Admin link in left-nav (mobile hamburger menu)
       var leftNav = document.querySelector('.left-nav');
       if (leftNav && !document.getElementById('adminLeftNavLink')) {
@@ -3317,6 +3304,7 @@
   ];
 
   // ── Init ─────────────────────────────────────────
+  DropSubNav.mount('#mainNav');
   fetchArtistFolders();
   renderChart();
   renderActivity();

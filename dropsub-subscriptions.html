@@ -381,6 +381,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
+<script src="dropsub-nav.js?v=20261230b"></script>
 <script>
   (function() {
     var token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
@@ -394,12 +395,7 @@
     <a class="logo" href="dropsub-fan-dashboard.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
   <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
-    <nav class="nav-links">
-      <a class="nav-link" href="dropsub-fan-dashboard.html">My Artists</a>
-      <a class="nav-link" href="#">Discover</a>
-      <a class="nav-link active" href="dropsub-subscriptions.html">Subscriptions</a>
-      <a class="nav-link" href="#">Drops</a>
-    </nav>
+    <nav class="nav-links" id="mainNav"></nav>
   </div>
   <div class="topnav-right">
     <div class="search-bar">
@@ -765,23 +761,12 @@
           }
           avatar.title = name;
         }
-        // Admin nav link (visible to admins only)
-        if (user.is_admin) {
-          var navLinks = document.querySelector('nav.nav-links');
-          if (navLinks && !document.getElementById('adminNavTab')) {
-            var adminTab = document.createElement('a');
-            adminTab.className = 'nav-link';
-            adminTab.id = 'adminNavTab';
-            adminTab.href = 'dropsub-admin.html';
-            adminTab.textContent = 'Admin';
-            navLinks.appendChild(adminTab);
-          }
-        }
       })
       .catch(function() {});
   }
 
   // ── Init ─────────────────────────────────────────────────────
+  DropSubNav.mount('#mainNav');
   fetchUserProfile();
   loadSubscriptions();
 </script>

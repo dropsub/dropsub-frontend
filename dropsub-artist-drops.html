@@ -375,6 +375,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
+<script src="dropsub-nav.js?v=20261230b"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -395,11 +396,7 @@
         <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;">
       </span>
     </a>
-    <div class="nav-tabs">
-      <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>
-      <a class="nav-tab" href="dropsub-discover.html">Discover</a>
-      <a class="nav-tab active" href="dropsub-artist-dashboard.html">Dashboard</a>
-    </div>
+    <div class="nav-tabs" id="mainNav"></div>
   </div>
   <div class="topnav-right">
     <div class="notif-btn"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
@@ -1473,6 +1470,7 @@
 
   // ── Init ───────────────────────────────────────────────────────
   readUrlState();
+  DropSubNav.mount('#mainNav');
   fetchUserProfile();
   fetchArtistFolders();
 

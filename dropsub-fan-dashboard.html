@@ -739,6 +739,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
+<script src="dropsub-nav.js?v=20261230b"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -754,10 +755,7 @@
     <a class="logo" href="dropsub-landing.html" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
   <span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;"><img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height: 36px; width: auto; vertical-align: middle;"></span>
 </a>
-    <nav class="nav-links">
-      <div class="nav-link active">Following</div>
-      <a class="nav-link" href="dropsub-discover.html">Discover</a>
-    </nav>
+    <nav class="nav-links" id="mainNav"></nav>
   </div>
   <div class="topnav-right">
     <div class="search-bar">
@@ -1525,30 +1523,6 @@
         var dropEmail = document.getElementById('dropdownEmail');
         if (dropName)  dropName.textContent  = name  || 'N/A';
         if (dropEmail) dropEmail.textContent = email || 'N/A';
-        // Inject Artist Dashboard tab for non-fan roles
-        if (u.role && u.role !== 'fan') {
-          var navLinks = document.querySelector('nav.nav-links');
-          if (navLinks && !document.getElementById('artistDashTab')) {
-            var tab = document.createElement('a');
-            tab.className = 'nav-link';
-            tab.id = 'artistDashTab';
-            tab.href = 'dropsub-artist-dashboard.html';
-            tab.textContent = 'Dashboard';
-            navLinks.appendChild(tab);
-          }
-        }
-        // Inject Admin tab for admins
-        if (u.is_admin) {
-          var navLinks = document.querySelector('nav.nav-links');
-          if (navLinks && !document.getElementById('adminNavTab')) {
-            var adminTab = document.createElement('a');
-            adminTab.className = 'nav-link';
-            adminTab.id = 'adminNavTab';
-            adminTab.href = 'dropsub-admin.html';
-            adminTab.textContent = 'Admin';
-            navLinks.appendChild(adminTab);
-          }
-        }
       })
       .catch(function() { /* network error — stay on page, keep default initials */ });
   }
@@ -2181,6 +2155,7 @@
   document.getElementById('featuredTags').innerHTML     = '';
   document.getElementById('fileTableBody').innerHTML    =
     '<tr><td colspan="7" style="text-align:center;padding:36px 0;color:#5A5651;font-size:.82rem;">Loading your artists…</td></tr>';
+  DropSubNav.mount('#mainNav');
   fetchUserProfile();
   fetchFollowing();
   loadFanStats();

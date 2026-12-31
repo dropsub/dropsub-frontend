@@ -210,6 +210,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
+<script src="dropsub-nav.js?v=20261230b"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -230,11 +231,7 @@
         <img src="https://dropsub-media.s3.amazonaws.com/brand/d_mark_white.png" alt="DropSub" style="height:36px;width:auto;vertical-align:middle;">
       </span>
     </a>
-    <div class="nav-tabs">
-      <a class="nav-tab" href="dropsub-fan-dashboard.html">Following</a>
-      <a class="nav-tab" href="dropsub-discover.html">Discover</a>
-      <a class="nav-tab active" href="dropsub-artist-dashboard.html">Dashboard</a>
-    </div>
+    <div class="nav-tabs" id="mainNav"></div>
   </div>
   <div class="topnav-right">
     <div class="notif-btn"><i data-lucide="bell"></i><div class="notif-dot"></div></div>
@@ -648,17 +645,7 @@
         if (name)  document.getElementById('dropdownName').textContent  = name;
         if (email) document.getElementById('dropdownEmail').textContent = email;
 
-        // Admin nav links
         if (user.is_admin) {
-          var navTabs = document.querySelector('.nav-tabs');
-          if (navTabs && !document.getElementById('adminNavTab')) {
-            var adminTab = document.createElement('a');
-            adminTab.className = 'nav-tab';
-            adminTab.id = 'adminNavTab';
-            adminTab.href = 'dropsub-admin.html';
-            adminTab.textContent = 'Admin';
-            navTabs.appendChild(adminTab);
-          }
           var leftNav = document.getElementById('leftNav');
           if (leftNav && !document.getElementById('adminLeftNavLink')) {
             var adminNavLink = document.createElement('a');
@@ -686,6 +673,7 @@
       .catch(function() {});
   }
 
+  DropSubNav.mount('#mainNav');
   fetchUserProfile();
 </script>
 <script src="dropsub-artist-shell.js"></script>
