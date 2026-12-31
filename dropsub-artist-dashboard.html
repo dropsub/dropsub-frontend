@@ -1506,7 +1506,7 @@
           <input type="text" id="editFolderTags" placeholder="e.g. rock, alternative, live"/>
           <div style="font-size:.68rem;color:#5A5651;margin-top:2px;">Separate tags with commas or spaces. # is added automatically.</div>
         </div>
-        <div class="mfield">
+        <div class="mfield" id="editTierField">
           <label>ACCESS TIER</label>
           <div class="tier-selector">
             <div class="tier-opt" id="etierFree" onclick="selectEditTier('free')">
@@ -1532,7 +1532,7 @@
             </div>
           </div>
         </div>
-        <div class="mfield">
+        <div class="mfield" id="editVisibilityField">
           <label>VISIBILITY</label>
           <select id="editFolderVisibility">
             <option value="true"><i data-lucide="globe"></i> Public</option>
@@ -1720,10 +1720,14 @@
     })
     .then(function(r) {
       console.log('[fetchArtistFolders] response status:', r.status);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!r.ok) return r.json().then(function(d) {
+        if (!_handleKnownCode(d && d.code)) renderFolders([]);
+        return null;
+      }).catch(function() { renderFolders([]); return null; });
       return r.json();
     })
     .then(function(data) {
+      if (!data) return;
       console.log('[fetchArtistFolders] raw response:', data);
       var folders = data.folders || [];
       renderFolders(folders);
@@ -2211,7 +2215,7 @@
     })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
     .then(function(result) {
-      if (!result.ok) { showToast(result.data.error || 'Could not update pin'); return; }
+      if (!result.ok) { if (!_handleKnownCode(result.data.code)) showToast(result.data.error || 'Could not update pin'); return; }
       _currentFolders[idx] = Object.assign({}, _currentFolders[idx], { is_pinned: result.data.folder.is_pinned });
       renderFolders(_currentFolders);
       showToast(result.data.folder.is_pinned ? 'Folder pinned' : 'Folder unpinned');
@@ -2341,6 +2345,12 @@
     return 'Details: ' + step + (status ? ', status ' + status : '') + '.';
   }
 
+  var _UPLOAD_CODE_MSG = {
+    NOT_TEAM_MEMBER:        'You no longer have access to this team.',
+    INSUFFICIENT_PERMISSION: 'Your access level does not include this action.',
+    ARTIST_ID_REQUIRED:     'Choose which artist this upload is for.'
+  };
+
   function uploadEditFiles(files, inputEl) {
     if (!files || !files.length) return;
     var f = _currentFolders[_editFolderIdx];
@@ -2363,6 +2373,7 @@
 
     DropSubUpload.uploadBatch(fileArr, {
       folderId:      f.id,
+      artistId:      window._currentArtistId || null,
       rightsPayload: editPayload,
       concurrency:   2,
       onProgress: function (p) {
@@ -2386,32 +2397,32 @@
       } else {
         var firstErr = result.errors[0] || {};
         var errCode  = firstErr.code || '';
-        lbl.textContent = 'Upload failed';
+        lbl.textContent = _UPLOAD_CODE_MSG[errCode] || 'Upload failed';
         lbl.style.color = 'var(--error)';
-        var detailTxt = buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
+        var detailTxt = DropSubUpload.describeError(firstErr) || buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
         if (dtl && detailTxt) { dtl.textContent = detailTxt; dtl.style.display = ''; }
         setTimeout(function () { status.style.display = 'none'; if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; } }, 5000);
         if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
           _editRights.handleBackendError(errCode);
         } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
           showToast('The upload could not reach storage. Check your connection and try again.');
-        } else {
+        } else if (!_UPLOAD_CODE_MSG[errCode]) {
           showToast('Upload failed. Please try again.');
         }
       }
     }).catch(function (err) {
       if (inputEl) inputEl.value = '';
-      lbl.textContent = 'Upload failed';
+      lbl.textContent = _UPLOAD_CODE_MSG[err.code] || 'Upload failed';
       lbl.style.color = 'var(--error)';
       var errCode  = err.code  || '';
-      var detailTxt = buildDetail(err.stage || '', err.status || '', errCode);
+      var detailTxt = DropSubUpload.describeError(err) || buildDetail(err.stage || '', err.status || '', errCode);
       if (dtl && detailTxt) { dtl.textContent = detailTxt; dtl.style.display = ''; }
       setTimeout(function () { status.style.display = 'none'; if (dtl) { dtl.style.display = 'none'; dtl.textContent = ''; } }, 5000);
       if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
         _editRights.handleBackendError(errCode);
       } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
         showToast('The upload could not reach storage. Check your connection and try again.');
-      } else {
+      } else if (!_UPLOAD_CODE_MSG[errCode]) {
         showToast('Upload failed. Please try again.');
       }
     });
@@ -2451,7 +2462,7 @@
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
     .then(function(result) {
       btn.disabled = false; btn.textContent = 'Save changes';
-      if (!result.ok) { showToast('Save failed: ' + (result.data.error || 'unknown error')); return; }
+      if (!result.ok) { if (!_handleKnownCode(result.data.code)) showToast('Save failed: ' + (result.data.error || 'unknown error')); return; }
       var updated = result.data.folder || result.data;
       _currentFolders[_editFolderIdx] = Object.assign({}, _currentFolders[_editFolderIdx], updated);
       renderFolders(_currentFolders);
@@ -2518,7 +2529,7 @@
     })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
     .then(function(result) {
-      if (!result.ok) { showToast('Delete failed: ' + (result.data.error || 'unknown error')); return; }
+      if (!result.ok) { if (!_handleKnownCode(result.data.code)) showToast('Delete failed: ' + (result.data.error || 'unknown error')); return; }
       _currentFolders.splice(idx, 1);
       renderFolders(_currentFolders);
       showToast('Folder deleted');
@@ -2540,7 +2551,7 @@
     })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
     .then(function(result) {
-      if (!result.ok) { showToast('Archive failed: ' + (result.data.error || 'unknown error')); return; }
+      if (!result.ok) { if (!_handleKnownCode(result.data.code)) showToast('Archive failed: ' + (result.data.error || 'unknown error')); return; }
       _currentFolders.splice(idx, 1);
       renderFolders(_currentFolders);
       showToast('"' + f.name + '" archived');
@@ -2561,7 +2572,7 @@
     })
     .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
     .then(function(result) {
-      if (!result.ok) { showToast('Restore failed: ' + (result.data.error || 'unknown error')); return; }
+      if (!result.ok) { if (!_handleKnownCode(result.data.code)) showToast('Restore failed: ' + (result.data.error || 'unknown error')); return; }
       _currentFolders.splice(idx, 1);
       renderFolders(_currentFolders);
       showToast('"' + f.name + '" restored to Drops');
@@ -2605,18 +2616,25 @@
       is_public: _uploadIsPublic,
       description: (document.getElementById('newFolderDesc').value || '').trim()
     };
+    if (window._currentArtistId) payload.artist_id = window._currentArtistId;
     fetch('https://api.dropsub.com/api/folders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       body: JSON.stringify(payload)
     })
-    .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(r) {
+      if (!r.ok) return r.json().then(function(d) {
+        if (_handleKnownCode(d && d.code)) return null;
+        return Promise.reject(r.status);
+      });
+      return r.json();
+    })
     .then(function(data) {
+      if (!data) return;
       var folderId = (data.folder && data.folder.id) || data.id || null;
       _performUpload(folderId);
     })
     .catch(function() {
-      // Folder API unavailable — proceed without folder_id
       _performUpload(null);
     });
   }
@@ -2642,6 +2660,7 @@
 
     DropSubUpload.uploadBatch(files, {
       folderId:      folderId,
+      artistId:      window._currentArtistId || null,
       rightsPayload: rightsPayload,
       concurrency:   2,
       onProgress: function (pct) {
@@ -2665,30 +2684,30 @@
         var firstErr = result.errors[0] || {};
         var errCode  = firstErr.code || '';
         progressLbl.style.color = '#ff4f6a';
-        progressLbl.textContent = 'Upload failed';
+        progressLbl.textContent = _UPLOAD_CODE_MSG[errCode] || 'Upload failed';
         btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
-        var detailTxt = buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
+        var detailTxt = DropSubUpload.describeError(firstErr) || buildDetail(firstErr.stage || '', firstErr.status || '', errCode);
         if (progressDetail && detailTxt) { progressDetail.textContent = detailTxt; progressDetail.style.display = ''; }
         if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
           _uploadRights.handleBackendError(errCode);
         } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
           showToast('The upload could not reach storage. Check your connection and try again.');
-        } else {
+        } else if (!_UPLOAD_CODE_MSG[errCode]) {
           showToast('Upload failed. Please try again.');
         }
       }
     }).catch(function (err) {
       progressLbl.style.color = '#ff4f6a';
-      progressLbl.textContent = 'Upload failed';
+      progressLbl.textContent = _UPLOAD_CODE_MSG[err.code] || 'Upload failed';
       btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
       var errCode   = err.code  || '';
-      var detailTxt = buildDetail(err.stage || '', err.status || '', errCode);
+      var detailTxt = DropSubUpload.describeError(err) || buildDetail(err.stage || '', err.status || '', errCode);
       if (progressDetail && detailTxt) { progressDetail.textContent = detailTxt; progressDetail.style.display = ''; }
       if (errCode === 'RIGHTS_CONFIRMATION_REQUIRED' || errCode === 'ATTESTATION_VERSION_MISMATCH') {
         _uploadRights.handleBackendError(errCode);
       } else if (errCode === 'S3_ERROR' || errCode === 'S3_NETWORK') {
         showToast('The upload could not reach storage. Check your connection and try again.');
-      } else {
+      } else if (!_UPLOAD_CODE_MSG[errCode]) {
         showToast('Upload failed. Please try again.');
       }
     });
@@ -2864,6 +2883,40 @@
     var bankingPanel = document.getElementById('bankingTaxPanel');
     if (bankingPanel) bankingPanel.style.display = 'none';
 
+    // Hide earnings (revenue stat card and earnings chart) from all team members
+    document.querySelectorAll('.stat-card').forEach(function(card) {
+      if (card.querySelector('#statRevValue')) card.style.display = 'none';
+    });
+    var earningsChartEl = document.getElementById('earningsChart');
+    if (earningsChartEl) {
+      var ep = earningsChartEl.parentNode;
+      while (ep && !ep.classList.contains('panel')) ep = ep.parentNode;
+      if (ep) ep.style.display = 'none';
+    }
+
+    // manage_content members: further restrictions
+    if ((membership.permission || 'manage_content') === 'manage_content') {
+      document.querySelectorAll('a[href="dropsub-artist-analytics.html"]').forEach(function(el) { el.style.display = 'none'; });
+      document.querySelectorAll('a[href="dropsub-artist-subscribers.html"]').forEach(function(el) { el.style.display = 'none'; });
+      document.querySelectorAll('a[href="dropsub-artist-profile.html"]').forEach(function(el) { el.style.display = 'none'; });
+      document.querySelectorAll('.stat-card').forEach(function(card) {
+        if (card.querySelector('#statSubsValue')) card.style.display = 'none';
+      });
+      document.querySelectorAll('.mini-stat[onclick*="subscribers"]').forEach(function(el) { el.style.display = 'none'; });
+      var artistProfileMenuItem = document.querySelector('.user-dropdown-item[onclick*="artist-profile"]');
+      if (artistProfileMenuItem) artistProfileMenuItem.style.display = 'none';
+      var deleteItem = document.querySelector('.more-menu-item.danger');
+      if (deleteItem) deleteItem.style.display = 'none';
+      var archiveItem = document.getElementById('moreMenuArchive');
+      if (archiveItem) archiveItem.style.display = 'none';
+      var editTierFld = document.getElementById('editTierField');
+      if (editTierFld) editTierFld.style.display = 'none';
+      var editPriceRow = document.getElementById('epriceRow');
+      if (editPriceRow) editPriceRow.style.display = 'none';
+      var editVisFld = document.getElementById('editVisibilityField');
+      if (editVisFld) editVisFld.style.display = 'none';
+    }
+
     // Switcher: if more than one membership, add a dropdown under the artist name
     if (allMemberships && allMemberships.length > 1) {
       var sidebarMini = document.querySelector('.artist-mini-top');
@@ -2958,6 +3011,13 @@
     if (b) b.style.display = 'block';
   }
 
+  function _handleKnownCode(code) {
+    if (code === 'NOT_TEAM_MEMBER')        { showAccessDenied(); return true; }
+    if (code === 'INSUFFICIENT_PERMISSION'){ showToast('Your access level does not include this action.'); return true; }
+    if (code === 'ARTIST_ID_REQUIRED')     { window.location.replace('dropsub-team-access.html'); return true; }
+    return false;
+  }
+
   function fetchDashboardStats() {
     if (!window._currentArtistId) return;
     var cacheKey = 'ds_stats_' + window._currentArtistId;
@@ -2970,8 +3030,8 @@
       headers: { 'Authorization': 'Bearer ' + token }
     })
     .then(function(r) {
-      if (r.status === 403) { showAccessDenied(); return null; }
-      return r.ok ? r.json() : null;
+      if (!r.ok) return r.json().then(function(d) { _handleKnownCode(d && d.code); return null; }).catch(function() { return null; });
+      return r.json();
     })
     .then(function(data) {
       if (!data || !data.stats) {
@@ -3099,9 +3159,23 @@
           _activeMembership = match || null;
         }
 
-        if (user.role === 'fan' && !user.is_admin && !_activeMembership) {
-          window.location.replace('dropsub-fan-dashboard.html');
-          return;
+        if (user.role === 'fan' && !user.is_admin) {
+          if (!_requestedArtistId) {
+            if (_teamMemberships.length === 1) {
+              _activeMembership = _teamMemberships[0];
+              _requestedArtistId = _teamMemberships[0].artist_id;
+              history.replaceState(null, '', '?artist_id=' + encodeURIComponent(_requestedArtistId));
+            } else if (_teamMemberships.length > 1) {
+              window.location.replace('dropsub-team-access.html');
+              return;
+            } else {
+              window.location.replace('dropsub-fan-dashboard.html');
+              return;
+            }
+          } else if (!_activeMembership) {
+            showAccessDenied();
+            return;
+          }
         }
 
         sessionStorage.setItem('ds_profile', JSON.stringify(user));
@@ -3275,7 +3349,7 @@
       btn.disabled = false;
       btn.textContent = 'Create Drop';
       if (!res.ok) {
-        showToast('Error: ' + (res.data.error || 'Could not create folder'));
+        if (!_handleKnownCode(res.data.code)) showToast('Error: ' + (res.data.error || 'Could not create folder'));
         return;
       }
       closeCreateModal();

@@ -55,6 +55,7 @@
   function uploadFile(file, opts) {
     opts = opts || {};
     var folderId      = opts.folderId      || null;
+    var artistId      = opts.artistId      || null;
     var rightsPayload = opts.rightsPayload  || null;
     var onProgress    = typeof opts.onProgress === 'function' ? opts.onProgress : null;
     var mode          = opts.mode          || 'artist';
@@ -82,7 +83,10 @@
       content_type: file.type || 'application/octet-stream',
       size:         file.size
     };
-    if (mode === 'artist') presignBody.folder_id = folderId || undefined;
+    if (mode === 'artist') {
+      presignBody.folder_id = folderId || undefined;
+      if (artistId) presignBody.artist_id = artistId;
+    }
     if (mode === 'mobile' && folderId) presignBody.folder_id = folderId;
     if (rightsPayload) {
       presignBody.rights_confirmed      = rightsPayload.rights_confirmed;
@@ -142,7 +146,10 @@
       if (onProgress) onProgress(98);
       var completeBody = { key: key, original_name: file.name };
       if (rightsPayload && rightsPayload.batch_id) completeBody.batch_id = rightsPayload.batch_id;
-      if (mode === 'artist') completeBody.folder_id = folderId || undefined;
+      if (mode === 'artist') {
+        completeBody.folder_id = folderId || undefined;
+        if (artistId) completeBody.artist_id = artistId;
+      }
       if (mode === 'mobile' && folderId) completeBody.folder_id = folderId;
       return apiPost(completePath, completeBody, skipAuth).catch(function (err) {
         err.stage = 'complete';
@@ -182,6 +189,7 @@
 
       return uploadFile(file, {
         folderId:      opts.folderId,
+        artistId:      opts.artistId,
         rightsPayload: opts.rightsPayload,
         mode:          opts.mode,
         mobileToken:   opts.mobileToken,

@@ -1,4 +1,4 @@
-// dropsub-nav.js  v20261230c
+// dropsub-nav.js  v20261230d
 // Shared top-nav component. Call DropSubNav.mount(containerSelector, options).
 // options.me          - pre-fetched /api/auth/me response (skips fetch)
 // options.memberships - pre-fetched /api/team/my-memberships response (skips fetch)
@@ -85,7 +85,11 @@
 
       var dashHref = null;
       if (user.artist) {
-        dashHref = 'dropsub-artist-dashboard.html';
+        if (user.role === 'fan' && user.artist.id) {
+          dashHref = 'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(user.artist.id);
+        } else {
+          dashHref = 'dropsub-artist-dashboard.html';
+        }
       } else if (memberships.length === 1) {
         dashHref = 'dropsub-artist-dashboard.html?artist_id=' + encodeURIComponent(memberships[0].artist_id);
       } else if (memberships.length > 1) {
