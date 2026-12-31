@@ -733,7 +733,7 @@
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="dropsub-session.js?v=20261230a"></script>
-  <script src="dropsub-nav.js?v=20261230b"></script>
+  <script src="dropsub-nav.js?v=20261230c"></script>
   <script src="dropsub-auth.js"></script>
   <script src="dropsub-notifications.js"></script>
   <script src="dropsub-rights.js?v=20261229b"></script>
@@ -1050,7 +1050,7 @@
       if (parts.length >= 2)       initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       else if (parts.length === 1) initials = parts[0].slice(0, 2).toUpperCase();
     } catch(e) {}
-    var isArtist = role !== 'fan';
+    var isArtist = role !== 'fan' || !!p.is_admin;
     document.getElementById(isArtist ? 'artistNav' : 'fanNav').style.display = 'flex';
     document.querySelectorAll('.nav-avatar').forEach(function(el) { el.textContent = initials || '?'; });
   })();
@@ -2134,7 +2134,7 @@
         if (de)  de.textContent  = email || '—';
         if (fdn) fdn.textContent = name  || '—';
         if (fde) fde.textContent = email || '—';
-        var isArtist = user.role && user.role !== 'fan';
+        var isArtist = (user.role && user.role !== 'fan') || !!user.is_admin;
         document.getElementById('fanNav').style.display    = isArtist ? 'none' : 'flex';
         document.getElementById('artistNav').style.display = isArtist ? 'flex' : 'none';
 

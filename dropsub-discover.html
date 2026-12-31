@@ -148,7 +148,6 @@
     /* ── DISCOVER HERO ────────────────────────────── */
     .discover-hero {
       background-color: #2B2B2B;
-      background-image: url('https://dropsub-media.s3.amazonaws.com/artists/sam+wilder+banner.jpeg');
       background-size: cover;
       background-position: center 30%;
       border: none;
@@ -457,7 +456,7 @@
 </head>
 <body>
 <script src="dropsub-session.js?v=20261230a"></script>
-<script src="dropsub-nav.js?v=20261230b"></script>
+<script src="dropsub-nav.js?v=20261230c"></script>
 <script src="dropsub-auth.js"></script>
 <script src="dropsub-notifications.js"></script>
 <script>
@@ -539,7 +538,7 @@
 <div class="page-body">
 
   <!-- Hero / Search -->
-  <div class="discover-hero" role="img" aria-label="Photo of Säm Wilder">
+  <div class="discover-hero" id="discoverHero">
     <div class="hero-eyebrow">Discover</div>
     <div class="hero-title">Find your next <em>favorite artist</em></div>
     <div class="hero-sub">Explore exclusive content Drops from your favorite music artists.</div>
@@ -548,7 +547,7 @@
       <input type="text" id="heroSearch" placeholder="Search artists, genres, tags…" oninput="onSearch(this.value)" autocomplete="off"/>
       <button class="hero-search-clear" id="searchClearBtn" onclick="clearSearch()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;flex-shrink:0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear</button>
     </div>
-    <div class="hero-credit">Pictured Säm Wilder</div>
+    <div class="hero-credit" id="heroCredit" style="display:none">Pictured Sàm Wilder</div>
   </div>
 
   <!-- Filter bar -->
@@ -1011,5 +1010,24 @@
   });
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined')lucide.createIcons();});</script>
+<script>
+(function() {
+  var HERO_URL = 'https://dropsub-media.s3.amazonaws.com/artists/sam+wilder+banner.jpeg';
+  var hero   = document.getElementById('discoverHero');
+  var credit = document.getElementById('heroCredit');
+  if (!hero) return;
+  var img = new Image();
+  img.onload = function() {
+    hero.style.backgroundImage = "url('" + HERO_URL + "')";
+    hero.setAttribute('role', 'img');
+    hero.setAttribute('aria-label', 'Photo of Sàm Wilder');
+    if (credit) credit.style.display = '';
+  };
+  img.onerror = function() {
+    if (credit) credit.style.display = 'none';
+  };
+  img.src = HERO_URL;
+}());
+</script>
 </body>
 </html>

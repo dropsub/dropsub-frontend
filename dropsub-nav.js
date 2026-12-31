@@ -1,4 +1,4 @@
-// dropsub-nav.js  v20261230b
+// dropsub-nav.js  v20261230c
 // Shared top-nav component. Call DropSubNav.mount(containerSelector, options).
 // options.me          - pre-fetched /api/auth/me response (skips fetch)
 // options.memberships - pre-fetched /api/team/my-memberships response (skips fetch)
